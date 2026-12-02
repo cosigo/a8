@@ -868,8 +868,19 @@ startLane(updateGhost);
     }
   }
 
-  poll();
-  setInterval(poll, 1000);
+  if (document.body.dataset.core22Commissioned === "true") {
+    poll();
+    setInterval(poll, 1000);
+  } else {
+    clearClock("CONSTRUCTION STANDBY · NOT COMMISSIONED");
+    show(
+      "CORE22 · EUROPA SUCCESSOR\n" +
+      "CONSTRUCTION STANDBY · NOT COMMISSIONED\n" +
+      "INTAKE AND STATUS SERVICES · INACTIVE\n" +
+      "NO LIVE POLLING · CONTROLS LOCKED",
+      "CORE22 · CONSTRUCTION STANDBY"
+    );
+  }
 })();
 </script>
 

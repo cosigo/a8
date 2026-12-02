@@ -551,6 +551,17 @@ pre{
 }
 </style>
 
+
+<style id="a8-json-partial-copy-v1">
+pre.a8-json-display {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  cursor: text;
+}
+</style>
+
 </head>
 
 <body data-core22-endpoint="/api/ce/core22/status">
@@ -1300,7 +1311,7 @@ pre{
       <span id="carrierAbRaw" class="v">—</span>
     </div>
 <div class="stat">
-      <span class="k">A/B · SEALED BASE</span>
+      <span class="k">A/B · DISCIPLINE BASE</span>
       <span id="carrierAbBase" class="v warn-text">—</span>
     </div>
 <div class="stat">
@@ -1329,11 +1340,23 @@ pre{
     </div>
 
     <p class="note">
-      Epoch 8 remains current. A/B physical RAW remains the immutable
-      odometer. A/B carrier-rate proposals may be STAGED and REVIEWED here,
-      but feeder actuation and SEAL remain locked until that path is explicitly
-      qualified. No static C/D segment is treated as a permanent pace reference.
+      Epoch 9 is the current A/B physical-source epoch.
+      Physical RAW remains the immutable odometer and Europa remains
+      the natural ruler. Epoch-9 operating evidence does not authorize
+      STAGE, REVIEW, SEAL or COMMIT. Clock adjustment and WAN recovery
+      remain separate controls.
     </p>
+
+    <details class="note" id="carrierAbEpoch8History"
+             style="margin-top:8px">
+      <summary>Epoch 8 · Historical reference (read only)</summary>
+      <div class="inside">
+        Historical A/B foundation contract:
+        Source Epoch 8, foundation segment 0, ratio 1/1.
+        These historical qualification requirements are retained
+        for reference, not current Epoch-9 control authorization.
+      </div>
+    </details>
 
     <div class="grid" style="margin-top:12px">
       <div class="stat">
@@ -4130,7 +4153,7 @@ pre{
       ] =
         await Promise.allSettled([
           getJson('/api/ce/jovian-ruler'),
-          getJson('/api/ce/jovian-governor'),
+          getJson('/api/ce/core20-service/carrier-compensation-epoch9/status'),
           getJson('/api/ce/annual-frame')
         ]);
 
@@ -4171,35 +4194,39 @@ pre{
         governorResult.status ===
         'fulfilled'
       ) {
-        const governor =
-          governorResult.value;
+        // A8 · Governor strict /state remains fail-closed.
+        // This view is read-only carrier evidence, NOT a wheel qualification.
+        const cabinet =
+          governorResult.value.carrierCompensation || {};
 
-        const ab =
-          governor.carriers.primaryAB;
+        const banks = cabinet.banks || {};
+        const ab = banks.primaryAB || {};
+        const cd = banks.ghostCD || {};
+        const abComp = ab.compensation || {};
+        const cdComp = cd.compensation || {};
 
-        const cd =
-          governor.carriers.ghostCD;
+        const abObserved =
+          String(ab.physicalSourceEpoch ?? '') === '9' &&
+          abComp.status === 'ACTIVE_TRIAL';
 
         put(
           'canonicalAB',
-          `${ab.status} · ` +
-          `EPOCH ${ab.sourceEpoch} · ` +
-          `RAW ${ab.currentRaw}`
+          abObserved
+            ? `EPOCH 9 · ${abComp.status} · RAW ${ab.physicalRaw ?? '—'}`
+            : `A/B OBSERVATION HOLD · EPOCH ${ab.physicalSourceEpoch ?? '—'}`
         );
 
         put(
           'canonicalCD',
-          `${cd.status} · ` +
-          `${cd.linkStatus} · ` +
-          `RAW ${cd.currentRaw}`
+          `C/D CABINET · ${cd.linkStatus ?? 'LINK UNVERIFIED'}` +
+          ` · ${cdComp.status ?? 'STATUS UNVERIFIED'}` +
+          ` · RAW ${cd.physicalRaw ?? '—'}`
         );
 
         put(
           'canonicalGovernor',
-          `${governor.status} · ` +
-          `${governor.ratchet.currentRecommendation} · ` +
-          `AUTO ACTUATION ` +
-          `${governor.ratchet.automaticActuation ? 'ON' : 'OFF'}`
+          'GOVERNOR HOLD · EPOCH-9 WHEEL MAPPING UNQUALIFIED' +
+          ' · AUTO ACTUATION OFF · CARRIER OBSERVATION ONLY'
         );
 
       } else {
@@ -5063,7 +5090,7 @@ const base = '/api/ce/core20-service';
   async function refreshAB() {
     try {
       const data = await request(
-        'ab-carrier-compensation/status'
+        'ab-epoch9-operating/status'
       );
 
       const x =
@@ -5105,16 +5132,18 @@ const base = '/api/ce/core20-service';
         exact(d.ratio);
 
       $('carrierAbReference').textContent =
-        requalRequired
-          ? (
-              `REQUALIFICATION REQUIRED`
-              + ` · CURRENT C/D SEGMENT ${ref.segmentNumber ?? '—'}`
-              + ` · HISTORICAL SEGMENT ${historical.segmentNumber ?? '—'}`
-            )
-          : (
-              `CURRENT C/D SEGMENT ${ref.segmentNumber ?? '—'}`
-              + ` · ${exact(ref.ratio)}`
-            );
+        x.schema === 'A8-CE-AB-EPOCH9-OPERATING-V1'
+          ? 'EUROPA · NATURAL RULER · C/D REFERENCE NOT REQUIRED'
+          : requalRequired
+            ? (
+                `REQUALIFICATION REQUIRED`
+                + ` · CURRENT C/D SEGMENT ${ref.segmentNumber ?? '—'}`
+                + ` · HISTORICAL SEGMENT ${historical.segmentNumber ?? '—'}`
+              )
+            : (
+                `CURRENT C/D SEGMENT ${ref.segmentNumber ?? '—'}`
+                + ` · ${exact(ref.ratio)}`
+              );
 
       const reviewed =
         c.reviewedProposal;
@@ -5123,29 +5152,37 @@ const base = '/api/ce/core20-service';
         c.stagedProposal;
 
       $('carrierAbReviewState').textContent =
-        requalRequired
-          ? 'REQUALIFICATION REQUIRED'
-          : reviewed
-            ? reviewed.status
-            : staged
-              ? staged.status
-              : 'NOT STAGED';
+        x.schema === 'A8-CE-AB-EPOCH9-OPERATING-V1'
+          ? 'LOCKED · EPOCH-9 CONTROL NOT QUALIFIED'
+          : requalRequired
+            ? 'REQUALIFICATION REQUIRED'
+            : reviewed
+              ? reviewed.status
+              : staged
+                ? staged.status
+                : 'NOT STAGED';
 
       $('carrierAbSealState').textContent =
         c.sealStatus || 'LOCKED';
 
       $('carrierAbControlStatus').textContent =
-        requalRequired
+        x.schema === 'A8-CE-AB-EPOCH9-OPERATING-V1'
           ? (
-              'A/B REQUALIFICATION REQUIRED'
-              + ' · CURRENT C/D REFERENCE CHANGED'
-              + ' · NO STAGE / REVIEW / SEAL ACTUATION'
-            )
-          : (
               `EPOCH ${x.physicalSourceEpoch ?? '—'}`
               + ` · PHYSICAL RAW ${p.raw ?? '—'}`
-              + ` · SEAL=${c.sealAvailable === true ? 'AVAILABLE' : 'LOCKED'}`
-            );
+              + ' · OBSERVATION PASS · CONTROL LOCKED'
+            )
+          : requalRequired
+            ? (
+                'A/B REQUALIFICATION REQUIRED'
+                + ' · CURRENT C/D REFERENCE CHANGED'
+                + ' · NO STAGE / REVIEW / SEAL ACTUATION'
+              )
+            : (
+                `EPOCH ${x.physicalSourceEpoch ?? '—'}`
+                + ` · PHYSICAL RAW ${p.raw ?? '—'}`
+                + ` · SEAL=${c.sealAvailable === true ? 'AVAILABLE' : 'LOCKED'}`
+              );
 
       $('carrierAbReviewJson').textContent =
         JSON.stringify(
@@ -5179,7 +5216,7 @@ const base = '/api/ce/core20-service';
         true;
 
       $('carrierAbConsultArm').disabled =
-        requalRequired;
+        true; // Epoch-9 observation does not authorize control
 
       $('carrierAbConsultBank').dataset.requalification =
         requalRequired
@@ -5345,7 +5382,7 @@ const base = '/api/ce/core20-service';
     try {
       const r =
         await fetch(
-          '/api/ce/core20-service/carrier-compensation/status',
+          '/api/ce/core20-service/carrier-compensation-epoch9/status',
           {
             cache: 'no-store',
             credentials: 'same-origin'
@@ -7398,8 +7435,92 @@ const base = '/api/ce/core20-service';
     }
   }
 
-  poll();
-  setInterval(poll, 1000);
+  if (document.body.dataset.core22Commissioned === "true") {
+    poll();
+    setInterval(poll, 1000);
+  } else {
+    show(
+      "CORE22 · CONSTRUCTION STANDBY\n" +
+      "EUROPA SUCCESSOR · NOT COMMISSIONED\n" +
+      "INTAKE / STATUS SERVICES · INACTIVE\n" +
+      "CE CONTROLS · LOCKED",
+      "CORE22 · DEFERRED · NO LIVE POLLING"
+    );
+  }
+})();
+</script>
+
+
+<script id="a8-json-partial-copy-v1-script">
+/* A8-CE-JSON-PARTIAL-COPY-V1
+   Presentation only. Hold selected diagnostic text
+   against automatic refresh until selection clears.
+*/
+(() => {
+  const ids = [
+    "abRecoveryEvidence",
+    "clockAdjustJson",
+    "pulseBoxJson",
+    "carrierAbReviewJson",
+    "cdRecoveryEvidence",
+    "core21ClockAdjustJson",
+    "carrierCdReviewJson",
+    "recoveryDeskEvidence",
+    "clockJson",
+    "calendarJson",
+    "yearJson",
+    "carrierCompJson",
+    "shipRecoveryHistory",
+    "recorderLog"
+  ];
+
+  function install() {
+    const original =
+      Object.getOwnPropertyDescriptor(
+        Node.prototype, "textContent"
+      );
+
+    if (!original?.get || !original?.set) return;
+
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (!el || el.tagName !== "PRE") continue;
+
+      el.classList.add("a8-json-display");
+
+      Object.defineProperty(el, "textContent", {
+        configurable: true,
+        get() {
+          return original.get.call(this);
+        },
+        set(value) {
+          const selection = window.getSelection();
+
+          if (
+            selection &&
+            !selection.isCollapsed &&
+            selection.rangeCount &&
+            (
+              this.contains(selection.anchorNode) ||
+              this.contains(selection.focusNode)
+            )
+          ) {
+            return;
+          }
+
+          return original.set.call(this, value);
+        }
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded", install, {once:true}
+    );
+  } else {
+    install();
+  }
 })();
 </script>
 

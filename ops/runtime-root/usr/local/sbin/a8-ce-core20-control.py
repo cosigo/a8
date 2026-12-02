@@ -5787,6 +5787,62 @@ def carrier_compensation_status():
     return state
 
 
+# A8-CE-AB-EPOCH9-NATIVE-BRIDGE-V1 · READ-ONLY GET contract.
+# Existing Epoch-8 control functions and POST authorization unchanged.
+def ab_epoch9_operating_status():
+    from a8_ce_epoch9_bridge import operating_status
+    return operating_status()
+
+
+def carrier_compensation_epoch9_status():
+    # Existing cabinet implementation, including independent C/D evidence.
+    state = carrier_compensation_status()
+    banks = state.get("banks") or {}
+    ab_bank = banks.get("primaryAB") or {}
+    try:
+        ab = ab_epoch9_operating_status()
+        d = ab.get("discipline") or {}
+        p = ab.get("physical") or {}
+        ab_bank["physicalSourceEpoch"] = ab["physicalSourceEpoch"]
+        ab_bank["physicalRaw"] = ab["cabinetPhysicalRaw"]
+        ab_bank["physicalStatus"] = ab["cabinetPhysicalStatus"]
+        ab_bank["disciplinedRaw"] = d.get("liveDisciplinedRaw")
+        ab_bank["carrierDiscipline"] = d
+        ab_bank["compensation"] = {
+            "status": d.get("status"),
+            "baseCalibration": "SEGMENT " + str(d.get("segmentNumber", "—")) + " · TRIAL",
+            "fineNeedlePpb": 0,
+            "coreCarrierTrim": "1/1 · FIXED",
+            "effectiveRatio": d.get("ratio"),
+            "actuation": "OBSERVED · PI-SIDE RATCHET · CORE20 1/1 · CONTROL LOCKED",
+            "segmentNumber": d.get("segmentNumber"),
+            "writesCore20": False,
+            "writesArduino": False,
+            "writesJovianGovernor": False,
+        }
+    except Exception as exc:
+        # Do not show yesterday's rate or an old Epoch-8 status as live.
+        ab_bank["physicalSourceEpoch"] = "UNVERIFIED"
+        ab_bank["physicalRaw"] = None
+        ab_bank["physicalStatus"] = "OBSERVATION_HOLD"
+        ab_bank["disciplinedRaw"] = None
+        ab_bank["carrierDiscipline"] = {}
+        ab_bank["compensation"] = {
+            "status": "OBSERVATION_HOLD",
+            "baseCalibration": "—",
+            "fineNeedlePpb": 0,
+            "coreCarrierTrim": "1/1 · FIXED",
+            "effectiveRatio": None,
+            "actuation": str(exc) + " · CONTROL LOCKED",
+            "writesCore20": False,
+            "writesArduino": False,
+            "writesJovianGovernor": False,
+        }
+    banks["primaryAB"] = ab_bank
+    state["banks"] = banks
+    return state
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "A8CECore20Control/1"
 
@@ -6034,6 +6090,27 @@ class Handler(BaseHTTPRequestHandler):
                         core_backup_status(),
                 },
             )
+
+        # A8-CE-AB-EPOCH9-NATIVE-BRIDGE-V1 · GET only; no control authorization.
+        if self.path == "/api/ce/core20-service/ab-epoch9-operating/status":
+            if not self.authorized():
+                return self.respond(403, {"ok": False, "error": "forbidden"})
+            try:
+                result = ab_epoch9_operating_status()
+            except Exception as exc:
+                return self.respond(409, {
+                    "ok": False, "operation": "A_B_EPOCH9_OBSERVATION",
+                    "error": str(exc),
+                })
+            return self.respond(200, {"ok": True, "abCarrierControl": result})
+
+        if self.path == "/api/ce/core20-service/carrier-compensation-epoch9/status":
+            if not self.authorized():
+                return self.respond(403, {"ok": False, "error": "forbidden"})
+            return self.respond(200, {
+                "ok": True,
+                "carrierCompensation": carrier_compensation_epoch9_status(),
+            })
 
         if (
             self.path ==
