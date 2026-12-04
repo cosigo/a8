@@ -1,0 +1,18 @@
+[Unit]
+Description=A8 A/B reverse-SSH transport guardian (CE guarded recovery)
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=greg
+Group=greg
+StateDirectory=a8-ab-transport-guardian
+StateDirectoryMode=0700
+ExecStart=/usr/bin/python3 /usr/local/sbin/a8-ab-transport-guardian
+TimeoutStartSec=30s
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+RestrictAddressFamilies=AF_INET AF_UNIX
+UMask=0077

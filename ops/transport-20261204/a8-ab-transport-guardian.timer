@@ -1,0 +1,11 @@
+[Unit]
+Description=Check A8 A/B transport each minute, allow 200-second outage grace
+
+[Timer]
+OnCalendar=*-*-* *:*:00
+AccuracySec=5s
+Persistent=true
+Unit=a8-ab-transport-guardian.service
+
+[Install]
+WantedBy=timers.target

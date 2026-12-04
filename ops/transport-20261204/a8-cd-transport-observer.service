@@ -1,0 +1,18 @@
+[Unit]
+Description=A8 C/D SSH management transport observer (read-only)
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=greg
+Group=greg
+StateDirectory=a8-cd-transport-observer
+StateDirectoryMode=0700
+ExecStart=/usr/bin/python3 /usr/local/sbin/a8-cd-transport-observer
+TimeoutStartSec=30s
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+RestrictAddressFamilies=AF_INET AF_UNIX
+UMask=0077

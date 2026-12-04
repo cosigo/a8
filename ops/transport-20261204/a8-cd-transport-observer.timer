@@ -1,0 +1,11 @@
+[Unit]
+Description=Observe A8 C/D management tunnel every minute (200-second grace)
+
+[Timer]
+OnCalendar=*-*-* *:*:00
+AccuracySec=5s
+Persistent=true
+Unit=a8-cd-transport-observer.service
+
+[Install]
+WantedBy=timers.target
