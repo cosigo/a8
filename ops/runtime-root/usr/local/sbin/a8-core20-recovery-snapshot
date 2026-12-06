@@ -63,6 +63,11 @@ copy_if_present \
   /var/lib/a8-core20/sol-rate-holdover.json \
   sol-rate-holdover.json
 
+# Historical evidence only; never an active recovery input.
+copy_if_present \
+  /var/lib/a8-core20/museum/sol-rate-holdover.bootstrap-v1.retired.json \
+  sol-rate-holdover.bootstrap-v1.retired.json
+
 copy_if_present \
   /var/lib/a8-core20/calendar-checkpoint.json \
   calendar-checkpoint.json

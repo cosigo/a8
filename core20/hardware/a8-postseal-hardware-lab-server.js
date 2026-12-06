@@ -289,9 +289,8 @@ function loadQualifiedSolRateHoldover() {
     !parsed ||
     parsed.schema !==
       CORE20_SOL_HOLDOVER_SCHEMA ||
-    !String(
-      parsed.status || ''
-    ).startsWith('QUALIFIED_')
+    parsed.status !==
+      'QUALIFIED_OBSERVED_HOLDOVER'
   ) {
     throw new Error(
       'Sol rate holdover checkpoint is not qualified'
@@ -1973,14 +1972,23 @@ function createHardwareLabServer({
         return earth;
       }
 
-      return {
-        ...earth,
-
-        sol:
-          solHoldoverEffectiveSolSnapshot(
-            earth
-          ),
-      };
+      try {
+        return {
+          ...earth,
+          sol: solHoldoverEffectiveSolSnapshot(earth),
+        };
+      } catch (err) {
+        return {
+          ...earth,
+          sol: {
+            ...(earth.sol || {}),
+            status: 'UNAVAILABLE',
+            rateMode: 'UNAVAILABLE',
+            forwardAdvancePerRawPulse512: null,
+            recoveryError: String(err.message || err),
+          },
+        };
+      }
     };
 
   /*
@@ -2170,6 +2178,29 @@ function createHardwareLabServer({
       currentSolOrbitalScale()
     );
 
+
+  /*
+   * A8 CIVIL INDEPENDENCE V1
+   *
+   * Preserve established selected-RAW civil calibration.
+   * Astronomical observations remain independent witnesses.
+   * This is a compatibility representation of a sealed
+   * civil rate, not a newly observed solar recurrence.
+   */
+  const currentSealedCivilRecurrence = () => ({
+    schema: 'A8-SUN-RETURN-RECURRENCE-V1',
+    status: 'SUN_RETURN_RECURRENCE_RECOVERED',
+    solarRecurrenceEstablished: true,
+    sourceEpoch: recoveryBridge.snapshot().sourceEpoch,
+    authority: 'SEALED_EXISTING_CIVIL_CALIBRATION',
+    qualification: 'PRESERVED_RATE_NOT_NEW_OBSERVATION',
+    rawPerSunReturnRecurrence: {
+      numerator: '636088547642572800000000',
+      denominator: '779619935531279',
+      text: '636088547642572800000000/779619935531279',
+    },
+  });
+
   const currentDayPhase17 = () => {
     const bridge =
       syncRecoveryInput();
@@ -2180,7 +2211,7 @@ function createHardwareLabServer({
 
     return civilDayPhase17.snapshot(
       bridge,
-      currentSunReturnRecurrence()
+      currentSealedCivilRecurrence()
     );
   };
 
@@ -2822,20 +2853,42 @@ function createHardwareLabServer({
       throw new Error('server-owned virtual Jovian qualification failed');
     }
 
-    observeMintakaSelected({
-      type: 'STELLAR_MERIDIAN',
-      witness: 'MINTAKA',
-    });
+    /*
+     * Preserve the established startup RAW coordinate.
+     * Virtual Mintaka qualification is compatibility only.
+     * Its failure cannot prevent civil-clock startup.
+     */
+    try {
+      observeMintakaSelected({
+        type: 'STELLAR_MERIDIAN',
+        witness: 'MINTAKA',
+      });
+    } catch (err) {
+      console.error(
+        'MINTAKA COMPATIBILITY OBSERVER ·',
+        String(err.message || err)
+      );
+    }
 
     advanceVirtualRawDirect(CORE20_VIRTUAL_EARTH_ROTATION_RAW);
 
-    const mintaka = observeMintakaSelected({
-      type: 'STELLAR_MERIDIAN',
-      witness: 'MINTAKA',
-    });
+    try {
+      const mintaka = observeMintakaSelected({
+        type: 'STELLAR_MERIDIAN',
+        witness: 'MINTAKA',
+      });
 
-    if (!mintaka.observer || mintaka.observer.status !== 'RECOVERED') {
-      throw new Error('server-owned Mintaka recovery failed');
+      if (!mintaka.observer ||
+          mintaka.observer.status !== 'RECOVERED') {
+        console.error(
+          'MINTAKA COMPATIBILITY OBSERVER UNQUALIFIED'
+        );
+      }
+    } catch (err) {
+      console.error(
+        'MINTAKA COMPATIBILITY OBSERVER ·',
+        String(err.message || err)
+      );
     }
 
     /*
@@ -2857,39 +2910,14 @@ function createHardwareLabServer({
      *
      * Old absolute raw counts are never replayed across runs.
      */
-    solHoldoverEnabled =
-      true;
+    /*
+     * Astronomical recovery is optional for civil startup.
+     * Preserve holdover availability for the observer lane
+     * during this separation stage.
+     */
+    solHoldoverEnabled = true;
 
-    const effectiveEarth =
-      currentEffectiveEarthObservers();
-
-    if (
-      !effectiveEarth.sol ||
-      effectiveEarth.sol.status !==
-        'TRACKING' ||
-      effectiveEarth.sol.rateMode !==
-        'HOLDOVER' ||
-      !effectiveEarth.sol
-        .forwardAdvancePerRawPulse512
-    ) {
-      throw new Error(
-        'qualified Sol rate holdover recovery failed'
-      );
-    }
-
-    const recurrence =
-      currentSunReturnRecurrence();
-
-    if (
-      !recurrence ||
-      recurrence.status !==
-        'SUN_RETURN_RECURRENCE_RECOVERED' ||
-      !recurrence.rawPerSunReturnRecurrence
-    ) {
-      throw new Error(
-        'server-owned Sun-return recovery failed from qualified Sol holdover'
-      );
-    }
+    const recurrence = currentSealedCivilRecurrence();
 
     // Keep the pure Gate-6M endpoint alive as an internal natural phase coordinate.
     const bridge = syncRecoveryInput();
@@ -2940,13 +2968,9 @@ function createHardwareLabServer({
           .snapshot()
           .sourceEpoch,
 
-    getRecurrenceText: () => {
-      const recurrence = currentSunReturnRecurrence();
-      if (!recurrence || !recurrence.rawPerSunReturnRecurrence) {
-        throw new Error('Sun-return recurrence unavailable');
-      }
-      return recurrence.rawPerSunReturnRecurrence.text;
-    },
+    getRecurrenceText: () =>
+      currentSealedCivilRecurrence()
+        .rawPerSunReturnRecurrence.text,
 
     getNaturalRecurrenceText:
       () => naturalRawPerSunReturnText(),
@@ -3312,7 +3336,7 @@ function createHardwareLabServer({
       getRecurrenceText:
         () => {
           const recurrence =
-            currentSunReturnRecurrence();
+            currentSealedCivilRecurrence();
 
           if (
             !recurrence ||
@@ -4263,6 +4287,60 @@ function createHardwareLabServer({
                 calendarAnchor.snapshot(),
             }
           );
+        }
+
+        if (
+          req.method === 'POST' &&
+          url.pathname ===
+            '/api/core20/calendar/correct-origin-minus-eleven'
+        ) {
+          try {
+            const body = await readJsonBody(req);
+            const keys = Object.keys(body).sort();
+            const allowed = [
+              'expectedCoreDayCount',
+              'expectedSourceEpoch',
+              'expectedYearDay',
+              'targetYearDay'
+            ];
+
+            if (JSON.stringify(keys) !== JSON.stringify(allowed)) {
+              throw new Error('A8 origin correction guard fields invalid');
+            }
+
+            const result =
+              calendarAnchor.correctCalendarOriginMinusEleven(body);
+
+            return sendJson(res, 200, { ok: true, result });
+          } catch (err) {
+            return sendJson(res, 400, {
+              ok: false,
+              error: err.message || String(err),
+            });
+          }
+        }
+
+        if (
+          req.method === 'POST' &&
+          url.pathname === '/api/core20/calendar/correct-one-day'
+        ) {
+          try {
+            const body = await readJsonBody(req);
+            const keys = Object.keys(body).sort();
+            if (JSON.stringify(keys) !== JSON.stringify([
+              'expectedCoreDayCount', 'expectedSourceEpoch',
+              'expectedYearDay', 'targetYearDay'
+            ])) {
+              throw new Error('calendar correction requires exactly four guard fields');
+            }
+            const result = calendarAnchor.correctCalendarDay(body);
+            return sendJson(res, 200, { ok: true, result });
+          } catch (err) {
+            return sendJson(res, 400, {
+              ok: false,
+              error: err && err.message ? err.message : String(err),
+            });
+          }
         }
 
         if (
