@@ -81,6 +81,7 @@ def state():
         birth=json.load(f)
 
     core=fetch(CORE_URL)
+    rel=fetch(REL_URL)
     annual=fetch(ANNUAL_URL)
 
     c=core.get('clock') or {}
@@ -106,8 +107,27 @@ def state():
             'CORE_RAW_BEFORE_V2_BIRTH'
         )
 
-    # Historical prediction rate retained exactly.
-    # No live bootstrap relationship required.
+    relationship=(
+        rel.get('terraShipSlip')
+        or {}
+    )
+
+    rr=(
+        relationship.get(
+            'solAdvancePerRawPulse512'
+        )
+        or {}
+    )
+
+    current_rate=Fraction(
+        int(rr['numerator']),
+        int(rr['denominator'])
+    )
+
+    if current_rate != BIRTH_RATE:
+        raise RuntimeError(
+            'V2_RATE_HANDOFF_REQUIRED'
+        )
 
     delta=current_raw-birth_raw
 
@@ -230,7 +250,7 @@ def state():
 
         'absoluteAnnualPosition': {
           'rule':
-            'INDEPENDENT_SOL_ANNUAL_FRAME_REFERENCE',
+            'SHIP_ALIGNED_TO_SOL_ANNUAL_FRAME_V1',
 
           'natureAnnualAngle512Continuous':
             sol_angle,
@@ -246,7 +266,7 @@ def state():
             rat(BIRTH_RATE),
 
           'status':
-            'PRESERVED_HISTORICAL_BOOTSTRAP_PREDICTION'
+            'LOCKED_FROM_PRE_EQUINOX_QUALIFIED_RELATIONSHIP'
         },
 
         'authorityBoundary': {
@@ -257,9 +277,7 @@ def state():
           'usesHostTime': False,
           'usesBrowserTime': False,
           'networkCadenceAuthority': False,
-          'sameRawMeansNoAdvance': True,
-          'requiresLiveSolBootstrap': False,
-          'ratePhysicallyRequalified': False
+          'sameRawMeansNoAdvance': True
         }
       },
 

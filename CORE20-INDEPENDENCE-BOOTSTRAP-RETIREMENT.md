@@ -2,7 +2,22 @@
 
 ## Core20 independence and historical bootstrap retirement
 
-Status: Operationally verified.
+Status: HISTORICAL ENGINEERING EXPERIMENT — ROLLED BACK.
+
+**This document does not describe the current live configuration.**
+
+The independence experiment passed individual backend tests
+but exposed additional downstream software dependencies.
+
+The original pre-independence implementation and historical
+Sol relationship have been restored to preserve operational
+functionality.
+
+The experiment remains preserved as historical evidence.
+Its bootstrap retirement and restoration restrictions below
+describe the experimental configuration, not current operation.
+
+See CORE20-RESTORED-LIVE-BASELINE.md for the current baseline.
 
 ### Authority
 

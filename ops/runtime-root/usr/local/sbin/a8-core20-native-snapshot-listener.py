@@ -43,10 +43,6 @@ PERSISTENT = {
     "sol-rate-holdover.json":
         STATE / "sol-rate-holdover.json",
 
-    "sol-rate-holdover.bootstrap-v1.retired.json":
-        STATE / "museum" /
-        "sol-rate-holdover.bootstrap-v1.retired.json",
-
     "calendar-checkpoint.json":
         STATE / "calendar-checkpoint.json",
 
@@ -293,11 +289,6 @@ def qualify(edge, live, directory):
         )
 
     # -------------------------
-    # Independent astronomical diagnostics.
-    # These cannot disqualify the civil recovery snapshot.
-
-    astronomical_reasons = []
-
     # Year angle
     # -------------------------
 
@@ -311,7 +302,7 @@ def qualify(edge, live, directory):
         year.get("status") !=
         "YEAR_ANGLE_RUNNING_FROM_RECOVERED_SOL"
     ):
-        astronomical_reasons.append(
+        reasons.append(
             "YEAR_ANGLE_NOT_RUNNING"
         )
 
@@ -319,7 +310,7 @@ def qualify(edge, live, directory):
         year.get("aligned")
         is not True
     ):
-        astronomical_reasons.append(
+        reasons.append(
             "YEAR_ANGLE_NOT_ALIGNED"
         )
 
@@ -328,7 +319,7 @@ def qualify(edge, live, directory):
             year.get("sourceEpoch", "")
         ) != epoch
     ):
-        astronomical_reasons.append(
+        reasons.append(
             "YEAR_ANGLE_EPOCH_MISMATCH"
         )
 
@@ -346,7 +337,7 @@ def qualify(edge, live, directory):
         earth.get("status") !=
         "EARTH_AXIAL_ROTATION_SCALE_RECOVERED"
     ):
-        astronomical_reasons.append(
+        reasons.append(
             "MINTAKA_ROTATION_NOT_RECOVERED"
         )
 
@@ -364,7 +355,7 @@ def qualify(edge, live, directory):
         sol.get("status") !=
         "SOL_ORBITAL_ADVANCE_SCALE_RECOVERED"
     ):
-        astronomical_reasons.append(
+        reasons.append(
             "SOL_SCALE_NOT_RECOVERED"
         )
 
@@ -376,7 +367,7 @@ def qualify(edge, live, directory):
         "HOLDOVER",
         "OBSERVED",
     }:
-        astronomical_reasons.append(
+        reasons.append(
             "SOL_RATE_NOT_QUALIFIED"
         )
 
@@ -388,17 +379,17 @@ def qualify(edge, live, directory):
         )
 
         if slip <= 0:
-            astronomical_reasons.append(
+            reasons.append(
                 "SOL_RATE_NONPOSITIVE"
             )
 
         if slip == 1:
-            astronomical_reasons.append(
+            reasons.append(
                 "SYNTHETIC_SOL_RATE_ONE"
             )
 
     except Exception:
-        astronomical_reasons.append(
+        reasons.append(
             "SOL_RATE_INVALID"
         )
 
@@ -416,7 +407,7 @@ def qualify(edge, live, directory):
         sun.get("status") !=
         "SUN_RETURN_RECURRENCE_RECOVERED"
     ):
-        astronomical_reasons.append(
+        reasons.append(
             "SUN_RETURN_NOT_RECOVERED"
         )
 
@@ -431,66 +422,13 @@ def qualify(edge, live, directory):
             raw_return ==
             BAD_SUN_RETURN
         ):
-            astronomical_reasons.append(
+            reasons.append(
                 "CONTAMINATED_511_RECURRENCE"
             )
 
     except Exception:
-        astronomical_reasons.append(
-            "SUN_RETURN_INVALID"
-        )
-
-    # -------------------------
-
-    # Preserve astronomical diagnostic findings separately.
-    (directory / "astronomical-qualification.json").write_text(
-        json.dumps({
-            "schema": "A8-INDEPENDENT-ASTRONOMICAL-DIAGNOSTICS-V1",
-            "qualified": len(astronomical_reasons) == 0,
-            "reasons": astronomical_reasons,
-            "definesCivilRecoveryQualification": False,
-            "writesClock": False,
-            "automaticRetune": False,
-        }, indent=2) + "\n"
-    )
-
-    # Exact existing civil calibration is mandatory.
-
-    try:
-        selected_rate = Fraction(
-            clock["recoveredRawPerSunReturn"]
-        )
-
-        natural_rate = Fraction(
-            clock["naturalRawPerSunReturn"]
-        )
-
-        if selected_rate != Fraction(
-            636088547642572800000000,
-            779619935531279
-        ):
-            reasons.append(
-                "SEALED_SELECTED_CIVIL_RATE_MISMATCH"
-            )
-
-        if natural_rate != Fraction(
-            17662037151309123889181355644928,
-            6725008425933313745451187
-        ):
-            reasons.append(
-                "SEALED_EUROPA_CIVIL_RATE_MISMATCH"
-            )
-
-        if clock.get("clockRawDomain") != (
-            "EUROPA_NATURAL_MODEL_RAW"
-        ):
-            reasons.append(
-                "CIVIL_RAW_DOMAIN_INVALID"
-            )
-
-    except Exception:
         reasons.append(
-            "SEALED_CIVIL_CALIBRATION_INVALID"
+            "SUN_RETURN_INVALID"
         )
 
     # -------------------------
@@ -516,49 +454,25 @@ def qualify(edge, live, directory):
         )
 
     # -------------------------
-    # Sol holdover / historical bootstrap retirement
+    # Sol holdover
     # -------------------------
 
-    retired = (
-        directory /
-        "sol-rate-holdover.bootstrap-v1.retired.json"
-    )
-
-    active = directory / "sol-rate-holdover.json"
-
     try:
-        if active.exists():
-            hold = read_json(active)
+        hold = read_json(
+            directory /
+            "sol-rate-holdover.json"
+        )
 
-            if (
-                sha256(active) ==
-                "5ee6d583800fb23b124b0ada928d6eb91ba63169bffccc8526c4fa5c44a567b3"
-                or hold.get("status") ==
-                "QUALIFIED_BOOTSTRAP_HOLDOVER"
-            ):
-                reasons.append(
-                    "RETIRED_BOOTSTRAP_REACTIVATED"
-                )
-
-            elif hold.get("status") != (
-                "QUALIFIED_OBSERVED_HOLDOVER"
-            ):
-                reasons.append(
-                    "SOL_HOLDOVER_NOT_QUALIFIED"
-                )
-
-        if (
-            not retired.exists()
-            or sha256(retired) !=
-            "5ee6d583800fb23b124b0ada928d6eb91ba63169bffccc8526c4fa5c44a567b3"
-        ):
+        if not str(
+            hold.get("status", "")
+        ).startswith("QUALIFIED_"):
             reasons.append(
-                "BOOTSTRAP_RETIREMENT_EVIDENCE_INVALID"
+                "SOL_HOLDOVER_NOT_QUALIFIED"
             )
 
     except Exception:
         reasons.append(
-            "SOL_RETIREMENT_VALIDATION_FAILED"
+            "SOL_HOLDOVER_INVALID"
         )
 
     # -------------------------
