@@ -1,0 +1,32 @@
+{
+  "consumerAuthority": "UNCHANGED_BY_CONTRACT",
+  "core": "CORE21",
+  "existingHandoff": {
+    "path": "/var/lib/a8-core21/jovian-sky-handoff.json",
+    "role": "EXISTING_COORDINATE_MAPPING_REFERENCE_NOT_REANCHORED",
+    "schema": "A8-CORE21-JOVIAN-SKY-HANDOFF-V1",
+    "sha256": "7a53d3efd8bed626e458ced92495d6b85e08aeeb7b52223e8cade4e2de01e15f"
+  },
+  "fourMoonModelSHA256": "23f807e98a41e69192d609839b5a1504000e58907383adc6a90c4891757f09b6",
+  "instrumentRole": "INDEPENDENT_C_D_GANYMEDE_NATURAL_CLOCK",
+  "modifiesCarrier": false,
+  "modifiesClock": false,
+  "modifiesHandoff": false,
+  "modifiesPhase": false,
+  "modifiesRate": false,
+  "operatorApprovedCalibrationChange": false,
+  "originalClockQualification": "PRESERVE_EXISTING_RUNTIME_STATUS",
+  "physicalToNaturalMapping": {
+    "automaticRetune": false,
+    "newOriginRaw": null,
+    "reuseCore20Calibration": false,
+    "source": "EXISTING_CORE21_HANDOFF"
+  },
+  "positionEvaluatorSHA256": "1675ffa827c39c8d63ee2c59fe4356218438b04aa0420538a66d0456b699c7d0",
+  "productionAuthority": "UNCHANGED_BY_CONTRACT",
+  "qualification": "EXISTING_HANDOFF_PRESERVED_STANDARD_EVIDENCE_REVIEW_PENDING",
+  "schema": "A8-CORE21-INSTRUMENT-CALIBRATION-CONTRACT-V1",
+  "selectedJovianRuler": "GANYMEDE",
+  "standardSHA256": "2531b631e91f729b2465801d597141e8b2e20b156971b96baba765800afd9d54",
+  "standardizedRecordStatus": "PENDING_INDEPENDENT_OBSERVATION_REVIEW"
+}

@@ -488,7 +488,7 @@ body{
   <div class="speed-warning" id="viewModeBanner">
     SKY NOW · LIVE A8 PREDICTION
     <small id="viewModeDetail">
-      1× is anchored to fresh physical Epoch-7 RAW.
+      1× is anchored to fresh Core20 natural-model RAW.
       Any other viewing rate is simulation and is not the current sky.
     </small>
   </div>
@@ -569,7 +569,7 @@ body{
   </ul>
 
   <p>
-    <b>1× is special:</b> it follows fresh Epoch-7 physical RAW
+    <b>1× is special:</b> it follows fresh Core20 natural-model RAW
     and represents A8's current SKY NOW prediction.
     Selecting any other rate detaches the display from the current sky
     and enters simulation.
@@ -577,7 +577,7 @@ body{
 
   <p>
     Returning to 1× discards the simulated position and fetches
-    a fresh physical Epoch-7 snapshot before SKY NOW resumes.
+    a fresh Core20 natural-model snapshot before SKY NOW resumes.
   </p>
 </section>
 
@@ -603,7 +603,7 @@ body{
     </div>
 
     <div class="read primary">
-      <div class="k">LIVE EPOCH-7 RAW</div>
+      <div class="k">LIVE PHYSICAL RAW · DIAGNOSTIC</div>
       <div id="edgeRaw" class="v">—</div>
     </div>
 
@@ -625,7 +625,7 @@ body{
 
   <p class="small">
     At 1× the four moon positions are anchored to the current
-    physical Epoch-7 RAW counter. Browser interpolation only smooths
+    Core20 natural-model RAW. Browser interpolation only smooths
     movement between snapshots. Simulation rates never write to,
     discipline, or retune the physical source or Core20.
   </p>
@@ -675,14 +675,14 @@ body{
 
 <section class="panel">
   <div id="pageStatus" class="status warn">
-    CONNECTING · LIVE EPOCH-7
+    CONNECTING · CORE20 NATURAL MODEL
   </div>
 
   <h1>Four-moon predictive observer</h1>
 
   <p>
     Io, Europa, Ganymede and Callisto are projected from sealed
-    Jupiter-relative Epoch-5 model driven by the live physical Epoch-7 counter through the qualified Entry 011 handoff.
+    Jupiter-relative Epoch-5 model driven by the live Core20 natural-model coordinate; the physical carrier is diagnostic.
     <b>1× SKY NOW</b> is the current A8 prediction.
     Every other viewing rate is simulation.
   </p>
@@ -690,7 +690,7 @@ body{
   <div class="legend small">
     <span class="swatch">
       <span class="status good">SKY NOW</span>
-      qualified Epoch-7 physical anchor
+      current Core20 natural-model anchor
     </span>
 
     <span class="swatch">
@@ -1182,15 +1182,23 @@ function nativeAtRaw(m, raw){
   };
 }
 
+// A8_MOONS_XY_OCTAL_DISPLAY_V1
+// Display only. Sealed model and orbital geometry unchanged.
 function coordText(v){
-  const n=Number(v);
-  const sign=n < 0 ? '-' : '+';
-  const whole=Math.floor(Math.abs(n));
+  if(v === null || v === undefined || v === '') return '—';
 
-  return (
-    `${n >= 0 ? '+' : ''}${n.toFixed(4)} A8 · ` +
-    `${sign}${whole.toString(8)}₈ whole`
-  );
+  const n=Number(v);
+  if(!Number.isFinite(n)) return '—';
+
+  const scale=4096;
+  const q=Math.round(Math.abs(n)*scale);
+  if(!Number.isSafeInteger(q)) return '—';
+
+  const whole=Math.floor(q/scale).toString(8);
+  const frac=(q%scale).toString(8).padStart(4,'0');
+  const sign=q===0 ? '' : n<0 ? '−' : '+';
+
+  return `${sign}${whole}.${frac}₈`;
 }
 
 function moonTitleHtml(m){
@@ -1298,17 +1306,17 @@ function buildMoonCard(m){
       </div>
 
       <div class="read">
-        <div class="k">PHASE9 · N OF 512</div>
+        <div class="k">PHASE9 · DECIMAL INDEX · N OF 512</div>
         <div id="${m.id}-phaseDec" class="v">—</div>
       </div>
 
       <div class="read">
-          <div class="k">A8 X</div>
+          <div class="k">A8XY · X</div>
           <div id="${m.id}-x" class="v">—</div>
         </div>
 
         <div class="read">
-          <div class="k">A8 Y</div>
+          <div class="k">A8XY · Y</div>
           <div id="${m.id}-y" class="v">—</div>
         </div>
 
@@ -1494,7 +1502,226 @@ function displayRawNow(){
     : state.simRaw;
 }
 
+
+// A8_HOUR_STEP_SIMULATOR_V1
+// Read-only view. No clock, phase or carrier writes.
+
+let a8HourLatest = null;
+let a8HourStep = null;
+
+function captureA8HourReference(clock, raw){
+  try {
+    const parts = String(
+      clock.naturalRawPerSunReturn
+    ).split('/');
+
+    if (parts.length !== 2) return;
+
+    const n = BigInt(parts[0]);
+    const d = BigInt(parts[1]) * 32n;
+
+    if (n <= 0n || d <= 0n) return;
+
+    const day = BigInt(clock.dayCount);
+    const phase = BigInt(clock.dayPhase17);
+
+    if (phase < 0n || phase >= 131072n) return;
+
+    a8HourLatest = {
+      raw:raw,
+      numerator:n,
+      denominator:d,
+      civil:day*131072n+phase
+    };
+
+  } catch(e) {
+    a8HourLatest = null;
+    console.warn('A8 hour reference unavailable',e);
+  }
+}
+
+function a8SimulatedCivil(){
+  if (!a8HourStep) return '';
+
+  const total =
+    a8HourStep.civil +
+    a8HourStep.hours*4096n;
+
+  const day =
+    (total-((total%131072n)+131072n)%131072n)
+    /131072n;
+
+  const phase =
+    ((total%131072n)+131072n)%131072n;
+
+  const oct = n => n.toString(8).padStart(2,'0');
+
+  return 'DAY '+day.toString(8)+'₈ · '+
+    oct(phase/4096n)+':' +
+    oct((phase/64n)%64n)+':' +
+    oct(phase%64n)+'₈';
+}
+
+function updateA8HourPanel(){
+  const label=$('a8-hour-step-status');
+  if (!label) return;
+
+  if (!a8HourStep){
+    label.textContent='LIVE · NO SIMULATION OFFSET';
+    return;
+  }
+
+  const h=a8HourStep.hours;
+  const sign=h>0n?'+':h<0n?'−':'';
+  const magnitude=h<0n?-h:h;
+
+  label.textContent=
+    sign+magnitude.toString(8)+'₈ A8 HOURS · '+
+    a8SimulatedCivil()+
+    ' · NOT CURRENT SKY';
+}
+
+function stepA8Hour(direction){
+  if (!a8HourLatest){
+    throw new Error('Native A8 hour reference unavailable');
+  }
+
+  if (!a8HourStep){
+    a8HourStep={
+      ...a8HourLatest,
+      hours:0n
+    };
+  }
+
+  a8HourStep.hours += BigInt(direction);
+
+  // Exact rational offset, evaluated from the original
+  // frozen reference rather than accumulated float steps.
+  const offsetNumerator=
+    a8HourStep.hours*a8HourStep.numerator;
+
+  state.simRaw=
+    a8HourStep.raw+
+    Number(offsetNumerator)/
+    Number(a8HourStep.denominator);
+
+  state.rate=0;
+
+  setModeText();
+
+  $('pageStatus').textContent=
+    'A8 HOUR SIMULATION · NOT CURRENT SKY';
+
+  $('pageStatus').className='status warn';
+}
+
+function mountA8HourControls(){
+  const select=$('viewMultiplier');
+
+  const option=document.createElement('option');
+  option.value='0';
+  option.textContent='A8 HOUR STEP';
+  option.disabled=true;
+  select.appendChild(option);
+
+  const panel=document.createElement('div');
+  panel.id='a8-hour-step-controls';
+
+  panel.style.cssText=
+    'display:flex;flex-wrap:wrap;align-items:center;'+
+    'gap:8px;margin:12px 0;padding:10px;'+
+    'border:1px solid currentColor;border-radius:8px;';
+
+  const title=document.createElement('strong');
+  title.textContent='A8 HOUR SIMULATOR';
+  panel.appendChild(title);
+
+  function button(label,action){
+    const b=document.createElement('button');
+    b.type='button';
+    b.textContent=label;
+    b.style.cssText='padding:8px 12px;cursor:pointer;';
+
+    b.addEventListener('click',async ()=>{
+      try {
+        await action();
+      } catch(e) {
+        const status=$('a8-hour-step-status');
+        status.textContent=String(e.message||e);
+        console.warn(e);
+      }
+    });
+
+    panel.appendChild(b);
+  }
+
+  button('◀ −1 A8 HOUR',()=>stepA8Hour(-1));
+
+  button('LIVE',async ()=>{
+    const saved=a8HourStep;
+    const savedRaw=state.simRaw;
+    const savedRate=state.rate;
+
+    try {
+      await reanchorSkyNow('A8 HOUR SIMULATOR');
+    } catch(e) {
+      a8HourStep=saved;
+      state.simRaw=savedRaw;
+      state.rate=savedRate;
+      setModeText();
+      throw e;
+    }
+  });
+
+  button('+1 A8 HOUR ▶',()=>stepA8Hour(1));
+
+  const label=document.createElement('span');
+  label.id='a8-hour-step-status';
+  label.setAttribute('aria-live','polite');
+  label.style.cssText='flex-basis:100%;font-family:monospace;';
+  panel.appendChild(label);
+
+  const placement=select.closest('label')||select;
+  placement.insertAdjacentElement('afterend',panel);
+
+  updateA8HourPanel();
+}
+
+// END A8_HOUR_STEP_SIMULATOR_V1
+
 function setModeText(){
+  updateA8HourPanel();
+
+  if (state.rate === 0 && a8HourStep){
+    $('viewMultiplier').value='0';
+    $('viewMultiplierLabel').textContent='A8 HOUR STEP';
+    $('viewModeShort').textContent='NOT CURRENT SKY';
+    $('viewModeBanner').firstChild.textContent=
+      'A8 HOUR SIMULATION · NOT CURRENT SKY ';
+    $('viewModeDetail').textContent=
+      'Frozen native-model reference. Each step is exactly one A8 hour.';
+    $('anchorPolicy').textContent='SIMULATION DETACHED';
+    $('a8-native-selected-rate').textContent='A8 HOUR STEP';
+    $('a8-native-base-period').textContent=
+      fmt(state.ganymedeFull,3);
+    $('a8-native-period-equation').textContent=
+      'Natural orbital periods remain unchanged.';
+
+    const ids={
+      Io:'a8-native-io-period',
+      Europa:'a8-native-europa-period',
+      Ganymede:'a8-native-ganymede-period',
+      Callisto:'a8-native-callisto-period'
+    };
+
+    for (const m of state.moons){
+      $(ids[m.name]).textContent=
+        fmt(naturalOrbitRaw(m),3);
+    }
+
+    return;
+  }
+
   const live = state.rate === 1;
 
   $('viewMultiplier').value =
@@ -1580,6 +1807,7 @@ async function refreshPhysical(){
   if (state.rate !== 1 && state.simRaw != null && previous != null)
     state.simRaw += (raw-previous)*state.rate;
   state.naturalRaw=raw;
+  captureA8HourReference(clock,raw);
 
   // Read-only carrier display. Failure here must not hide Jupiter's moons.
   try {
@@ -1611,6 +1839,7 @@ async function reanchorSkyNow(reason='USER'){
 
   await refreshPhysical();
 
+  a8HourStep=null;
   state.rate=1;
 
   setModeText();
@@ -1624,6 +1853,7 @@ async function reanchorSkyNow(reason='USER'){
 
 function enterSimulation(rate){
   const current=displayRawNow();
+  a8HourStep=null;
 
   if (!Number.isFinite(current))
     throw new Error(
@@ -2209,6 +2439,8 @@ async function bootstrap(){
 
   await refreshComparison();
 }
+
+mountA8HourControls();
 
 $('viewMultiplier').addEventListener(
   'change',
