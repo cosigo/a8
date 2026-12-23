@@ -35,79 +35,6 @@
   ],
   "events": [
     {
-      "id": "quadrantids-2026",
-      "title": "QUADRANTIDS · MAXIMUM",
-      "category": "METEOR",
-      "status": "CATALOGUED",
-      "precisionClass": "WINDOW",
-      "a8": {
-        "yearCycle4": 1,
-        "yearCycleLabel": "B",
-        "yearDay": 14,
-        "yearDayOctal": "16₈",
-        "calendarRegion": "STRUCTURED",
-        "monthIndex": 0,
-        "monthOctal": "0₈",
-        "monthDay": 14,
-        "quickDate": "(0) 14",
-        "time": {
-          "dayPhase17CenterApprox": 117237,
-          "decimalHHMMSSApprox": "28:39:53",
-          "octalHHMMSSApprox": "34:47:65₈",
-          "sourcePrecision": "MINUTE"
-        },
-        "publicDate": {
-          "display": "(0) 14 · 2026",
-          "quick": "(0) 14",
-          "compass": "N 14 · 2026",
-          "named": "North · Terra · Air · 2026",
-          "symbolic": "0₈ · ⊕ · 🜁",
-          "month": 0,
-          "planetaryWeek": "Terra",
-          "elementDay": "Air",
-          "legacyYearBridge": 2026
-        }
-      },
-      "summary": "Sharp Quadrantid maximum; bright Moon compromises the 2026 visual return.",
-      "detailAnchor": "quadrantids-2026",
-      "sourceKey": "IMO_METEOR_CALENDAR_2026",
-      "legacyProvenance": {
-        "date": "2026-01-03",
-        "timescale": "UT",
-        "timeUT": "21:28",
-        "timePrecision": "MINUTE"
-      },
-      "sky": {
-        "mode": "FIXED_RADIANT_APPROX",
-        "coordinateSystem": "A8_CELESTIAL",
-        "longitude512": 326.4,
-        "latitude256": 57.6,
-        "sourceEquatorial": {
-          "raDeg": 229.5,
-          "decDeg": 49.5
-        },
-        "referenceStars": [],
-        "sourcePrecision": "PUBLISHED_RADIANT_APPROX",
-        "generalXY": {
-          "x": 326,
-          "y": 58,
-          "decimal": "X 326 · Y 58",
-          "octal": "X 506₈ · Y 72₈",
-          "precisionClass": "GENERAL_WHOLE_A8_GRID",
-          "purpose": "Public ballpark position on the A8 512 × 256 celestial sheet.",
-          "finerSourceCoordinate": {
-            "x": 326.4,
-            "y": 57.6
-          }
-        },
-        "generalXYStatus": "READY"
-      },
-      "eventData": {
-        "code": "QUA",
-        "zhr": 80
-      }
-    },
-    {
       "id": "perihelion-2026",
       "title": "PERIHELION",
       "category": "ORBITAL",
@@ -116,13 +43,13 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 14,
-        "yearDayOctal": "16₈",
+        "yearDay": 3,
+        "yearDayOctal": "3₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 0,
         "monthOctal": "0₈",
-        "monthDay": 14,
-        "quickDate": "(0) 14",
+        "monthDay": 3,
+        "quickDate": "(0) 3",
         "time": {
           "dayPhase17CenterApprox": 94208,
           "decimalHHMMSSApprox": "23:00:00",
@@ -130,14 +57,14 @@
           "sourcePrecision": "MINUTE"
         },
         "publicDate": {
-          "display": "(0) 14 · 2026",
-          "quick": "(0) 14",
-          "compass": "N 14 · 2026",
-          "named": "North · Terra · Air · 2026",
-          "symbolic": "0₈ · ⊕ · 🜁",
+          "display": "(0) 3 · 2026",
+          "quick": "(0) 3",
+          "compass": "N 3 · 2026",
+          "named": "North · Mercury · Earth · 2026",
+          "symbolic": "0₈ · ☿ · 🜃",
           "month": 0,
-          "planetaryWeek": "Terra",
-          "elementDay": "Air",
+          "planetaryWeek": "Mercury",
+          "elementDay": "Earth",
           "legacyYearBridge": 2026
         }
       },
@@ -182,6 +109,79 @@
       }
     },
     {
+      "id": "quadrantids-2026",
+      "title": "QUADRANTIDS · MAXIMUM",
+      "category": "METEOR",
+      "status": "CATALOGUED",
+      "precisionClass": "WINDOW",
+      "a8": {
+        "yearCycle4": 1,
+        "yearCycleLabel": "B",
+        "yearDay": 3,
+        "yearDayOctal": "3₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 0,
+        "monthOctal": "0₈",
+        "monthDay": 3,
+        "quickDate": "(0) 3",
+        "time": {
+          "dayPhase17CenterApprox": 117237,
+          "decimalHHMMSSApprox": "28:39:53",
+          "octalHHMMSSApprox": "34:47:65₈",
+          "sourcePrecision": "MINUTE"
+        },
+        "publicDate": {
+          "display": "(0) 3 · 2026",
+          "quick": "(0) 3",
+          "compass": "N 3 · 2026",
+          "named": "North · Mercury · Earth · 2026",
+          "symbolic": "0₈ · ☿ · 🜃",
+          "month": 0,
+          "planetaryWeek": "Mercury",
+          "elementDay": "Earth",
+          "legacyYearBridge": 2026
+        }
+      },
+      "summary": "Sharp Quadrantid maximum; bright Moon compromises the 2026 visual return.",
+      "detailAnchor": "quadrantids-2026",
+      "sourceKey": "IMO_METEOR_CALENDAR_2026",
+      "legacyProvenance": {
+        "date": "2026-01-03",
+        "timescale": "UT",
+        "timeUT": "21:28",
+        "timePrecision": "MINUTE"
+      },
+      "sky": {
+        "mode": "FIXED_RADIANT_APPROX",
+        "coordinateSystem": "A8_CELESTIAL",
+        "longitude512": 326.4,
+        "latitude256": 57.6,
+        "sourceEquatorial": {
+          "raDeg": 229.5,
+          "decDeg": 49.5
+        },
+        "referenceStars": [],
+        "sourcePrecision": "PUBLISHED_RADIANT_APPROX",
+        "generalXY": {
+          "x": 326,
+          "y": 58,
+          "decimal": "X 326 · Y 58",
+          "octal": "X 506₈ · Y 72₈",
+          "precisionClass": "GENERAL_WHOLE_A8_GRID",
+          "purpose": "Public ballpark position on the A8 512 × 256 celestial sheet.",
+          "finerSourceCoordinate": {
+            "x": 326.4,
+            "y": 57.6
+          }
+        },
+        "generalXYStatus": "READY"
+      },
+      "eventData": {
+        "code": "QUA",
+        "zhr": 80
+      }
+    },
+    {
       "id": "24p-schaumasse-perihelion-2026",
       "title": "24P/SCHAUMASSE · PERIHELION",
       "category": "COMET",
@@ -190,22 +190,22 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 19,
-        "yearDayOctal": "23₈",
+        "yearDay": 8,
+        "yearDayOctal": "10₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 0,
         "monthOctal": "0₈",
-        "monthDay": 19,
-        "quickDate": "(0) 19",
+        "monthDay": 8,
+        "quickDate": "(0) 8",
         "publicDate": {
-          "display": "(0) 19 · 2026",
-          "quick": "(0) 19",
-          "compass": "N 19 · 2026",
-          "named": "North · Mars · Air · 2026",
-          "symbolic": "0₈ · ♂ · 🜁",
+          "display": "(0) 8 · 2026",
+          "quick": "(0) 8",
+          "compass": "N 8 · 2026",
+          "named": "North · Venus · Earth · 2026",
+          "symbolic": "0₈ · ♀ · 🜃",
           "month": 0,
-          "planetaryWeek": "Mars",
-          "elementDay": "Air",
+          "planetaryWeek": "Venus",
+          "elementDay": "Earth",
           "legacyYearBridge": 2026
         }
       },
@@ -260,22 +260,22 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 21,
-        "yearDayOctal": "25₈",
+        "yearDay": 10,
+        "yearDayOctal": "12₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 0,
         "monthOctal": "0₈",
-        "monthDay": 21,
-        "quickDate": "(0) 21",
+        "monthDay": 10,
+        "quickDate": "(0) 10",
         "publicDate": {
-          "display": "(0) 21 · 2026",
-          "quick": "(0) 21",
-          "compass": "N 21 · 2026",
-          "named": "North · Jupiter · Fire · 2026",
-          "symbolic": "0₈ · ♃ · 🜂",
+          "display": "(0) 10 · 2026",
+          "quick": "(0) 10",
+          "compass": "N 10 · 2026",
+          "named": "North · Venus · Aether · 2026",
+          "symbolic": "0₈ · ♀ · ✡",
           "month": 0,
-          "planetaryWeek": "Jupiter",
-          "elementDay": "Fire",
+          "planetaryWeek": "Venus",
+          "elementDay": "Aether",
           "legacyYearBridge": 2026
         }
       },
@@ -326,22 +326,22 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 31,
-        "yearDayOctal": "37₈",
+        "yearDay": 20,
+        "yearDayOctal": "24₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 0,
         "monthOctal": "0₈",
-        "monthDay": 31,
-        "quickDate": "(0) 31",
+        "monthDay": 20,
+        "quickDate": "(0) 20",
         "publicDate": {
-          "display": "(0) 31 · 2026",
-          "quick": "(0) 31",
-          "compass": "N 31 · 2026",
-          "named": "North · Uranus · Fire · 2026",
-          "symbolic": "0₈ · ♅ · 🜂",
+          "display": "(0) 20 · 2026",
+          "quick": "(0) 20",
+          "compass": "N 20 · 2026",
+          "named": "North · Mars · Aether · 2026",
+          "symbolic": "0₈ · ♂ · ✡",
           "month": 0,
-          "planetaryWeek": "Uranus",
-          "elementDay": "Fire",
+          "planetaryWeek": "Mars",
+          "elementDay": "Aether",
           "legacyYearBridge": 2026
         }
       },
@@ -396,13 +396,13 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 59,
-        "yearDayOctal": "73₈",
+        "yearDay": 48,
+        "yearDayOctal": "60₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 1,
         "monthOctal": "1₈",
-        "monthDay": 14,
-        "quickDate": "(1) 14",
+        "monthDay": 3,
+        "quickDate": "(1) 3",
         "time": {
           "dayPhase17CenterApprox": 66727,
           "decimalHHMMSSApprox": "16:18:39",
@@ -410,14 +410,14 @@
           "sourcePrecision": "SECOND"
         },
         "publicDate": {
-          "display": "(1) 14 · 2026",
-          "quick": "(1) 14",
-          "compass": "NE 14 · 2026",
-          "named": "Northeast · Terra · Air · 2026",
-          "symbolic": "1₈ · ⊕ · 🜁",
+          "display": "(1) 3 · 2026",
+          "quick": "(1) 3",
+          "compass": "NE 3 · 2026",
+          "named": "Northeast · Mercury · Earth · 2026",
+          "symbolic": "1₈ · ☿ · 🜃",
           "month": 1,
-          "planetaryWeek": "Terra",
-          "elementDay": "Air",
+          "planetaryWeek": "Mercury",
+          "elementDay": "Earth",
           "legacyYearBridge": 2026
         }
       },
@@ -474,13 +474,13 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 73,
-        "yearDayOctal": "111₈",
+        "yearDay": 62,
+        "yearDayOctal": "76₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 1,
         "monthOctal": "1₈",
-        "monthDay": 28,
-        "quickDate": "(1) 28",
+        "monthDay": 17,
+        "quickDate": "(1) 17",
         "time": {
           "dayPhase17CenterApprox": 63248,
           "decimalHHMMSSApprox": "15:28:16",
@@ -488,14 +488,14 @@
           "sourcePrecision": "SECOND"
         },
         "publicDate": {
-          "display": "(1) 28 · 2026",
-          "quick": "(1) 28",
-          "compass": "NE 28 · 2026",
-          "named": "Northeast · Saturn · Earth · 2026",
-          "symbolic": "1₈ · ♄ · 🜃",
+          "display": "(1) 17 · 2026",
+          "quick": "(1) 17",
+          "compass": "NE 17 · 2026",
+          "named": "Northeast · Mars · Water · 2026",
+          "symbolic": "1₈ · ♂ · 🜄",
           "month": 1,
-          "planetaryWeek": "Saturn",
-          "elementDay": "Earth",
+          "planetaryWeek": "Mars",
+          "elementDay": "Water",
           "legacyYearBridge": 2026
         }
       },
@@ -555,22 +555,22 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 88,
-        "yearDayOctal": "130₈",
+        "yearDay": 77,
+        "yearDayOctal": "115₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 1,
         "monthOctal": "1₈",
-        "monthDay": 43,
-        "quickDate": "(1) 43",
+        "monthDay": 32,
+        "quickDate": "(1) 32",
         "publicDate": {
-          "display": "(1) 43 · 2026",
-          "quick": "(1) 43",
-          "compass": "NE 43 · 2026",
-          "named": "Northeast · Pluto · Earth · 2026",
-          "symbolic": "1₈ · ♇ · 🜃",
+          "display": "(1) 32 · 2026",
+          "quick": "(1) 32",
+          "compass": "NE 32 · 2026",
+          "named": "Northeast · Uranus · Water · 2026",
+          "symbolic": "1₈ · ♅ · 🜄",
           "month": 1,
-          "planetaryWeek": "Pluto",
-          "elementDay": "Earth",
+          "planetaryWeek": "Uranus",
+          "elementDay": "Water",
           "legacyYearBridge": 2026
         }
       },
@@ -625,13 +625,13 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 90,
-        "yearDayOctal": "132₈",
+        "yearDay": 79,
+        "yearDayOctal": "117₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 1,
         "monthOctal": "1₈",
-        "monthDay": 45,
-        "quickDate": "(1) 45",
+        "monthDay": 34,
+        "quickDate": "(1) 34",
         "time": {
           "dayPhase17CenterApprox": 80646,
           "decimalHHMMSSApprox": "19:44:06",
@@ -639,14 +639,14 @@
           "sourcePrecision": "MINUTE"
         },
         "publicDate": {
-          "display": "(1) 45 · 2026",
-          "quick": "(1) 45",
-          "compass": "NE 45 · 2026",
-          "named": "Northeast · Pluto · Aether · 2026",
-          "symbolic": "1₈ · ♇ · ✡",
+          "display": "(1) 34 · 2026",
+          "quick": "(1) 34",
+          "compass": "NE 34 · 2026",
+          "named": "Northeast · Uranus · Air · 2026",
+          "symbolic": "1₈ · ♅ · 🜁",
           "month": 1,
-          "planetaryWeek": "Pluto",
-          "elementDay": "Aether",
+          "planetaryWeek": "Uranus",
+          "elementDay": "Air",
           "legacyYearBridge": 2026
         }
       },
@@ -699,13 +699,13 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 105,
-        "yearDayOctal": "151₈",
+        "yearDay": 94,
+        "yearDayOctal": "136₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 2,
         "monthOctal": "2₈",
-        "monthDay": 15,
-        "quickDate": "(2) 15",
+        "monthDay": 4,
+        "quickDate": "(2) 4",
         "time": {
           "dayPhase17CenterApprox": 73728,
           "decimalHHMMSSApprox": "18:00:00",
@@ -713,14 +713,14 @@
           "sourcePrecision": "APPROX_MINUTE"
         },
         "publicDate": {
-          "display": "(2) 15 · 2026",
-          "quick": "(2) 15",
-          "compass": "E 15 · 2026",
-          "named": "East · Terra · Aether · 2026",
-          "symbolic": "2₈ · ⊕ · ✡",
+          "display": "(2) 4 · 2026",
+          "quick": "(2) 4",
+          "compass": "E 4 · 2026",
+          "named": "East · Mercury · Air · 2026",
+          "symbolic": "2₈ · ☿ · 🜁",
           "month": 2,
-          "planetaryWeek": "Terra",
-          "elementDay": "Aether",
+          "planetaryWeek": "Mercury",
+          "elementDay": "Air",
           "legacyYearBridge": 2026
         }
       },
@@ -778,22 +778,22 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 120,
-        "yearDayOctal": "170₈",
+        "yearDay": 109,
+        "yearDayOctal": "155₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 2,
         "monthOctal": "2₈",
-        "monthDay": 30,
-        "quickDate": "(2) 30",
+        "monthDay": 19,
+        "quickDate": "(2) 19",
         "publicDate": {
-          "display": "(2) 30 · 2026",
-          "quick": "(2) 30",
-          "compass": "E 30 · 2026",
-          "named": "East · Saturn · Aether · 2026",
-          "symbolic": "2₈ · ♄ · ✡",
+          "display": "(2) 19 · 2026",
+          "quick": "(2) 19",
+          "compass": "E 19 · 2026",
+          "named": "East · Mars · Air · 2026",
+          "symbolic": "2₈ · ♂ · 🜁",
           "month": 2,
-          "planetaryWeek": "Saturn",
-          "elementDay": "Aether",
+          "planetaryWeek": "Mars",
+          "elementDay": "Air",
           "legacyYearBridge": 2026
         }
       },
@@ -852,22 +852,22 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 123,
-        "yearDayOctal": "173₈",
+        "yearDay": 112,
+        "yearDayOctal": "160₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 2,
         "monthOctal": "2₈",
-        "monthDay": 33,
-        "quickDate": "(2) 33",
+        "monthDay": 22,
+        "quickDate": "(2) 22",
         "publicDate": {
-          "display": "(2) 33 · 2026",
-          "quick": "(2) 33",
-          "compass": "E 33 · 2026",
-          "named": "East · Uranus · Earth · 2026",
-          "symbolic": "2₈ · ♅ · 🜃",
+          "display": "(2) 22 · 2026",
+          "quick": "(2) 22",
+          "compass": "E 22 · 2026",
+          "named": "East · Jupiter · Water · 2026",
+          "symbolic": "2₈ · ♃ · 🜄",
           "month": 2,
-          "planetaryWeek": "Uranus",
-          "elementDay": "Earth",
+          "planetaryWeek": "Jupiter",
+          "elementDay": "Water",
           "legacyYearBridge": 2026
         }
       },
@@ -917,22 +917,22 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 137,
-        "yearDayOctal": "211₈",
+        "yearDay": 126,
+        "yearDayOctal": "176₈",
         "calendarRegion": "STRUCTURED",
-        "monthIndex": 3,
-        "monthOctal": "3₈",
-        "monthDay": 2,
-        "quickDate": "(3) 2",
+        "monthIndex": 2,
+        "monthOctal": "2₈",
+        "monthDay": 36,
+        "quickDate": "(2) 36",
         "publicDate": {
-          "display": "(3) 2 · 2026",
-          "quick": "(3) 2",
-          "compass": "SE 2 · 2026",
-          "named": "Southeast · Mercury · Water · 2026",
-          "symbolic": "3₈ · ☿ · 🜄",
-          "month": 3,
-          "planetaryWeek": "Mercury",
-          "elementDay": "Water",
+          "display": "(2) 36 · 2026",
+          "quick": "(2) 36",
+          "compass": "E 36 · 2026",
+          "named": "East · Neptune · Fire · 2026",
+          "symbolic": "2₈ · ♆ · 🜂",
+          "month": 2,
+          "planetaryWeek": "Neptune",
+          "elementDay": "Fire",
           "legacyYearBridge": 2026
         }
       },
@@ -982,13 +982,13 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 162,
-        "yearDayOctal": "242₈",
+        "yearDay": 151,
+        "yearDayOctal": "227₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 3,
         "monthOctal": "3₈",
-        "monthDay": 27,
-        "quickDate": "(3) 27",
+        "monthDay": 16,
+        "quickDate": "(3) 16",
         "time": {
           "dayPhase17CenterApprox": 61713,
           "decimalHHMMSSApprox": "15:04:17",
@@ -996,14 +996,14 @@
           "sourcePrecision": "MINUTE"
         },
         "publicDate": {
-          "display": "(3) 27 · 2026",
-          "quick": "(3) 27",
-          "compass": "SE 27 · 2026",
-          "named": "Southeast · Saturn · Water · 2026",
-          "symbolic": "3₈ · ♄ · 🜄",
+          "display": "(3) 16 · 2026",
+          "quick": "(3) 16",
+          "compass": "SE 16 · 2026",
+          "named": "Southeast · Mars · Fire · 2026",
+          "symbolic": "3₈ · ♂ · 🜂",
           "month": 3,
-          "planetaryWeek": "Saturn",
-          "elementDay": "Water",
+          "planetaryWeek": "Mars",
+          "elementDay": "Fire",
           "legacyYearBridge": 2026
         }
       },
@@ -1059,22 +1059,22 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 171,
-        "yearDayOctal": "253₈",
+        "yearDay": 160,
+        "yearDayOctal": "240₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 3,
         "monthOctal": "3₈",
-        "monthDay": 36,
-        "quickDate": "(3) 36",
+        "monthDay": 25,
+        "quickDate": "(3) 25",
         "publicDate": {
-          "display": "(3) 36 · 2026",
-          "quick": "(3) 36",
-          "compass": "SE 36 · 2026",
-          "named": "Southeast · Neptune · Fire · 2026",
-          "symbolic": "3₈ · ♆ · 🜂",
+          "display": "(3) 25 · 2026",
+          "quick": "(3) 25",
+          "compass": "SE 25 · 2026",
+          "named": "Southeast · Jupiter · Aether · 2026",
+          "symbolic": "3₈ · ♃ · ✡",
           "month": 3,
-          "planetaryWeek": "Neptune",
-          "elementDay": "Fire",
+          "planetaryWeek": "Jupiter",
+          "elementDay": "Aether",
           "legacyYearBridge": 2026
         }
       },
@@ -1128,22 +1128,22 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 176,
-        "yearDayOctal": "260₈",
+        "yearDay": 165,
+        "yearDayOctal": "245₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 3,
         "monthOctal": "3₈",
-        "monthDay": 41,
-        "quickDate": "(3) 41",
+        "monthDay": 30,
+        "quickDate": "(3) 30",
         "publicDate": {
-          "display": "(3) 41 · 2026",
-          "quick": "(3) 41",
-          "compass": "SE 41 · 2026",
-          "named": "Southeast · Pluto · Fire · 2026",
-          "symbolic": "3₈ · ♇ · 🜂",
+          "display": "(3) 30 · 2026",
+          "quick": "(3) 30",
+          "compass": "SE 30 · 2026",
+          "named": "Southeast · Saturn · Aether · 2026",
+          "symbolic": "3₈ · ♄ · ✡",
           "month": 3,
-          "planetaryWeek": "Pluto",
-          "elementDay": "Fire",
+          "planetaryWeek": "Saturn",
+          "elementDay": "Aether",
           "legacyYearBridge": 2026
         }
       },
@@ -1194,22 +1194,22 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 179,
-        "yearDayOctal": "263₈",
+        "yearDay": 168,
+        "yearDayOctal": "250₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 3,
         "monthOctal": "3₈",
-        "monthDay": 44,
-        "quickDate": "(3) 44",
+        "monthDay": 33,
+        "quickDate": "(3) 33",
         "publicDate": {
-          "display": "(3) 44 · 2026",
-          "quick": "(3) 44",
-          "compass": "SE 44 · 2026",
-          "named": "Southeast · Pluto · Air · 2026",
-          "symbolic": "3₈ · ♇ · 🜁",
+          "display": "(3) 33 · 2026",
+          "quick": "(3) 33",
+          "compass": "SE 33 · 2026",
+          "named": "Southeast · Uranus · Earth · 2026",
+          "symbolic": "3₈ · ♅ · 🜃",
           "month": 3,
-          "planetaryWeek": "Pluto",
-          "elementDay": "Air",
+          "planetaryWeek": "Uranus",
+          "elementDay": "Earth",
           "legacyYearBridge": 2026
         }
       },
@@ -1262,13 +1262,13 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 183,
-        "yearDayOctal": "267₈",
+        "yearDay": 172,
+        "yearDayOctal": "254₈",
         "calendarRegion": "STRUCTURED",
-        "monthIndex": 4,
-        "monthOctal": "4₈",
-        "monthDay": 3,
-        "quickDate": "(4) 3",
+        "monthIndex": 3,
+        "monthOctal": "3₈",
+        "monthDay": 37,
+        "quickDate": "(3) 37",
         "time": {
           "dayPhase17CenterApprox": 45875,
           "decimalHHMMSSApprox": "11:12:51",
@@ -1276,14 +1276,14 @@
           "sourcePrecision": "MINUTE"
         },
         "publicDate": {
-          "display": "(4) 3 · 2026",
-          "quick": "(4) 3",
-          "compass": "S 3 · 2026",
-          "named": "South · Mercury · Earth · 2026",
-          "symbolic": "4₈ · ☿ · 🜃",
-          "month": 4,
-          "planetaryWeek": "Mercury",
-          "elementDay": "Earth",
+          "display": "(3) 37 · 2026",
+          "quick": "(3) 37",
+          "compass": "SE 37 · 2026",
+          "named": "Southeast · Neptune · Water · 2026",
+          "symbolic": "3₈ · ♆ · 🜄",
+          "month": 3,
+          "planetaryWeek": "Neptune",
+          "elementDay": "Water",
           "legacyYearBridge": 2026
         }
       },
@@ -1336,13 +1336,13 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 198,
-        "yearDayOctal": "306₈",
+        "yearDay": 187,
+        "yearDayOctal": "273₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 4,
         "monthOctal": "4₈",
-        "monthDay": 18,
-        "quickDate": "(4) 18",
+        "monthDay": 7,
+        "quickDate": "(4) 7",
         "time": {
           "dayPhase17CenterApprox": 95573,
           "decimalHHMMSSApprox": "23:21:21",
@@ -1350,14 +1350,14 @@
           "sourcePrecision": "MINUTE"
         },
         "publicDate": {
-          "display": "(4) 18 · 2026",
-          "quick": "(4) 18",
-          "compass": "S 18 · 2026",
-          "named": "South · Mars · Earth · 2026",
-          "symbolic": "4₈ · ♂ · 🜃",
+          "display": "(4) 7 · 2026",
+          "quick": "(4) 7",
+          "compass": "S 7 · 2026",
+          "named": "South · Venus · Water · 2026",
+          "symbolic": "4₈ · ♀ · 🜄",
           "month": 4,
-          "planetaryWeek": "Mars",
-          "elementDay": "Earth",
+          "planetaryWeek": "Venus",
+          "elementDay": "Water",
           "legacyYearBridge": 2026
         }
       },
@@ -1410,22 +1410,22 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 223,
-        "yearDayOctal": "337₈",
+        "yearDay": 212,
+        "yearDayOctal": "324₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 4,
         "monthOctal": "4₈",
-        "monthDay": 43,
-        "quickDate": "(4) 43",
+        "monthDay": 32,
+        "quickDate": "(4) 32",
         "publicDate": {
-          "display": "(4) 43 · 2026",
-          "quick": "(4) 43",
-          "compass": "S 43 · 2026",
-          "named": "South · Pluto · Earth · 2026",
-          "symbolic": "4₈ · ♇ · 🜃",
+          "display": "(4) 32 · 2026",
+          "quick": "(4) 32",
+          "compass": "S 32 · 2026",
+          "named": "South · Uranus · Water · 2026",
+          "symbolic": "4₈ · ♅ · 🜄",
           "month": 4,
-          "planetaryWeek": "Pluto",
-          "elementDay": "Earth",
+          "planetaryWeek": "Uranus",
+          "elementDay": "Water",
           "legacyYearBridge": 2026
         }
       },
@@ -1475,22 +1475,22 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 223,
-        "yearDayOctal": "337₈",
+        "yearDay": 212,
+        "yearDayOctal": "324₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 4,
         "monthOctal": "4₈",
-        "monthDay": 43,
-        "quickDate": "(4) 43",
+        "monthDay": 32,
+        "quickDate": "(4) 32",
         "publicDate": {
-          "display": "(4) 43 · 2026",
-          "quick": "(4) 43",
-          "compass": "S 43 · 2026",
-          "named": "South · Pluto · Earth · 2026",
-          "symbolic": "4₈ · ♇ · 🜃",
+          "display": "(4) 32 · 2026",
+          "quick": "(4) 32",
+          "compass": "S 32 · 2026",
+          "named": "South · Uranus · Water · 2026",
+          "symbolic": "4₈ · ♅ · 🜄",
           "month": 4,
-          "planetaryWeek": "Pluto",
-          "elementDay": "Earth",
+          "planetaryWeek": "Uranus",
+          "elementDay": "Water",
           "legacyYearBridge": 2026
         }
       },
@@ -1540,22 +1540,22 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 225,
-        "yearDayOctal": "341₈",
+        "yearDay": 214,
+        "yearDayOctal": "326₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 4,
         "monthOctal": "4₈",
-        "monthDay": 45,
-        "quickDate": "(4) 45",
+        "monthDay": 34,
+        "quickDate": "(4) 34",
         "publicDate": {
-          "display": "(4) 45 · 2026",
-          "quick": "(4) 45",
-          "compass": "S 45 · 2026",
-          "named": "South · Pluto · Aether · 2026",
-          "symbolic": "4₈ · ♇ · ✡",
+          "display": "(4) 34 · 2026",
+          "quick": "(4) 34",
+          "compass": "S 34 · 2026",
+          "named": "South · Uranus · Air · 2026",
+          "symbolic": "4₈ · ♅ · 🜁",
           "month": 4,
-          "planetaryWeek": "Pluto",
-          "elementDay": "Aether",
+          "planetaryWeek": "Uranus",
+          "elementDay": "Air",
           "legacyYearBridge": 2026
         }
       },
@@ -1610,27 +1610,27 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 231,
-        "yearDayOctal": "347₈",
+        "yearDay": 220,
+        "yearDayOctal": "334₈",
         "calendarRegion": "STRUCTURED",
-        "monthIndex": 5,
-        "monthOctal": "5₈",
-        "monthDay": 6,
-        "quickDate": "(5) 6",
+        "monthIndex": 4,
+        "monthOctal": "4₈",
+        "monthDay": 40,
+        "quickDate": "(4) 40",
         "timeWindow": {
           "start": "01:22:48",
           "end": "02:44:06",
           "approximate": true
         },
         "publicDate": {
-          "display": "(5) 6 · 2026",
-          "quick": "(5) 6",
-          "compass": "SW 6 · 2026",
-          "named": "Southwest · Venus · Fire · 2026",
-          "symbolic": "5₈ · ♀ · 🜂",
-          "month": 5,
-          "planetaryWeek": "Venus",
-          "elementDay": "Fire",
+          "display": "(4) 40 · 2026",
+          "quick": "(4) 40",
+          "compass": "S 40 · 2026",
+          "named": "South · Neptune · Aether · 2026",
+          "symbolic": "4₈ · ♆ · ✡",
+          "month": 4,
+          "planetaryWeek": "Neptune",
+          "elementDay": "Aether",
           "legacyYearBridge": 2026
         }
       },
@@ -1688,13 +1688,13 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 235,
-        "yearDayOctal": "353₈",
+        "yearDay": 224,
+        "yearDayOctal": "340₈",
         "calendarRegion": "STRUCTURED",
-        "monthIndex": 5,
-        "monthOctal": "5₈",
-        "monthDay": 10,
-        "quickDate": "(5) 10",
+        "monthIndex": 4,
+        "monthOctal": "4₈",
+        "monthDay": 44,
+        "quickDate": "(4) 44",
         "time": {
           "dayPhase17CenterApprox": 97128,
           "decimalHHMMSSApprox": "23:45:40",
@@ -1702,14 +1702,14 @@
           "sourcePrecision": "SECOND"
         },
         "publicDate": {
-          "display": "(5) 10 · 2026",
-          "quick": "(5) 10",
-          "compass": "SW 10 · 2026",
-          "named": "Southwest · Venus · Aether · 2026",
-          "symbolic": "5₈ · ♀ · ✡",
-          "month": 5,
-          "planetaryWeek": "Venus",
-          "elementDay": "Aether",
+          "display": "(4) 44 · 2026",
+          "quick": "(4) 44",
+          "compass": "S 44 · 2026",
+          "named": "South · Pluto · Air · 2026",
+          "symbolic": "4₈ · ♇ · 🜁",
+          "month": 4,
+          "planetaryWeek": "Pluto",
+          "elementDay": "Air",
           "legacyYearBridge": 2026
         }
       },
@@ -1766,27 +1766,27 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 236,
-        "yearDayOctal": "354₈",
+        "yearDay": 225,
+        "yearDayOctal": "341₈",
         "calendarRegion": "STRUCTURED",
-        "monthIndex": 5,
-        "monthOctal": "5₈",
-        "monthDay": 11,
-        "quickDate": "(5) 11",
+        "monthIndex": 4,
+        "monthOctal": "4₈",
+        "monthDay": 45,
+        "quickDate": "(4) 45",
         "timeWindow": {
           "start": "02:42:43",
           "end": "05:21:21",
           "approximate": true
         },
         "publicDate": {
-          "display": "(5) 11 · 2026",
-          "quick": "(5) 11",
-          "compass": "SW 11 · 2026",
-          "named": "Southwest · Terra · Fire · 2026",
-          "symbolic": "5₈ · ⊕ · 🜂",
-          "month": 5,
-          "planetaryWeek": "Terra",
-          "elementDay": "Fire",
+          "display": "(4) 45 · 2026",
+          "quick": "(4) 45",
+          "compass": "S 45 · 2026",
+          "named": "South · Pluto · Aether · 2026",
+          "symbolic": "4₈ · ♇ · ✡",
+          "month": 4,
+          "planetaryWeek": "Pluto",
+          "elementDay": "Aether",
           "legacyYearBridge": 2026
         }
       },
@@ -1840,13 +1840,13 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 251,
-        "yearDayOctal": "373₈",
+        "yearDay": 240,
+        "yearDayOctal": "360₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 5,
         "monthOctal": "5₈",
-        "monthDay": 26,
-        "quickDate": "(5) 26",
+        "monthDay": 15,
+        "quickDate": "(5) 15",
         "time": {
           "dayPhase17CenterApprox": 23126,
           "decimalHHMMSSApprox": "05:41:22",
@@ -1854,14 +1854,14 @@
           "sourcePrecision": "SECOND"
         },
         "publicDate": {
-          "display": "(5) 26 · 2026",
-          "quick": "(5) 26",
-          "compass": "SW 26 · 2026",
-          "named": "Southwest · Saturn · Fire · 2026",
-          "symbolic": "5₈ · ♄ · 🜂",
+          "display": "(5) 15 · 2026",
+          "quick": "(5) 15",
+          "compass": "SW 15 · 2026",
+          "named": "Southwest · Terra · Aether · 2026",
+          "symbolic": "5₈ · ⊕ · ✡",
           "month": 5,
-          "planetaryWeek": "Saturn",
-          "elementDay": "Fire",
+          "planetaryWeek": "Terra",
+          "elementDay": "Aether",
           "legacyYearBridge": 2026
         }
       },
@@ -1921,13 +1921,13 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 263,
-        "yearDayOctal": "407₈",
+        "yearDay": 252,
+        "yearDayOctal": "374₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 5,
         "monthOctal": "5₈",
-        "monthDay": 38,
-        "quickDate": "(5) 38",
+        "monthDay": 27,
+        "quickDate": "(5) 27",
         "time": {
           "dayPhase17CenterApprox": 98304,
           "decimalHHMMSSApprox": "24:00:00",
@@ -1935,14 +1935,14 @@
           "sourcePrecision": "HOUR"
         },
         "publicDate": {
-          "display": "(5) 38 · 2026",
-          "quick": "(5) 38",
-          "compass": "SW 38 · 2026",
-          "named": "Southwest · Neptune · Earth · 2026",
-          "symbolic": "5₈ · ♆ · 🜃",
+          "display": "(5) 27 · 2026",
+          "quick": "(5) 27",
+          "compass": "SW 27 · 2026",
+          "named": "Southwest · Saturn · Water · 2026",
+          "symbolic": "5₈ · ♄ · 🜄",
           "month": 5,
-          "planetaryWeek": "Neptune",
-          "elementDay": "Earth",
+          "planetaryWeek": "Saturn",
+          "elementDay": "Water",
           "legacyYearBridge": 2026
         }
       },
@@ -1994,22 +1994,22 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 268,
-        "yearDayOctal": "414₈",
+        "yearDay": 257,
+        "yearDayOctal": "401₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 5,
         "monthOctal": "5₈",
-        "monthDay": 43,
-        "quickDate": "(5) 43",
+        "monthDay": 32,
+        "quickDate": "(5) 32",
         "publicDate": {
-          "display": "(5) 43 · 2026",
-          "quick": "(5) 43",
-          "compass": "SW 43 · 2026",
-          "named": "Southwest · Pluto · Earth · 2026",
-          "symbolic": "5₈ · ♇ · 🜃",
+          "display": "(5) 32 · 2026",
+          "quick": "(5) 32",
+          "compass": "SW 32 · 2026",
+          "named": "Southwest · Uranus · Water · 2026",
+          "symbolic": "5₈ · ♅ · 🜄",
           "month": 5,
-          "planetaryWeek": "Pluto",
-          "elementDay": "Earth",
+          "planetaryWeek": "Uranus",
+          "elementDay": "Water",
           "legacyYearBridge": 2026
         }
       },
@@ -2062,13 +2062,13 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 277,
-        "yearDayOctal": "425₈",
+        "yearDay": 266,
+        "yearDayOctal": "412₈",
         "calendarRegion": "STRUCTURED",
-        "monthIndex": 6,
-        "monthOctal": "6₈",
-        "monthDay": 7,
-        "quickDate": "(6) 7",
+        "monthIndex": 5,
+        "monthOctal": "5₈",
+        "monthDay": 41,
+        "quickDate": "(5) 41",
         "time": {
           "dayPhase17CenterApprox": 455,
           "decimalHHMMSSApprox": "00:07:07",
@@ -2076,14 +2076,14 @@
           "sourcePrecision": "MINUTE"
         },
         "publicDate": {
-          "display": "(6) 7 · 2026",
-          "quick": "(6) 7",
-          "compass": "W 7 · 2026",
-          "named": "West · Venus · Water · 2026",
-          "symbolic": "6₈ · ♀ · 🜄",
-          "month": 6,
-          "planetaryWeek": "Venus",
-          "elementDay": "Water",
+          "display": "(5) 41 · 2026",
+          "quick": "(5) 41",
+          "compass": "SW 41 · 2026",
+          "named": "Southwest · Pluto · Fire · 2026",
+          "symbolic": "5₈ · ♇ · 🜂",
+          "month": 5,
+          "planetaryWeek": "Pluto",
+          "elementDay": "Fire",
           "legacyYearBridge": 2026
         }
       },
@@ -2136,22 +2136,22 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 279,
-        "yearDayOctal": "427₈",
+        "yearDay": 268,
+        "yearDayOctal": "414₈",
         "calendarRegion": "STRUCTURED",
-        "monthIndex": 6,
-        "monthOctal": "6₈",
-        "monthDay": 9,
-        "quickDate": "(6) 9",
+        "monthIndex": 5,
+        "monthOctal": "5₈",
+        "monthDay": 43,
+        "quickDate": "(5) 43",
         "publicDate": {
-          "display": "(6) 9 · 2026",
-          "quick": "(6) 9",
-          "compass": "W 9 · 2026",
-          "named": "West · Venus · Air · 2026",
-          "symbolic": "6₈ · ♀ · 🜁",
-          "month": 6,
-          "planetaryWeek": "Venus",
-          "elementDay": "Air",
+          "display": "(5) 43 · 2026",
+          "quick": "(5) 43",
+          "compass": "SW 43 · 2026",
+          "named": "Southwest · Pluto · Earth · 2026",
+          "symbolic": "5₈ · ♇ · 🜃",
+          "month": 5,
+          "planetaryWeek": "Pluto",
+          "elementDay": "Earth",
           "legacyYearBridge": 2026
         }
       },
@@ -2202,22 +2202,22 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 288,
-        "yearDayOctal": "440₈",
+        "yearDay": 277,
+        "yearDayOctal": "425₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 6,
         "monthOctal": "6₈",
-        "monthDay": 18,
-        "quickDate": "(6) 18",
+        "monthDay": 7,
+        "quickDate": "(6) 7",
         "publicDate": {
-          "display": "(6) 18 · 2026",
-          "quick": "(6) 18",
-          "compass": "W 18 · 2026",
-          "named": "West · Mars · Earth · 2026",
-          "symbolic": "6₈ · ♂ · 🜃",
+          "display": "(6) 7 · 2026",
+          "quick": "(6) 7",
+          "compass": "W 7 · 2026",
+          "named": "West · Venus · Water · 2026",
+          "symbolic": "6₈ · ♀ · 🜄",
           "month": 6,
-          "planetaryWeek": "Mars",
-          "elementDay": "Earth",
+          "planetaryWeek": "Venus",
+          "elementDay": "Water",
           "legacyYearBridge": 2026
         }
       },
@@ -2268,13 +2268,13 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 293,
-        "yearDayOctal": "445₈",
+        "yearDay": 282,
+        "yearDayOctal": "432₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 6,
         "monthOctal": "6₈",
-        "monthDay": 23,
-        "quickDate": "(6) 23",
+        "monthDay": 12,
+        "quickDate": "(6) 12",
         "time": {
           "dayPhase17CenterApprox": 5461,
           "decimalHHMMSSApprox": "01:21:21",
@@ -2282,14 +2282,14 @@
           "sourcePrecision": "HOUR"
         },
         "publicDate": {
-          "display": "(6) 23 · 2026",
-          "quick": "(6) 23",
-          "compass": "W 23 · 2026",
-          "named": "West · Jupiter · Earth · 2026",
-          "symbolic": "6₈ · ♃ · 🜃",
+          "display": "(6) 12 · 2026",
+          "quick": "(6) 12",
+          "compass": "W 12 · 2026",
+          "named": "West · Terra · Water · 2026",
+          "symbolic": "6₈ · ⊕ · 🜄",
           "month": 6,
-          "planetaryWeek": "Jupiter",
-          "elementDay": "Earth",
+          "planetaryWeek": "Terra",
+          "elementDay": "Water",
           "legacyYearBridge": 2026
         }
       },
@@ -2341,22 +2341,22 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 298,
-        "yearDayOctal": "452₈",
+        "yearDay": 287,
+        "yearDayOctal": "437₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 6,
         "monthOctal": "6₈",
-        "monthDay": 28,
-        "quickDate": "(6) 28",
+        "monthDay": 17,
+        "quickDate": "(6) 17",
         "publicDate": {
-          "display": "(6) 28 · 2026",
-          "quick": "(6) 28",
-          "compass": "W 28 · 2026",
-          "named": "West · Saturn · Earth · 2026",
-          "symbolic": "6₈ · ♄ · 🜃",
+          "display": "(6) 17 · 2026",
+          "quick": "(6) 17",
+          "compass": "W 17 · 2026",
+          "named": "West · Mars · Water · 2026",
+          "symbolic": "6₈ · ♂ · 🜄",
           "month": 6,
-          "planetaryWeek": "Saturn",
-          "elementDay": "Earth",
+          "planetaryWeek": "Mars",
+          "elementDay": "Water",
           "legacyYearBridge": 2026
         }
       },
@@ -2407,22 +2407,22 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 305,
-        "yearDayOctal": "461₈",
+        "yearDay": 294,
+        "yearDayOctal": "446₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 6,
         "monthOctal": "6₈",
-        "monthDay": 35,
-        "quickDate": "(6) 35",
+        "monthDay": 24,
+        "quickDate": "(6) 24",
         "publicDate": {
-          "display": "(6) 35 · 2026",
-          "quick": "(6) 35",
-          "compass": "W 35 · 2026",
-          "named": "West · Uranus · Aether · 2026",
-          "symbolic": "6₈ · ♅ · ✡",
+          "display": "(6) 24 · 2026",
+          "quick": "(6) 24",
+          "compass": "W 24 · 2026",
+          "named": "West · Jupiter · Air · 2026",
+          "symbolic": "6₈ · ♃ · 🜁",
           "month": 6,
-          "planetaryWeek": "Uranus",
-          "elementDay": "Aether",
+          "planetaryWeek": "Jupiter",
+          "elementDay": "Air",
           "legacyYearBridge": 2026
         }
       },
@@ -2472,22 +2472,22 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 320,
-        "yearDayOctal": "500₈",
+        "yearDay": 309,
+        "yearDayOctal": "465₈",
         "calendarRegion": "STRUCTURED",
-        "monthIndex": 7,
-        "monthOctal": "7₈",
-        "monthDay": 5,
-        "quickDate": "(7) 5",
+        "monthIndex": 6,
+        "monthOctal": "6₈",
+        "monthDay": 39,
+        "quickDate": "(6) 39",
         "publicDate": {
-          "display": "(7) 5 · 2026",
-          "quick": "(7) 5",
-          "compass": "NW 5 · 2026",
-          "named": "Northwest · Mercury · Aether · 2026",
-          "symbolic": "7₈ · ☿ · ✡",
-          "month": 7,
-          "planetaryWeek": "Mercury",
-          "elementDay": "Aether",
+          "display": "(6) 39 · 2026",
+          "quick": "(6) 39",
+          "compass": "W 39 · 2026",
+          "named": "West · Neptune · Air · 2026",
+          "symbolic": "6₈ · ♆ · 🜁",
+          "month": 6,
+          "planetaryWeek": "Neptune",
+          "elementDay": "Air",
           "legacyYearBridge": 2026
         }
       },
@@ -2538,22 +2538,22 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 322,
-        "yearDayOctal": "502₈",
+        "yearDay": 311,
+        "yearDayOctal": "467₈",
         "calendarRegion": "STRUCTURED",
-        "monthIndex": 7,
-        "monthOctal": "7₈",
-        "monthDay": 7,
-        "quickDate": "(7) 7",
+        "monthIndex": 6,
+        "monthOctal": "6₈",
+        "monthDay": 41,
+        "quickDate": "(6) 41",
         "publicDate": {
-          "display": "(7) 7 · 2026",
-          "quick": "(7) 7",
-          "compass": "NW 7 · 2026",
-          "named": "Northwest · Venus · Water · 2026",
-          "symbolic": "7₈ · ♀ · 🜄",
-          "month": 7,
-          "planetaryWeek": "Venus",
-          "elementDay": "Water",
+          "display": "(6) 41 · 2026",
+          "quick": "(6) 41",
+          "compass": "W 41 · 2026",
+          "named": "West · Pluto · Fire · 2026",
+          "symbolic": "6₈ · ♇ · 🜂",
+          "month": 6,
+          "planetaryWeek": "Pluto",
+          "elementDay": "Fire",
           "legacyYearBridge": 2026
         }
       },
@@ -2606,22 +2606,22 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 327,
-        "yearDayOctal": "507₈",
+        "yearDay": 316,
+        "yearDayOctal": "474₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 7,
         "monthOctal": "7₈",
-        "monthDay": 12,
-        "quickDate": "(7) 12",
+        "monthDay": 1,
+        "quickDate": "(7) 1",
         "publicDate": {
-          "display": "(7) 12 · 2026",
-          "quick": "(7) 12",
-          "compass": "NW 12 · 2026",
-          "named": "Northwest · Terra · Water · 2026",
-          "symbolic": "7₈ · ⊕ · 🜄",
+          "display": "(7) 1 · 2026",
+          "quick": "(7) 1",
+          "compass": "NW 1 · 2026",
+          "named": "Northwest · Mercury · Fire · 2026",
+          "symbolic": "7₈ · ☿ · 🜂",
           "month": 7,
-          "planetaryWeek": "Terra",
-          "elementDay": "Water",
+          "planetaryWeek": "Mercury",
+          "elementDay": "Fire",
           "legacyYearBridge": 2026
         }
       },
@@ -2671,13 +2671,13 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 332,
-        "yearDayOctal": "514₈",
+        "yearDay": 321,
+        "yearDayOctal": "501₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 7,
         "monthOctal": "7₈",
-        "monthDay": 17,
-        "quickDate": "(7) 17",
+        "monthDay": 6,
+        "quickDate": "(7) 6",
         "time": {
           "dayPhase17CenterApprox": 129707,
           "decimalHHMMSSApprox": "31:42:43",
@@ -2685,14 +2685,14 @@
           "sourcePrecision": "MINUTE"
         },
         "publicDate": {
-          "display": "(7) 17 · 2026",
-          "quick": "(7) 17",
-          "compass": "NW 17 · 2026",
-          "named": "Northwest · Mars · Water · 2026",
-          "symbolic": "7₈ · ♂ · 🜄",
+          "display": "(7) 6 · 2026",
+          "quick": "(7) 6",
+          "compass": "NW 6 · 2026",
+          "named": "Northwest · Venus · Fire · 2026",
+          "symbolic": "7₈ · ♀ · 🜂",
           "month": 7,
-          "planetaryWeek": "Mars",
-          "elementDay": "Water",
+          "planetaryWeek": "Venus",
+          "elementDay": "Fire",
           "legacyYearBridge": 2026
         }
       },
@@ -2744,22 +2744,22 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 340,
-        "yearDayOctal": "524₈",
+        "yearDay": 329,
+        "yearDayOctal": "511₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 7,
         "monthOctal": "7₈",
-        "monthDay": 25,
-        "quickDate": "(7) 25",
+        "monthDay": 14,
+        "quickDate": "(7) 14",
         "publicDate": {
-          "display": "(7) 25 · 2026",
-          "quick": "(7) 25",
-          "compass": "NW 25 · 2026",
-          "named": "Northwest · Jupiter · Aether · 2026",
-          "symbolic": "7₈ · ♃ · ✡",
+          "display": "(7) 14 · 2026",
+          "quick": "(7) 14",
+          "compass": "NW 14 · 2026",
+          "named": "Northwest · Terra · Air · 2026",
+          "symbolic": "7₈ · ⊕ · 🜁",
           "month": 7,
-          "planetaryWeek": "Jupiter",
-          "elementDay": "Aether",
+          "planetaryWeek": "Terra",
+          "elementDay": "Air",
           "legacyYearBridge": 2026
         }
       },
@@ -2810,22 +2810,22 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 342,
-        "yearDayOctal": "526₈",
+        "yearDay": 331,
+        "yearDayOctal": "513₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 7,
         "monthOctal": "7₈",
-        "monthDay": 27,
-        "quickDate": "(7) 27",
+        "monthDay": 16,
+        "quickDate": "(7) 16",
         "publicDate": {
-          "display": "(7) 27 · 2026",
-          "quick": "(7) 27",
-          "compass": "NW 27 · 2026",
-          "named": "Northwest · Saturn · Water · 2026",
-          "symbolic": "7₈ · ♄ · 🜄",
+          "display": "(7) 16 · 2026",
+          "quick": "(7) 16",
+          "compass": "NW 16 · 2026",
+          "named": "Northwest · Mars · Fire · 2026",
+          "symbolic": "7₈ · ♂ · 🜂",
           "month": 7,
-          "planetaryWeek": "Saturn",
-          "elementDay": "Water",
+          "planetaryWeek": "Mars",
+          "elementDay": "Fire",
           "legacyYearBridge": 2026
         }
       },
@@ -2880,13 +2880,13 @@
       "a8": {
         "yearCycle4": 1,
         "yearCycleLabel": "B",
-        "yearDay": 359,
-        "yearDayOctal": "547₈",
+        "yearDay": 348,
+        "yearDayOctal": "534₈",
         "calendarRegion": "STRUCTURED",
         "monthIndex": 7,
         "monthOctal": "7₈",
-        "monthDay": 44,
-        "quickDate": "(7) 44",
+        "monthDay": 33,
+        "quickDate": "(7) 33",
         "time": {
           "dayPhase17CenterApprox": 76459,
           "decimalHHMMSSApprox": "18:42:43",
@@ -2894,14 +2894,14 @@
           "sourcePrecision": "HOUR"
         },
         "publicDate": {
-          "display": "(7) 44 · 2026",
-          "quick": "(7) 44",
-          "compass": "NW 44 · 2026",
-          "named": "Northwest · Pluto · Air · 2026",
-          "symbolic": "7₈ · ♇ · 🜁",
+          "display": "(7) 33 · 2026",
+          "quick": "(7) 33",
+          "compass": "NW 33 · 2026",
+          "named": "Northwest · Uranus · Earth · 2026",
+          "symbolic": "7₈ · ♅ · 🜃",
           "month": 7,
-          "planetaryWeek": "Pluto",
-          "elementDay": "Air",
+          "planetaryWeek": "Uranus",
+          "elementDay": "Earth",
           "legacyYearBridge": 2026
         }
       },
@@ -2951,15 +2951,15 @@
       "status": "CATALOGUED",
       "precisionClass": "WINDOW",
       "a8": {
-        "yearCycle4": 2,
-        "yearCycleLabel": "C",
-        "yearDay": 1,
-        "yearDayOctal": "1₈",
+        "yearCycle4": 1,
+        "yearCycleLabel": "B",
+        "yearDay": 355,
+        "yearDayOctal": "543₈",
         "calendarRegion": "STRUCTURED",
-        "monthIndex": 0,
-        "monthOctal": "0₈",
-        "monthDay": 1,
-        "quickDate": "(0) 1",
+        "monthIndex": 7,
+        "monthOctal": "7₈",
+        "monthDay": 40,
+        "quickDate": "(7) 40",
         "time": {
           "dayPhase17CenterApprox": 113778,
           "decimalHHMMSSApprox": "27:49:50",
@@ -2967,18 +2967,18 @@
           "sourcePrecision": "MINUTE"
         },
         "publicDate": {
-          "display": "(0) 1 · 2026",
-          "quick": "(0) 1",
-          "compass": "N 1 · 2026",
-          "named": "North · Mercury · Fire · 2026",
-          "symbolic": "0₈ · ☿ · 🜂",
-          "month": 0,
-          "planetaryWeek": "Mercury",
-          "elementDay": "Fire",
+          "display": "(7) 40 · 2026",
+          "quick": "(7) 40",
+          "compass": "NW 40 · 2026",
+          "named": "Northwest · Neptune · Aether · 2026",
+          "symbolic": "7₈ · ♆ · ✡",
+          "month": 7,
+          "planetaryWeek": "Neptune",
+          "elementDay": "Aether",
           "legacyYearBridge": 2026
         }
       },
-      "summary": "The December solstice; this lands on the next A8 cycle seam.",
+      "summary": "December solstice. Astronomical annual seam and civil calendar rollover remain separate.",
       "detailAnchor": "december-solstice-2026",
       "sourceKey": "USNO_SEASONS_2026",
       "legacyProvenance": {
@@ -3025,24 +3025,24 @@
       "status": "CATALOGUED",
       "precisionClass": "DAY",
       "a8": {
-        "yearCycle4": 2,
-        "yearCycleLabel": "C",
-        "yearDay": 2,
-        "yearDayOctal": "2₈",
+        "yearCycle4": 1,
+        "yearCycleLabel": "B",
+        "yearDay": 356,
+        "yearDayOctal": "544₈",
         "calendarRegion": "STRUCTURED",
-        "monthIndex": 0,
-        "monthOctal": "0₈",
-        "monthDay": 2,
-        "quickDate": "(0) 2",
+        "monthIndex": 7,
+        "monthOctal": "7₈",
+        "monthDay": 41,
+        "quickDate": "(7) 41",
         "publicDate": {
-          "display": "(0) 2 · 2026",
-          "quick": "(0) 2",
-          "compass": "N 2 · 2026",
-          "named": "North · Mercury · Water · 2026",
-          "symbolic": "0₈ · ☿ · 🜄",
-          "month": 0,
-          "planetaryWeek": "Mercury",
-          "elementDay": "Water",
+          "display": "(7) 41 · 2026",
+          "quick": "(7) 41",
+          "compass": "NW 41 · 2026",
+          "named": "Northwest · Pluto · Fire · 2026",
+          "symbolic": "7₈ · ♇ · 🜂",
+          "month": 7,
+          "planetaryWeek": "Pluto",
+          "elementDay": "Fire",
           "legacyYearBridge": 2026
         }
       },
@@ -3082,10 +3082,2010 @@
         "code": "URS",
         "zhr": 10
       }
+    },
+    {
+      "id": "luna-jupiter-conjunction-2026",
+      "title": "LUNA · JUPITER CONJUNCTION",
+      "category": "PLANETARY",
+      "status": "CATALOGUED",
+      "precisionClass": "WINDOW",
+      "a8": {
+        "yearCycle4": 1,
+        "yearCycleLabel": "B",
+        "yearDay": 361,
+        "yearDayOctal": "551₈",
+        "calendarRegion": "WILSON",
+        "wilsonDay": 1,
+        "monthIndex": null,
+        "monthOctal": null,
+        "monthDay": null,
+        "quickDate": "GOLD 1",
+        "publicDate": {
+          "display": "GOLD 1 · 2026",
+          "quick": "GOLD 1",
+          "compass": "GOLD 1 · 2026",
+          "named": "Wilson's Week · Gold 1 · 2026",
+          "symbolic": "GOLD 1",
+          "month": null,
+          "planetaryWeek": null,
+          "elementDay": null,
+          "legacyYearBridge": 2026
+        },
+        "time": {
+          "dayPhase17CenterApprox": 95664,
+          "decimalHHMMSSApprox": "23:22:48",
+          "octalHHMMSSApprox": "27:26:60₈",
+          "sourcePrecision": "MINUTE"
+        }
+      },
+      "summary": "Luna passes near Jupiter in the sky.",
+      "detailAnchor": "luna-jupiter-conjunction-2026",
+      "sourceKey": "PAGASA_DECEMBER_2026",
+      "legacyProvenance": {
+        "date": "2026-12-27",
+        "timeUT": "17:31",
+        "timescale": "UT",
+        "timePrecision": "MINUTE"
+      },
+      "sky": {
+        "mode": "PENDING_COORDINATES",
+        "generalXYStatus": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "luna-mars-conjunction-2026",
+      "title": "LUNA · MARS CONJUNCTION",
+      "category": "PLANETARY",
+      "status": "CATALOGUED",
+      "precisionClass": "WINDOW",
+      "a8": {
+        "yearCycle4": 1,
+        "yearCycleLabel": "B",
+        "yearDay": 362,
+        "yearDayOctal": "552₈",
+        "calendarRegion": "WILSON",
+        "wilsonDay": 2,
+        "monthIndex": null,
+        "monthOctal": null,
+        "monthDay": null,
+        "quickDate": "GOLD 2",
+        "publicDate": {
+          "display": "GOLD 2 · 2026",
+          "quick": "GOLD 2",
+          "compass": "GOLD 2 · 2026",
+          "named": "Wilson's Week · Gold 2 · 2026",
+          "symbolic": "GOLD 2",
+          "month": null,
+          "planetaryWeek": null,
+          "elementDay": null,
+          "legacyYearBridge": 2026
+        },
+        "time": {
+          "dayPhase17CenterApprox": 96848,
+          "decimalHHMMSSApprox": "23:41:16",
+          "octalHHMMSSApprox": "27:51:20₈",
+          "sourcePrecision": "MINUTE"
+        }
+      },
+      "summary": "Luna passes near Mars in the sky.",
+      "detailAnchor": "luna-mars-conjunction-2026",
+      "sourceKey": "PAGASA_DECEMBER_2026",
+      "legacyProvenance": {
+        "date": "2026-12-28",
+        "timeUT": "17:44",
+        "timescale": "UT",
+        "timePrecision": "MINUTE"
+      },
+      "sky": {
+        "mode": "PENDING_COORDINATES",
+        "generalXYStatus": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "quadrantids-activity-begins-2026",
+      "title": "QUADRANTIDS · ACTIVE",
+      "category": "METEOR",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 1,
+        "yearCycleLabel": "B",
+        "yearDay": 362,
+        "yearDayOctal": "552₈",
+        "calendarRegion": "WILSON",
+        "wilsonDay": 2,
+        "monthIndex": null,
+        "monthOctal": null,
+        "monthDay": null,
+        "quickDate": "GOLD 2",
+        "publicDate": {
+          "display": "GOLD 2 · 2026",
+          "quick": "GOLD 2",
+          "compass": "GOLD 2 · 2026",
+          "named": "Wilson's Week · Gold 2 · 2026",
+          "symbolic": "GOLD 2",
+          "month": null,
+          "planetaryWeek": null,
+          "elementDay": null,
+          "legacyYearBridge": 2026
+        },
+        "wilsonActiveThroughYearDay": 365
+      },
+      "summary": "Quadrantid activity begins before the new-year seam. The predicted maximum occurs in Cycle C on year day 4.",
+      "detailAnchor": "quadrantids-activity-begins-2026",
+      "sourceKey": "IMO_METEOR_CALENDAR_2027",
+      "legacyProvenance": {
+        "date": "2026-12-28"
+      },
+      "sky": {
+        "mode": "FIXED_RADIANT_APPROX",
+        "coordinateSystem": "A8_CELESTIAL",
+        "longitude512": 327.1111111111111,
+        "latitude256": 58.31111111111111,
+        "sourceEquatorial": {
+          "raDeg": 230,
+          "decDeg": 49
+        },
+        "referenceStars": [],
+        "generalXYStatus": "READY",
+        "generalXY": {
+          "x": 327,
+          "y": 58,
+          "decimal": "X 327 · Y 58",
+          "octal": "X 507₈ · Y 72₈",
+          "precisionClass": "GENERAL_WHOLE_A8_GRID"
+        }
+      },
+      "eventData": {
+        "role": "ACTIVITY_WINDOW_NOT_MAXIMUM",
+        "maximumEventId": "quadrantids-2027",
+        "activityEnd": {
+          "yearCycle4": 2,
+          "yearDay": 12
+        }
+      }
+    },
+    {
+      "id": "luna-last-quarter-2026",
+      "title": "LUNA · LAST QUARTER",
+      "category": "LUNAR",
+      "status": "CATALOGUED",
+      "precisionClass": "WINDOW",
+      "a8": {
+        "yearCycle4": 1,
+        "yearCycleLabel": "B",
+        "yearDay": 364,
+        "yearDayOctal": "554₈",
+        "calendarRegion": "WILSON",
+        "wilsonDay": 4,
+        "monthIndex": null,
+        "monthOctal": null,
+        "monthDay": null,
+        "quickDate": "GOLD 4",
+        "publicDate": {
+          "display": "GOLD 4 · 2026",
+          "quick": "GOLD 4",
+          "compass": "GOLD 4 · 2026",
+          "named": "Wilson's Week · Gold 4 · 2026",
+          "symbolic": "GOLD 4",
+          "month": null,
+          "planetaryWeek": null,
+          "elementDay": null,
+          "legacyYearBridge": 2026
+        },
+        "time": {
+          "dayPhase17CenterApprox": 103674,
+          "decimalHHMMSSApprox": "25:19:58",
+          "octalHHMMSSApprox": "31:23:72₈",
+          "sourcePrecision": "MINUTE"
+        }
+      },
+      "summary": "Primary lunar phase from the sealed prediction schedule.",
+      "detailAnchor": "luna-last-quarter-2026",
+      "sourceKey": "USNO_LUNAR_PHASES_2026_2028",
+      "legacyProvenance": {
+        "externalEvidence": "2026-12-30T18:59:00+00:00"
+      },
+      "sky": {
+        "mode": "LUNAR_PHASE",
+        "generalXYStatus": "NOT_APPLICABLE"
+      }
+    },
+    {
+      "id": "perihelion-2027",
+      "title": "PERIHELION",
+      "category": "ORBITAL",
+      "status": "CATALOGUED",
+      "precisionClass": "WINDOW",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 3,
+        "yearDayOctal": "3₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 0,
+        "monthOctal": "0₈",
+        "monthDay": 3,
+        "quickDate": "(0) 3",
+        "publicDate": {
+          "display": "(0) 3 · 2027",
+          "quick": "(0) 3",
+          "compass": "N 3 · 2027",
+          "named": "North · Mercury · Earth · 2027",
+          "symbolic": "0₈ · ☿ · 🜃",
+          "month": 0,
+          "planetaryWeek": "Mercury",
+          "elementDay": "Earth",
+          "legacyYearBridge": 2027
+        },
+        "time": {
+          "dayPhase17CenterApprox": 13926,
+          "decimalHHMMSSApprox": "03:25:38",
+          "octalHHMMSSApprox": "03:31:46₈",
+          "sourcePrecision": "MINUTE"
+        }
+      },
+      "summary": "Perihelion · astronomical prediction.",
+      "detailAnchor": "perihelion-2027",
+      "sourceKey": "USNO_SEASONS_2027",
+      "legacyProvenance": {
+        "date": "2027-01-03",
+        "timescale": "UT",
+        "timeUT": "02:33",
+        "timePrecision": "MINUTE"
+      },
+      "sky": {
+        "mode": "PENDING_COORDINATES",
+        "generalXYStatus": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "quadrantids-2027",
+      "title": "QUADRANTIDS · MAXIMUM",
+      "category": "METEOR",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 4,
+        "yearDayOctal": "4₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 0,
+        "monthOctal": "0₈",
+        "monthDay": 4,
+        "quickDate": "(0) 4",
+        "publicDate": {
+          "display": "(0) 4 · 2027",
+          "quick": "(0) 4",
+          "compass": "N 4 · 2027",
+          "named": "North · Mercury · Air · 2027",
+          "symbolic": "0₈ · ☿ · 🜁",
+          "month": 0,
+          "planetaryWeek": "Mercury",
+          "elementDay": "Air",
+          "legacyYearBridge": 2027
+        }
+      },
+      "summary": "Quadrantids · Maximum · predicted event day.",
+      "detailAnchor": "quadrantids-2027",
+      "sourceKey": "IMO_METEOR_CALENDAR_2027",
+      "legacyProvenance": {
+        "date": "2027-01-04",
+        "timePrecision": "DAY"
+      },
+      "sky": {
+        "mode": "FIXED_RADIANT_APPROX",
+        "coordinateSystem": "A8_CELESTIAL",
+        "longitude512": 327.1111111111111,
+        "latitude256": 58.31111111111111,
+        "sourceEquatorial": {
+          "raDeg": 230,
+          "decDeg": 49
+        },
+        "referenceStars": [],
+        "generalXYStatus": "READY",
+        "generalXY": {
+          "x": 327,
+          "y": 58,
+          "decimal": "X 327 · Y 58",
+          "octal": "X 507₈ · Y 72₈",
+          "precisionClass": "GENERAL_WHOLE_A8_GRID"
+        }
+      },
+      "eventData": {
+        "code": "QUA"
+      }
+    },
+    {
+      "id": "annular-solar-eclipse-2027",
+      "title": "ANNULAR SOLAR ECLIPSE",
+      "category": "ECLIPSE",
+      "status": "CATALOGUED",
+      "precisionClass": "WINDOW",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 37,
+        "yearDayOctal": "45₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 0,
+        "monthOctal": "0₈",
+        "monthDay": 37,
+        "quickDate": "(0) 37",
+        "publicDate": {
+          "display": "(0) 37 · 2027",
+          "quick": "(0) 37",
+          "compass": "N 37 · 2027",
+          "named": "North · Neptune · Water · 2027",
+          "symbolic": "0₈ · ♆ · 🜄",
+          "month": 0,
+          "planetaryWeek": "Neptune",
+          "elementDay": "Water",
+          "legacyYearBridge": 2027
+        },
+        "time": {
+          "dayPhase17CenterApprox": 87381,
+          "decimalHHMMSSApprox": "21:21:21",
+          "octalHHMMSSApprox": "25:25:25₈",
+          "sourcePrecision": "MINUTE"
+        }
+      },
+      "summary": "Annular Solar Eclipse · astronomical prediction.",
+      "detailAnchor": "annular-solar-eclipse-2027",
+      "sourceKey": "NASA_GSFC_ECLIPSES_2027",
+      "legacyProvenance": {
+        "date": "2027-02-06",
+        "timescale": "UT",
+        "timeUT": "16:00",
+        "timePrecision": "MINUTE"
+      },
+      "sky": {
+        "mode": "PENDING_COORDINATES",
+        "generalXYStatus": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "2p-encke-perihelion-2027",
+      "title": "2P/ENCKE · PERIHELION",
+      "category": "COMET",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 41,
+        "yearDayOctal": "51₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 0,
+        "monthOctal": "0₈",
+        "monthDay": 41,
+        "quickDate": "(0) 41",
+        "publicDate": {
+          "display": "(0) 41 · 2027",
+          "quick": "(0) 41",
+          "compass": "N 41 · 2027",
+          "named": "North · Pluto · Fire · 2027",
+          "symbolic": "0₈ · ♇ · 🜂",
+          "month": 0,
+          "planetaryWeek": "Pluto",
+          "elementDay": "Fire",
+          "legacyYearBridge": 2027
+        }
+      },
+      "summary": "2P/Encke · Perihelion · predicted event day.",
+      "detailAnchor": "2p-encke-perihelion-2027",
+      "sourceKey": "COMET_PROSPECTS_2027",
+      "legacyProvenance": {
+        "date": "2027-02-10",
+        "timePrecision": "DAY"
+      },
+      "sky": {
+        "mode": "PENDING_COORDINATES",
+        "generalXYStatus": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "jupiter-opposition-2027",
+      "title": "JUPITER · OPPOSITION",
+      "category": "PLANETARY",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 42,
+        "yearDayOctal": "52₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 0,
+        "monthOctal": "0₈",
+        "monthDay": 42,
+        "quickDate": "(0) 42",
+        "publicDate": {
+          "display": "(0) 42 · 2027",
+          "quick": "(0) 42",
+          "compass": "N 42 · 2027",
+          "named": "North · Pluto · Water · 2027",
+          "symbolic": "0₈ · ♇ · 🜄",
+          "month": 0,
+          "planetaryWeek": "Pluto",
+          "elementDay": "Water",
+          "legacyYearBridge": 2027
+        }
+      },
+      "summary": "Jupiter · Opposition · predicted event day.",
+      "detailAnchor": "jupiter-opposition-2027",
+      "sourceKey": "NAOJ_PLANETARY_2027",
+      "legacyProvenance": {
+        "date": "2027-02-11",
+        "timePrecision": "DAY"
+      },
+      "sky": {
+        "mode": "PENDING_COORDINATES",
+        "generalXYStatus": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "mars-opposition-2027",
+      "title": "MARS · OPPOSITION",
+      "category": "PLANETARY",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 50,
+        "yearDayOctal": "62₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 1,
+        "monthOctal": "1₈",
+        "monthDay": 5,
+        "quickDate": "(1) 5",
+        "publicDate": {
+          "display": "(1) 5 · 2027",
+          "quick": "(1) 5",
+          "compass": "NE 5 · 2027",
+          "named": "Northeast · Mercury · Aether · 2027",
+          "symbolic": "1₈ · ☿ · ✡",
+          "month": 1,
+          "planetaryWeek": "Mercury",
+          "elementDay": "Aether",
+          "legacyYearBridge": 2027
+        }
+      },
+      "summary": "Mars · Opposition · predicted event day.",
+      "detailAnchor": "mars-opposition-2027",
+      "sourceKey": "NAOJ_PLANETARY_2027",
+      "legacyProvenance": {
+        "date": "2027-02-19",
+        "timePrecision": "DAY"
+      },
+      "sky": {
+        "mode": "PENDING_COORDINATES",
+        "generalXYStatus": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "penumbral-lunar-eclipse-feb-2027",
+      "title": "PENUMBRAL LUNAR ECLIPSE",
+      "category": "ECLIPSE",
+      "status": "CATALOGUED",
+      "precisionClass": "WINDOW",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 51,
+        "yearDayOctal": "63₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 1,
+        "monthOctal": "1₈",
+        "monthDay": 6,
+        "quickDate": "(1) 6",
+        "publicDate": {
+          "display": "(1) 6 · 2027",
+          "quick": "(1) 6",
+          "compass": "NE 6 · 2027",
+          "named": "Northeast · Venus · Fire · 2027",
+          "symbolic": "1₈ · ♀ · 🜂",
+          "month": 1,
+          "planetaryWeek": "Venus",
+          "elementDay": "Fire",
+          "legacyYearBridge": 2027
+        },
+        "time": {
+          "dayPhase17CenterApprox": 126794,
+          "decimalHHMMSSApprox": "30:61:10",
+          "octalHHMMSSApprox": "36:75:12₈",
+          "sourcePrecision": "MINUTE"
+        }
+      },
+      "summary": "Penumbral Lunar Eclipse · astronomical prediction.",
+      "detailAnchor": "penumbral-lunar-eclipse-feb-2027",
+      "sourceKey": "NASA_GSFC_ECLIPSES_2027",
+      "legacyProvenance": {
+        "date": "2027-02-20",
+        "timescale": "UT",
+        "timeUT": "23:13",
+        "timePrecision": "MINUTE"
+      },
+      "sky": {
+        "mode": "PENDING_COORDINATES",
+        "generalXYStatus": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "march-equinox-2027",
+      "title": "MARCH EQUINOX",
+      "category": "ORBITAL",
+      "status": "CATALOGUED",
+      "precisionClass": "WINDOW",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 79,
+        "yearDayOctal": "117₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 1,
+        "monthOctal": "1₈",
+        "monthDay": 34,
+        "quickDate": "(1) 34",
+        "publicDate": {
+          "display": "(1) 34 · 2027",
+          "quick": "(1) 34",
+          "compass": "NE 34 · 2027",
+          "named": "Northeast · Uranus · Air · 2027",
+          "symbolic": "1₈ · ♅ · 🜁",
+          "month": 1,
+          "planetaryWeek": "Uranus",
+          "elementDay": "Air",
+          "legacyYearBridge": 2027
+        },
+        "time": {
+          "dayPhase17CenterApprox": 111502,
+          "decimalHHMMSSApprox": "27:14:14",
+          "octalHHMMSSApprox": "33:16:16₈",
+          "sourcePrecision": "MINUTE"
+        }
+      },
+      "summary": "March Equinox · astronomical prediction.",
+      "detailAnchor": "march-equinox-2027",
+      "sourceKey": "USNO_SEASONS_2027",
+      "legacyProvenance": {
+        "date": "2027-03-20",
+        "timescale": "UT",
+        "timeUT": "20:25",
+        "timePrecision": "MINUTE"
+      },
+      "sky": {
+        "mode": "PENDING_COORDINATES",
+        "generalXYStatus": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "lyrids-2027",
+      "title": "LYRIDS · MAXIMUM",
+      "category": "METEOR",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 113,
+        "yearDayOctal": "161₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 2,
+        "monthOctal": "2₈",
+        "monthDay": 23,
+        "quickDate": "(2) 23",
+        "publicDate": {
+          "display": "(2) 23 · 2027",
+          "quick": "(2) 23",
+          "compass": "E 23 · 2027",
+          "named": "East · Jupiter · Earth · 2027",
+          "symbolic": "2₈ · ♃ · 🜃",
+          "month": 2,
+          "planetaryWeek": "Jupiter",
+          "elementDay": "Earth",
+          "legacyYearBridge": 2027
+        }
+      },
+      "summary": "Lyrids · Maximum · predicted event day.",
+      "detailAnchor": "lyrids-2027",
+      "sourceKey": "IMO_METEOR_CALENDAR_2027",
+      "legacyProvenance": {
+        "date": "2027-04-23",
+        "timePrecision": "DAY"
+      },
+      "sky": {
+        "mode": "FIXED_RADIANT_APPROX",
+        "coordinateSystem": "A8_CELESTIAL",
+        "longitude512": 385.4222222222222,
+        "latitude256": 79.64444444444445,
+        "sourceEquatorial": {
+          "raDeg": 271,
+          "decDeg": 34
+        },
+        "referenceStars": [],
+        "generalXYStatus": "READY",
+        "generalXY": {
+          "x": 385,
+          "y": 80,
+          "decimal": "X 385 · Y 80",
+          "octal": "X 601₈ · Y 120₈",
+          "precisionClass": "GENERAL_WHOLE_A8_GRID"
+        }
+      },
+      "eventData": {
+        "code": "LYR"
+      }
+    },
+    {
+      "id": "eta-aquariids-2027",
+      "title": "ETA AQUARIIDS · MAXIMUM",
+      "category": "METEOR",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 126,
+        "yearDayOctal": "176₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 2,
+        "monthOctal": "2₈",
+        "monthDay": 36,
+        "quickDate": "(2) 36",
+        "publicDate": {
+          "display": "(2) 36 · 2027",
+          "quick": "(2) 36",
+          "compass": "E 36 · 2027",
+          "named": "East · Neptune · Fire · 2027",
+          "symbolic": "2₈ · ♆ · 🜂",
+          "month": 2,
+          "planetaryWeek": "Neptune",
+          "elementDay": "Fire",
+          "legacyYearBridge": 2027
+        }
+      },
+      "summary": "Eta Aquariids · Maximum · predicted event day.",
+      "detailAnchor": "eta-aquariids-2027",
+      "sourceKey": "IMO_METEOR_CALENDAR_2027",
+      "legacyProvenance": {
+        "date": "2027-05-06",
+        "timePrecision": "DAY"
+      },
+      "sky": {
+        "mode": "FIXED_RADIANT_APPROX",
+        "coordinateSystem": "A8_CELESTIAL",
+        "longitude512": 480.7111111111111,
+        "latitude256": 129.42222222222222,
+        "sourceEquatorial": {
+          "raDeg": 338,
+          "decDeg": -1
+        },
+        "referenceStars": [],
+        "generalXYStatus": "READY",
+        "generalXY": {
+          "x": 481,
+          "y": 129,
+          "decimal": "X 481 · Y 129",
+          "octal": "X 741₈ · Y 201₈",
+          "precisionClass": "GENERAL_WHOLE_A8_GRID"
+        }
+      },
+      "eventData": {
+        "code": "ETA"
+      }
+    },
+    {
+      "id": "june-solstice-2027",
+      "title": "JUNE SOLSTICE",
+      "category": "ORBITAL",
+      "status": "CATALOGUED",
+      "precisionClass": "WINDOW",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 172,
+        "yearDayOctal": "254₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 3,
+        "monthOctal": "3₈",
+        "monthDay": 37,
+        "quickDate": "(3) 37",
+        "publicDate": {
+          "display": "(3) 37 · 2027",
+          "quick": "(3) 37",
+          "compass": "SE 37 · 2027",
+          "named": "Southeast · Neptune · Water · 2027",
+          "symbolic": "3₈ · ♆ · 🜄",
+          "month": 3,
+          "planetaryWeek": "Neptune",
+          "elementDay": "Water",
+          "legacyYearBridge": 2027
+        },
+        "time": {
+          "dayPhase17CenterApprox": 77460,
+          "decimalHHMMSSApprox": "18:58:20",
+          "octalHHMMSSApprox": "22:72:24₈",
+          "sourcePrecision": "MINUTE"
+        }
+      },
+      "summary": "June Solstice · astronomical prediction.",
+      "detailAnchor": "june-solstice-2027",
+      "sourceKey": "USNO_SEASONS_2027",
+      "legacyProvenance": {
+        "date": "2027-06-21",
+        "timescale": "UT",
+        "timeUT": "14:11",
+        "timePrecision": "MINUTE"
+      },
+      "sky": {
+        "mode": "PENDING_COORDINATES",
+        "generalXYStatus": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "aphelion-2027",
+      "title": "APHELION",
+      "category": "ORBITAL",
+      "status": "CATALOGUED",
+      "precisionClass": "WINDOW",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 186,
+        "yearDayOctal": "272₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 4,
+        "monthOctal": "4₈",
+        "monthDay": 6,
+        "quickDate": "(4) 6",
+        "publicDate": {
+          "display": "(4) 6 · 2027",
+          "quick": "(4) 6",
+          "compass": "S 6 · 2027",
+          "named": "South · Venus · Fire · 2027",
+          "symbolic": "4₈ · ♀ · 🜂",
+          "month": 4,
+          "planetaryWeek": "Venus",
+          "elementDay": "Fire",
+          "legacyYearBridge": 2027
+        },
+        "time": {
+          "dayPhase17CenterApprox": 27853,
+          "decimalHHMMSSApprox": "06:51:13",
+          "octalHHMMSSApprox": "06:63:15₈",
+          "sourcePrecision": "MINUTE"
+        }
+      },
+      "summary": "Aphelion · astronomical prediction.",
+      "detailAnchor": "aphelion-2027",
+      "sourceKey": "USNO_SEASONS_2027",
+      "legacyProvenance": {
+        "date": "2027-07-05",
+        "timescale": "UT",
+        "timeUT": "05:06",
+        "timePrecision": "MINUTE"
+      },
+      "sky": {
+        "mode": "PENDING_COORDINATES",
+        "generalXYStatus": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "penumbral-lunar-eclipse-jul-2027",
+      "title": "PENUMBRAL LUNAR ECLIPSE",
+      "category": "ECLIPSE",
+      "status": "CATALOGUED",
+      "precisionClass": "WINDOW",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 199,
+        "yearDayOctal": "307₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 4,
+        "monthOctal": "4₈",
+        "monthDay": 19,
+        "quickDate": "(4) 19",
+        "publicDate": {
+          "display": "(4) 19 · 2027",
+          "quick": "(4) 19",
+          "compass": "S 19 · 2027",
+          "named": "South · Mars · Air · 2027",
+          "symbolic": "4₈ · ♂ · 🜁",
+          "month": 4,
+          "planetaryWeek": "Mars",
+          "elementDay": "Air",
+          "legacyYearBridge": 2027
+        },
+        "time": {
+          "dayPhase17CenterApprox": 87654,
+          "decimalHHMMSSApprox": "21:25:38",
+          "octalHHMMSSApprox": "25:31:46₈",
+          "sourcePrecision": "MINUTE"
+        }
+      },
+      "summary": "Penumbral Lunar Eclipse · astronomical prediction.",
+      "detailAnchor": "penumbral-lunar-eclipse-jul-2027",
+      "sourceKey": "NASA_GSFC_ECLIPSES_2027",
+      "legacyProvenance": {
+        "date": "2027-07-18",
+        "timescale": "UT",
+        "timeUT": "16:03",
+        "timePrecision": "MINUTE"
+      },
+      "sky": {
+        "mode": "PENDING_COORDINATES",
+        "generalXYStatus": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "alpha-capricornids-2027",
+      "title": "ALPHA CAPRICORNIDS · MAXIMUM",
+      "category": "METEOR",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 212,
+        "yearDayOctal": "324₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 4,
+        "monthOctal": "4₈",
+        "monthDay": 32,
+        "quickDate": "(4) 32",
+        "publicDate": {
+          "display": "(4) 32 · 2027",
+          "quick": "(4) 32",
+          "compass": "S 32 · 2027",
+          "named": "South · Uranus · Water · 2027",
+          "symbolic": "4₈ · ♅ · 🜄",
+          "month": 4,
+          "planetaryWeek": "Uranus",
+          "elementDay": "Water",
+          "legacyYearBridge": 2027
+        }
+      },
+      "summary": "Alpha Capricornids · Maximum · predicted event day.",
+      "detailAnchor": "alpha-capricornids-2027",
+      "sourceKey": "IMO_METEOR_CALENDAR_2027",
+      "legacyProvenance": {
+        "date": "2027-07-31",
+        "timePrecision": "DAY"
+      },
+      "sky": {
+        "mode": "FIXED_RADIANT_APPROX",
+        "coordinateSystem": "A8_CELESTIAL",
+        "longitude512": 436.6222222222222,
+        "latitude256": 142.22222222222223,
+        "sourceEquatorial": {
+          "raDeg": 307,
+          "decDeg": -10
+        },
+        "referenceStars": [],
+        "generalXYStatus": "READY",
+        "generalXY": {
+          "x": 437,
+          "y": 142,
+          "decimal": "X 437 · Y 142",
+          "octal": "X 665₈ · Y 216₈",
+          "precisionClass": "GENERAL_WHOLE_A8_GRID"
+        }
+      },
+      "eventData": {
+        "code": "CAP"
+      }
+    },
+    {
+      "id": "southern-delta-aquariids-2027",
+      "title": "SOUTHERN DELTA AQUARIIDS · MAXIMUM",
+      "category": "METEOR",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 212,
+        "yearDayOctal": "324₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 4,
+        "monthOctal": "4₈",
+        "monthDay": 32,
+        "quickDate": "(4) 32",
+        "publicDate": {
+          "display": "(4) 32 · 2027",
+          "quick": "(4) 32",
+          "compass": "S 32 · 2027",
+          "named": "South · Uranus · Water · 2027",
+          "symbolic": "4₈ · ♅ · 🜄",
+          "month": 4,
+          "planetaryWeek": "Uranus",
+          "elementDay": "Water",
+          "legacyYearBridge": 2027
+        }
+      },
+      "summary": "Southern Delta Aquariids · Maximum · predicted event day.",
+      "detailAnchor": "southern-delta-aquariids-2027",
+      "sourceKey": "IMO_METEOR_CALENDAR_2027",
+      "legacyProvenance": {
+        "date": "2027-07-31",
+        "timePrecision": "DAY"
+      },
+      "sky": {
+        "mode": "FIXED_RADIANT_APPROX",
+        "coordinateSystem": "A8_CELESTIAL",
+        "longitude512": 483.55555555555554,
+        "latitude256": 150.75555555555556,
+        "sourceEquatorial": {
+          "raDeg": 340,
+          "decDeg": -16
+        },
+        "referenceStars": [],
+        "generalXYStatus": "READY",
+        "generalXY": {
+          "x": 484,
+          "y": 151,
+          "decimal": "X 484 · Y 151",
+          "octal": "X 744₈ · Y 227₈",
+          "precisionClass": "GENERAL_WHOLE_A8_GRID"
+        }
+      },
+      "eventData": {
+        "code": "SDA"
+      }
+    },
+    {
+      "id": "total-solar-eclipse-2027",
+      "title": "TOTAL SOLAR ECLIPSE",
+      "category": "ECLIPSE",
+      "status": "CATALOGUED",
+      "precisionClass": "WINDOW",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 214,
+        "yearDayOctal": "326₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 4,
+        "monthOctal": "4₈",
+        "monthDay": 34,
+        "quickDate": "(4) 34",
+        "publicDate": {
+          "display": "(4) 34 · 2027",
+          "quick": "(4) 34",
+          "compass": "S 34 · 2027",
+          "named": "South · Uranus · Air · 2027",
+          "symbolic": "4₈ · ♅ · 🜁",
+          "month": 4,
+          "planetaryWeek": "Uranus",
+          "elementDay": "Air",
+          "legacyYearBridge": 2027
+        },
+        "time": {
+          "dayPhase17CenterApprox": 55250,
+          "decimalHHMMSSApprox": "13:31:18",
+          "octalHHMMSSApprox": "15:37:22₈",
+          "sourcePrecision": "MINUTE"
+        }
+      },
+      "summary": "Total Solar Eclipse · astronomical prediction.",
+      "detailAnchor": "total-solar-eclipse-2027",
+      "sourceKey": "NASA_GSFC_ECLIPSES_2027",
+      "legacyProvenance": {
+        "date": "2027-08-02",
+        "timescale": "UT",
+        "timeUT": "10:07",
+        "timePrecision": "MINUTE"
+      },
+      "sky": {
+        "mode": "PENDING_COORDINATES",
+        "generalXYStatus": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "perseids-2027",
+      "title": "PERSEIDS · MAXIMUM",
+      "category": "METEOR",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 225,
+        "yearDayOctal": "341₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 4,
+        "monthOctal": "4₈",
+        "monthDay": 45,
+        "quickDate": "(4) 45",
+        "publicDate": {
+          "display": "(4) 45 · 2027",
+          "quick": "(4) 45",
+          "compass": "S 45 · 2027",
+          "named": "South · Pluto · Aether · 2027",
+          "symbolic": "4₈ · ♇ · ✡",
+          "month": 4,
+          "planetaryWeek": "Pluto",
+          "elementDay": "Aether",
+          "legacyYearBridge": 2027
+        }
+      },
+      "summary": "Perseids · Maximum · predicted event day.",
+      "detailAnchor": "perseids-2027",
+      "sourceKey": "IMO_METEOR_CALENDAR_2027",
+      "legacyProvenance": {
+        "date": "2027-08-13",
+        "timePrecision": "DAY"
+      },
+      "sky": {
+        "mode": "FIXED_RADIANT_APPROX",
+        "coordinateSystem": "A8_CELESTIAL",
+        "longitude512": 68.26666666666667,
+        "latitude256": 45.51111111111111,
+        "sourceEquatorial": {
+          "raDeg": 48,
+          "decDeg": 58
+        },
+        "referenceStars": [],
+        "generalXYStatus": "READY",
+        "generalXY": {
+          "x": 68,
+          "y": 46,
+          "decimal": "X 68 · Y 46",
+          "octal": "X 104₈ · Y 56₈",
+          "precisionClass": "GENERAL_WHOLE_A8_GRID"
+        }
+      },
+      "eventData": {
+        "code": "PER"
+      }
+    },
+    {
+      "id": "penumbral-lunar-eclipse-aug-2027",
+      "title": "PENUMBRAL LUNAR ECLIPSE",
+      "category": "ECLIPSE",
+      "status": "CATALOGUED",
+      "precisionClass": "WINDOW",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 229,
+        "yearDayOctal": "345₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 5,
+        "monthOctal": "5₈",
+        "monthDay": 4,
+        "quickDate": "(5) 4",
+        "publicDate": {
+          "display": "(5) 4 · 2027",
+          "quick": "(5) 4",
+          "compass": "SW 4 · 2027",
+          "named": "Southwest · Mercury · Air · 2027",
+          "symbolic": "5₈ · ☿ · 🜁",
+          "month": 5,
+          "planetaryWeek": "Mercury",
+          "elementDay": "Air",
+          "legacyYearBridge": 2027
+        },
+        "time": {
+          "dayPhase17CenterApprox": 39504,
+          "decimalHHMMSSApprox": "09:41:16",
+          "octalHHMMSSApprox": "11:51:20₈",
+          "sourcePrecision": "MINUTE"
+        }
+      },
+      "summary": "Penumbral Lunar Eclipse · astronomical prediction.",
+      "detailAnchor": "penumbral-lunar-eclipse-aug-2027",
+      "sourceKey": "NASA_GSFC_ECLIPSES_2027",
+      "legacyProvenance": {
+        "date": "2027-08-17",
+        "timescale": "UT",
+        "timeUT": "07:14",
+        "timePrecision": "MINUTE"
+      },
+      "sky": {
+        "mode": "PENDING_COORDINATES",
+        "generalXYStatus": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "45p-hmp-perihelion-2027",
+      "title": "45P/HONDA-MRKOS-PAJDUSAKOVA · PERIHELION",
+      "category": "COMET",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 243,
+        "yearDayOctal": "363₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 5,
+        "monthOctal": "5₈",
+        "monthDay": 18,
+        "quickDate": "(5) 18",
+        "publicDate": {
+          "display": "(5) 18 · 2027",
+          "quick": "(5) 18",
+          "compass": "SW 18 · 2027",
+          "named": "Southwest · Mars · Earth · 2027",
+          "symbolic": "5₈ · ♂ · 🜃",
+          "month": 5,
+          "planetaryWeek": "Mars",
+          "elementDay": "Earth",
+          "legacyYearBridge": 2027
+        }
+      },
+      "summary": "45P/Honda-Mrkos-Pajdusakova · Perihelion · predicted event day.",
+      "detailAnchor": "45p-hmp-perihelion-2027",
+      "sourceKey": "COMET_PROSPECTS_2027",
+      "legacyProvenance": {
+        "date": "2027-08-31",
+        "timePrecision": "DAY"
+      },
+      "sky": {
+        "mode": "PENDING_COORDINATES",
+        "generalXYStatus": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "september-epsilon-perseids-2027",
+      "title": "SEPTEMBER EPSILON PERSEIDS · MAXIMUM",
+      "category": "METEOR",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 253,
+        "yearDayOctal": "375₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 5,
+        "monthOctal": "5₈",
+        "monthDay": 28,
+        "quickDate": "(5) 28",
+        "publicDate": {
+          "display": "(5) 28 · 2027",
+          "quick": "(5) 28",
+          "compass": "SW 28 · 2027",
+          "named": "Southwest · Saturn · Earth · 2027",
+          "symbolic": "5₈ · ♄ · 🜃",
+          "month": 5,
+          "planetaryWeek": "Saturn",
+          "elementDay": "Earth",
+          "legacyYearBridge": 2027
+        }
+      },
+      "summary": "September Epsilon Perseids · Maximum · predicted event day.",
+      "detailAnchor": "september-epsilon-perseids-2027",
+      "sourceKey": "IMO_METEOR_CALENDAR_2027",
+      "legacyProvenance": {
+        "date": "2027-09-10",
+        "timePrecision": "DAY"
+      },
+      "sky": {
+        "mode": "FIXED_RADIANT_APPROX",
+        "coordinateSystem": "A8_CELESTIAL",
+        "longitude512": 68.26666666666667,
+        "latitude256": 71.11111111111111,
+        "sourceEquatorial": {
+          "raDeg": 48,
+          "decDeg": 40
+        },
+        "referenceStars": [],
+        "generalXYStatus": "READY",
+        "generalXY": {
+          "x": 68,
+          "y": 71,
+          "decimal": "X 68 · Y 71",
+          "octal": "X 104₈ · Y 107₈",
+          "precisionClass": "GENERAL_WHOLE_A8_GRID"
+        }
+      },
+      "eventData": {
+        "code": "SPE"
+      }
+    },
+    {
+      "id": "september-equinox-2027",
+      "title": "SEPTEMBER EQUINOX",
+      "category": "ORBITAL",
+      "status": "CATALOGUED",
+      "precisionClass": "WINDOW",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 266,
+        "yearDayOctal": "412₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 5,
+        "monthOctal": "5₈",
+        "monthDay": 41,
+        "quickDate": "(5) 41",
+        "publicDate": {
+          "display": "(5) 41 · 2027",
+          "quick": "(5) 41",
+          "compass": "SW 41 · 2027",
+          "named": "Southwest · Pluto · Fire · 2027",
+          "symbolic": "5₈ · ♇ · 🜂",
+          "month": 5,
+          "planetaryWeek": "Pluto",
+          "elementDay": "Fire",
+          "legacyYearBridge": 2027
+        },
+        "time": {
+          "dayPhase17CenterApprox": 32950,
+          "decimalHHMMSSApprox": "08:02:54",
+          "octalHHMMSSApprox": "10:02:66₈",
+          "sourcePrecision": "MINUTE"
+        }
+      },
+      "summary": "September Equinox · astronomical prediction.",
+      "detailAnchor": "september-equinox-2027",
+      "sourceKey": "USNO_SEASONS_2027",
+      "legacyProvenance": {
+        "date": "2027-09-23",
+        "timescale": "UT",
+        "timeUT": "06:02",
+        "timePrecision": "MINUTE"
+      },
+      "sky": {
+        "mode": "PENDING_COORDINATES",
+        "generalXYStatus": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "255p-levy-perihelion-2027",
+      "title": "255P/LEVY · PERIHELION",
+      "category": "COMET",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 268,
+        "yearDayOctal": "414₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 5,
+        "monthOctal": "5₈",
+        "monthDay": 43,
+        "quickDate": "(5) 43",
+        "publicDate": {
+          "display": "(5) 43 · 2027",
+          "quick": "(5) 43",
+          "compass": "SW 43 · 2027",
+          "named": "Southwest · Pluto · Earth · 2027",
+          "symbolic": "5₈ · ♇ · 🜃",
+          "month": 5,
+          "planetaryWeek": "Pluto",
+          "elementDay": "Earth",
+          "legacyYearBridge": 2027
+        }
+      },
+      "summary": "255P/Levy · Perihelion · predicted event day.",
+      "detailAnchor": "255p-levy-perihelion-2027",
+      "sourceKey": "COMET_PROSPECTS_2027",
+      "legacyProvenance": {
+        "date": "2027-09-25",
+        "timePrecision": "DAY"
+      },
+      "sky": {
+        "mode": "PENDING_COORDINATES",
+        "generalXYStatus": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "neptune-opposition-2027",
+      "title": "NEPTUNE · OPPOSITION",
+      "category": "PLANETARY",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 271,
+        "yearDayOctal": "417₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 6,
+        "monthOctal": "6₈",
+        "monthDay": 1,
+        "quickDate": "(6) 1",
+        "publicDate": {
+          "display": "(6) 1 · 2027",
+          "quick": "(6) 1",
+          "compass": "W 1 · 2027",
+          "named": "West · Mercury · Fire · 2027",
+          "symbolic": "6₈ · ☿ · 🜂",
+          "month": 6,
+          "planetaryWeek": "Mercury",
+          "elementDay": "Fire",
+          "legacyYearBridge": 2027
+        }
+      },
+      "summary": "Neptune · Opposition · predicted event day.",
+      "detailAnchor": "neptune-opposition-2027",
+      "sourceKey": "NAOJ_PLANETARY_2027",
+      "legacyProvenance": {
+        "date": "2027-09-28",
+        "timePrecision": "DAY"
+      },
+      "sky": {
+        "mode": "PENDING_COORDINATES",
+        "generalXYStatus": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "draconids-2027",
+      "title": "DRACONIDS · MAXIMUM",
+      "category": "METEOR",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 282,
+        "yearDayOctal": "432₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 6,
+        "monthOctal": "6₈",
+        "monthDay": 12,
+        "quickDate": "(6) 12",
+        "publicDate": {
+          "display": "(6) 12 · 2027",
+          "quick": "(6) 12",
+          "compass": "W 12 · 2027",
+          "named": "West · Terra · Water · 2027",
+          "symbolic": "6₈ · ⊕ · 🜄",
+          "month": 6,
+          "planetaryWeek": "Terra",
+          "elementDay": "Water",
+          "legacyYearBridge": 2027
+        }
+      },
+      "summary": "Draconids · Maximum · predicted event day.",
+      "detailAnchor": "draconids-2027",
+      "sourceKey": "IMO_METEOR_CALENDAR_2027",
+      "legacyProvenance": {
+        "date": "2027-10-09",
+        "timePrecision": "DAY"
+      },
+      "sky": {
+        "mode": "FIXED_RADIANT_APPROX",
+        "coordinateSystem": "A8_CELESTIAL",
+        "longitude512": 374.0444444444444,
+        "latitude256": 48.355555555555554,
+        "sourceEquatorial": {
+          "raDeg": 263,
+          "decDeg": 56
+        },
+        "referenceStars": [],
+        "generalXYStatus": "READY",
+        "generalXY": {
+          "x": 374,
+          "y": 48,
+          "decimal": "X 374 · Y 48",
+          "octal": "X 566₈ · Y 60₈",
+          "precisionClass": "GENERAL_WHOLE_A8_GRID"
+        }
+      },
+      "eventData": {
+        "code": "DRA"
+      }
+    },
+    {
+      "id": "104p-kowal-perihelion-2027",
+      "title": "104P/KOWAL · PERIHELION",
+      "category": "COMET",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 286,
+        "yearDayOctal": "436₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 6,
+        "monthOctal": "6₈",
+        "monthDay": 16,
+        "quickDate": "(6) 16",
+        "publicDate": {
+          "display": "(6) 16 · 2027",
+          "quick": "(6) 16",
+          "compass": "W 16 · 2027",
+          "named": "West · Mars · Fire · 2027",
+          "symbolic": "6₈ · ♂ · 🜂",
+          "month": 6,
+          "planetaryWeek": "Mars",
+          "elementDay": "Fire",
+          "legacyYearBridge": 2027
+        }
+      },
+      "summary": "104P/Kowal · Perihelion · predicted event day.",
+      "detailAnchor": "104p-kowal-perihelion-2027",
+      "sourceKey": "COMET_PROSPECTS_2027",
+      "legacyProvenance": {
+        "date": "2027-10-13",
+        "timePrecision": "DAY"
+      },
+      "sky": {
+        "mode": "PENDING_COORDINATES",
+        "generalXYStatus": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "saturn-opposition-2027",
+      "title": "SATURN · OPPOSITION",
+      "category": "PLANETARY",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 291,
+        "yearDayOctal": "443₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 6,
+        "monthOctal": "6₈",
+        "monthDay": 21,
+        "quickDate": "(6) 21",
+        "publicDate": {
+          "display": "(6) 21 · 2027",
+          "quick": "(6) 21",
+          "compass": "W 21 · 2027",
+          "named": "West · Jupiter · Fire · 2027",
+          "symbolic": "6₈ · ♃ · 🜂",
+          "month": 6,
+          "planetaryWeek": "Jupiter",
+          "elementDay": "Fire",
+          "legacyYearBridge": 2027
+        }
+      },
+      "summary": "Saturn · Opposition · predicted event day.",
+      "detailAnchor": "saturn-opposition-2027",
+      "sourceKey": "NAOJ_PLANETARY_2027",
+      "legacyProvenance": {
+        "date": "2027-10-18",
+        "timePrecision": "DAY"
+      },
+      "sky": {
+        "mode": "PENDING_COORDINATES",
+        "generalXYStatus": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "orionids-2027",
+      "title": "ORIONIDS · MAXIMUM",
+      "category": "METEOR",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 295,
+        "yearDayOctal": "447₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 6,
+        "monthOctal": "6₈",
+        "monthDay": 25,
+        "quickDate": "(6) 25",
+        "publicDate": {
+          "display": "(6) 25 · 2027",
+          "quick": "(6) 25",
+          "compass": "W 25 · 2027",
+          "named": "West · Jupiter · Aether · 2027",
+          "symbolic": "6₈ · ♃ · ✡",
+          "month": 6,
+          "planetaryWeek": "Jupiter",
+          "elementDay": "Aether",
+          "legacyYearBridge": 2027
+        }
+      },
+      "summary": "Orionids · Maximum · predicted event day.",
+      "detailAnchor": "orionids-2027",
+      "sourceKey": "IMO_METEOR_CALENDAR_2027",
+      "legacyProvenance": {
+        "date": "2027-10-22",
+        "timePrecision": "DAY"
+      },
+      "sky": {
+        "mode": "FIXED_RADIANT_APPROX",
+        "coordinateSystem": "A8_CELESTIAL",
+        "longitude512": 135.11111111111111,
+        "latitude256": 105.24444444444444,
+        "sourceEquatorial": {
+          "raDeg": 95,
+          "decDeg": 16
+        },
+        "referenceStars": [],
+        "generalXYStatus": "READY",
+        "generalXY": {
+          "x": 135,
+          "y": 105,
+          "decimal": "X 135 · Y 105",
+          "octal": "X 207₈ · Y 151₈",
+          "precisionClass": "GENERAL_WHOLE_A8_GRID"
+        }
+      },
+      "eventData": {
+        "code": "ORI"
+      }
+    },
+    {
+      "id": "southern-taurids-2027",
+      "title": "SOUTHERN TAURIDS · MAXIMUM",
+      "category": "METEOR",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 310,
+        "yearDayOctal": "466₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 6,
+        "monthOctal": "6₈",
+        "monthDay": 40,
+        "quickDate": "(6) 40",
+        "publicDate": {
+          "display": "(6) 40 · 2027",
+          "quick": "(6) 40",
+          "compass": "W 40 · 2027",
+          "named": "West · Neptune · Aether · 2027",
+          "symbolic": "6₈ · ♆ · ✡",
+          "month": 6,
+          "planetaryWeek": "Neptune",
+          "elementDay": "Aether",
+          "legacyYearBridge": 2027
+        }
+      },
+      "summary": "Southern Taurids · Maximum · predicted event day.",
+      "detailAnchor": "southern-taurids-2027",
+      "sourceKey": "IMO_METEOR_CALENDAR_2027",
+      "legacyProvenance": {
+        "date": "2027-11-06",
+        "timePrecision": "DAY"
+      },
+      "sky": {
+        "mode": "FIXED_RADIANT_APPROX",
+        "coordinateSystem": "A8_CELESTIAL",
+        "longitude512": 73.95555555555555,
+        "latitude256": 106.66666666666667,
+        "sourceEquatorial": {
+          "raDeg": 52,
+          "decDeg": 15
+        },
+        "referenceStars": [],
+        "generalXYStatus": "READY",
+        "generalXY": {
+          "x": 74,
+          "y": 107,
+          "decimal": "X 74 · Y 107",
+          "octal": "X 112₈ · Y 153₈",
+          "precisionClass": "GENERAL_WHOLE_A8_GRID"
+        }
+      },
+      "eventData": {
+        "code": "STA"
+      }
+    },
+    {
+      "id": "northern-taurids-2027",
+      "title": "NORTHERN TAURIDS · MAXIMUM",
+      "category": "METEOR",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 317,
+        "yearDayOctal": "475₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 7,
+        "monthOctal": "7₈",
+        "monthDay": 2,
+        "quickDate": "(7) 2",
+        "publicDate": {
+          "display": "(7) 2 · 2027",
+          "quick": "(7) 2",
+          "compass": "NW 2 · 2027",
+          "named": "Northwest · Mercury · Water · 2027",
+          "symbolic": "7₈ · ☿ · 🜄",
+          "month": 7,
+          "planetaryWeek": "Mercury",
+          "elementDay": "Water",
+          "legacyYearBridge": 2027
+        }
+      },
+      "summary": "Northern Taurids · Maximum · predicted event day.",
+      "detailAnchor": "northern-taurids-2027",
+      "sourceKey": "IMO_METEOR_CALENDAR_2027",
+      "legacyProvenance": {
+        "date": "2027-11-13",
+        "timePrecision": "DAY"
+      },
+      "sky": {
+        "mode": "FIXED_RADIANT_APPROX",
+        "coordinateSystem": "A8_CELESTIAL",
+        "longitude512": 82.4888888888889,
+        "latitude256": 96.71111111111111,
+        "sourceEquatorial": {
+          "raDeg": 58,
+          "decDeg": 22
+        },
+        "referenceStars": [],
+        "generalXYStatus": "READY",
+        "generalXY": {
+          "x": 82,
+          "y": 97,
+          "decimal": "X 82 · Y 97",
+          "octal": "X 122₈ · Y 141₈",
+          "precisionClass": "GENERAL_WHOLE_A8_GRID"
+        }
+      },
+      "eventData": {
+        "code": "NTA"
+      }
+    },
+    {
+      "id": "leonids-2027",
+      "title": "LEONIDS · MAXIMUM",
+      "category": "METEOR",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 322,
+        "yearDayOctal": "502₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 7,
+        "monthOctal": "7₈",
+        "monthDay": 7,
+        "quickDate": "(7) 7",
+        "publicDate": {
+          "display": "(7) 7 · 2027",
+          "quick": "(7) 7",
+          "compass": "NW 7 · 2027",
+          "named": "Northwest · Venus · Water · 2027",
+          "symbolic": "7₈ · ♀ · 🜄",
+          "month": 7,
+          "planetaryWeek": "Venus",
+          "elementDay": "Water",
+          "legacyYearBridge": 2027
+        }
+      },
+      "summary": "Leonids · Maximum · predicted event day.",
+      "detailAnchor": "leonids-2027",
+      "sourceKey": "IMO_METEOR_CALENDAR_2027",
+      "legacyProvenance": {
+        "date": "2027-11-18",
+        "timePrecision": "DAY"
+      },
+      "sky": {
+        "mode": "FIXED_RADIANT_APPROX",
+        "coordinateSystem": "A8_CELESTIAL",
+        "longitude512": 216.17777777777778,
+        "latitude256": 96.71111111111111,
+        "sourceEquatorial": {
+          "raDeg": 152,
+          "decDeg": 22
+        },
+        "referenceStars": [],
+        "generalXYStatus": "READY",
+        "generalXY": {
+          "x": 216,
+          "y": 97,
+          "decimal": "X 216 · Y 97",
+          "octal": "X 330₈ · Y 141₈",
+          "precisionClass": "GENERAL_WHOLE_A8_GRID"
+        }
+      },
+      "eventData": {
+        "code": "LEO"
+      }
+    },
+    {
+      "id": "uranus-opposition-2027",
+      "title": "URANUS · OPPOSITION",
+      "category": "PLANETARY",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 334,
+        "yearDayOctal": "516₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 7,
+        "monthOctal": "7₈",
+        "monthDay": 19,
+        "quickDate": "(7) 19",
+        "publicDate": {
+          "display": "(7) 19 · 2027",
+          "quick": "(7) 19",
+          "compass": "NW 19 · 2027",
+          "named": "Northwest · Mars · Air · 2027",
+          "symbolic": "7₈ · ♂ · 🜁",
+          "month": 7,
+          "planetaryWeek": "Mars",
+          "elementDay": "Air",
+          "legacyYearBridge": 2027
+        }
+      },
+      "summary": "Uranus · Opposition · predicted event day.",
+      "detailAnchor": "uranus-opposition-2027",
+      "sourceKey": "NAOJ_PLANETARY_2027",
+      "legacyProvenance": {
+        "date": "2027-11-30",
+        "timePrecision": "DAY"
+      },
+      "sky": {
+        "mode": "PENDING_COORDINATES",
+        "generalXYStatus": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "geminids-2027",
+      "title": "GEMINIDS · MAXIMUM",
+      "category": "METEOR",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 348,
+        "yearDayOctal": "534₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 7,
+        "monthOctal": "7₈",
+        "monthDay": 33,
+        "quickDate": "(7) 33",
+        "publicDate": {
+          "display": "(7) 33 · 2027",
+          "quick": "(7) 33",
+          "compass": "NW 33 · 2027",
+          "named": "Northwest · Uranus · Earth · 2027",
+          "symbolic": "7₈ · ♅ · 🜃",
+          "month": 7,
+          "planetaryWeek": "Uranus",
+          "elementDay": "Earth",
+          "legacyYearBridge": 2027
+        }
+      },
+      "summary": "Geminids · Maximum · predicted event day.",
+      "detailAnchor": "geminids-2027",
+      "sourceKey": "IMO_METEOR_CALENDAR_2027",
+      "legacyProvenance": {
+        "date": "2027-12-14",
+        "timePrecision": "DAY"
+      },
+      "sky": {
+        "mode": "FIXED_RADIANT_APPROX",
+        "coordinateSystem": "A8_CELESTIAL",
+        "longitude512": 159.2888888888889,
+        "latitude256": 81.06666666666666,
+        "sourceEquatorial": {
+          "raDeg": 112,
+          "decDeg": 33
+        },
+        "referenceStars": [],
+        "generalXYStatus": "READY",
+        "generalXY": {
+          "x": 159,
+          "y": 81,
+          "decimal": "X 159 · Y 81",
+          "octal": "X 237₈ · Y 121₈",
+          "precisionClass": "GENERAL_WHOLE_A8_GRID"
+        }
+      },
+      "eventData": {
+        "code": "GEM"
+      }
+    },
+    {
+      "id": "december-solstice-2027",
+      "title": "DECEMBER SOLSTICE",
+      "category": "ORBITAL",
+      "status": "CATALOGUED",
+      "precisionClass": "WINDOW",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 356,
+        "yearDayOctal": "544₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 7,
+        "monthOctal": "7₈",
+        "monthDay": 41,
+        "quickDate": "(7) 41",
+        "publicDate": {
+          "display": "(7) 41 · 2027",
+          "quick": "(7) 41",
+          "compass": "NW 41 · 2027",
+          "named": "Northwest · Pluto · Fire · 2027",
+          "symbolic": "7₈ · ♇ · 🜂",
+          "month": 7,
+          "planetaryWeek": "Pluto",
+          "elementDay": "Fire",
+          "legacyYearBridge": 2027
+        },
+        "time": {
+          "dayPhase17CenterApprox": 14746,
+          "decimalHHMMSSApprox": "03:38:26",
+          "octalHHMMSSApprox": "03:46:32₈",
+          "sourcePrecision": "MINUTE"
+        }
+      },
+      "summary": "December Solstice · astronomical prediction.",
+      "detailAnchor": "december-solstice-2027",
+      "sourceKey": "USNO_SEASONS_2027",
+      "legacyProvenance": {
+        "date": "2027-12-22",
+        "timescale": "UT",
+        "timeUT": "02:42",
+        "timePrecision": "MINUTE"
+      },
+      "sky": {
+        "mode": "PENDING_COORDINATES",
+        "generalXYStatus": "NOT_QUALIFIED"
+      }
+    },
+    {
+      "id": "ursids-2027",
+      "title": "URSIDS · MAXIMUM",
+      "category": "METEOR",
+      "status": "CATALOGUED",
+      "precisionClass": "DAY",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 357,
+        "yearDayOctal": "545₈",
+        "calendarRegion": "STRUCTURED",
+        "monthIndex": 7,
+        "monthOctal": "7₈",
+        "monthDay": 42,
+        "quickDate": "(7) 42",
+        "publicDate": {
+          "display": "(7) 42 · 2027",
+          "quick": "(7) 42",
+          "compass": "NW 42 · 2027",
+          "named": "Northwest · Pluto · Water · 2027",
+          "symbolic": "7₈ · ♇ · 🜄",
+          "month": 7,
+          "planetaryWeek": "Pluto",
+          "elementDay": "Water",
+          "legacyYearBridge": 2027
+        }
+      },
+      "summary": "Ursids · Maximum · predicted event day.",
+      "detailAnchor": "ursids-2027",
+      "sourceKey": "IMO_METEOR_CALENDAR_2027",
+      "legacyProvenance": {
+        "date": "2027-12-23",
+        "timePrecision": "DAY"
+      },
+      "sky": {
+        "mode": "FIXED_RADIANT_APPROX",
+        "coordinateSystem": "A8_CELESTIAL",
+        "longitude512": 308.6222222222222,
+        "latitude256": 19.91111111111111,
+        "sourceEquatorial": {
+          "raDeg": 217,
+          "decDeg": 76
+        },
+        "referenceStars": [],
+        "generalXYStatus": "READY",
+        "generalXY": {
+          "x": 309,
+          "y": 20,
+          "decimal": "X 309 · Y 20",
+          "octal": "X 465₈ · Y 24₈",
+          "precisionClass": "GENERAL_WHOLE_A8_GRID"
+        }
+      },
+      "eventData": {
+        "code": "URS"
+      }
+    },
+    {
+      "id": "luna-new-moon-2027",
+      "title": "LUNA · NEW MOON",
+      "category": "LUNAR",
+      "status": "CATALOGUED",
+      "precisionClass": "WINDOW",
+      "a8": {
+        "yearCycle4": 2,
+        "yearCycleLabel": "C",
+        "yearDay": 361,
+        "yearDayOctal": "551₈",
+        "calendarRegion": "WILSON",
+        "wilsonDay": 1,
+        "monthIndex": null,
+        "monthOctal": null,
+        "monthDay": null,
+        "quickDate": "GOLD 1",
+        "publicDate": {
+          "display": "GOLD 1 · 2027",
+          "quick": "GOLD 1",
+          "compass": "GOLD 1 · 2027",
+          "named": "Wilson's Week · Gold 1 · 2027",
+          "symbolic": "GOLD 1",
+          "month": null,
+          "planetaryWeek": null,
+          "elementDay": null,
+          "legacyYearBridge": 2027
+        },
+        "time": {
+          "dayPhase17CenterApprox": 110318,
+          "decimalHHMMSSApprox": "26:59:46",
+          "octalHHMMSSApprox": "32:73:56₈",
+          "sourcePrecision": "MINUTE"
+        }
+      },
+      "summary": "Primary lunar phase from the sealed prediction schedule.",
+      "detailAnchor": "luna-new-moon-2027",
+      "sourceKey": "USNO_LUNAR_PHASES_2026_2028",
+      "legacyProvenance": {
+        "externalEvidence": "2027-12-27T20:12:00+00:00"
+      },
+      "sky": {
+        "mode": "LUNAR_PHASE",
+        "generalXYStatus": "NOT_APPLICABLE"
+      }
+    },
+    {
+      "id": "luna-full-moon-2028",
+      "title": "LUNA · FULL MOON",
+      "category": "LUNAR",
+      "status": "CATALOGUED",
+      "precisionClass": "WINDOW",
+      "a8": {
+        "yearCycle4": 3,
+        "yearCycleLabel": "D",
+        "yearDay": 366,
+        "yearDayOctal": "556₈",
+        "calendarRegion": "WILSON",
+        "wilsonDay": 6,
+        "monthIndex": null,
+        "monthOctal": null,
+        "monthDay": null,
+        "quickDate": "GOLD 6",
+        "publicDate": {
+          "display": "GOLD 6 · 2028",
+          "quick": "GOLD 6",
+          "compass": "GOLD 6 · 2028",
+          "named": "Wilson's Week · Gold 6 · 2028",
+          "symbolic": "GOLD 6",
+          "month": null,
+          "planetaryWeek": null,
+          "elementDay": null,
+          "legacyYearBridge": 2028
+        },
+        "time": {
+          "dayPhase17CenterApprox": 91750,
+          "decimalHHMMSSApprox": "22:25:38",
+          "octalHHMMSSApprox": "26:31:46₈",
+          "sourcePrecision": "MINUTE"
+        }
+      },
+      "summary": "Primary lunar phase from the sealed prediction schedule.",
+      "detailAnchor": "luna-full-moon-2028",
+      "sourceKey": "USNO_LUNAR_PHASES_2026_2028",
+      "legacyProvenance": {
+        "externalEvidence": "2028-12-31T16:48:00+00:00"
+      },
+      "sky": {
+        "mode": "LUNAR_PHASE",
+        "generalXYStatus": "NOT_APPLICABLE"
+      }
     }
   ],
   "catalog": {
-    "id": "A8_2026_PRIMARY_SKY_DIGEST",
+    "id": "A8_2026_2027_PRIMARY_SKY_DIGEST",
     "legacyBridgeYear": 2026,
     "assembledDate": "2026-09-08",
     "scope": "Primary public astronomical events suitable for A8 Calendar markers.",
@@ -3114,7 +5114,12 @@
       "publicPrecision": "Nearest whole A8 grid coordinate.",
       "engineeringDirection": "Retain finer source-derived coordinates and permit deeper binary/octal fixed-point refinement without changing the public coordinate frame.",
       "observerNote": "General X/Y is celestial-sheet position, not local altitude/azimuth."
-    }
+    },
+    "coverageYears": [
+      2026,
+      2027
+    ],
+    "dateOriginCorrectionApplied": true
   },
   "sources": {
     "USNO_SEASONS_2026": {
@@ -3168,6 +5173,42 @@
       "observerCenter": "500@399 · Earth geocenter",
       "quantity": "2 · apparent RA/DEC",
       "translation": "X=RA×512/360; Y=(90-DEC)×256/180"
+    },
+    "USNO_SEASONS_2027": {
+      "publisher": "United States Naval Observatory",
+      "record": "2027 seasonal and apsidal predictions",
+      "url": "https://aa.usno.navy.mil/data/Earth_Seasons"
+    },
+    "NASA_GSFC_ECLIPSES_2027": {
+      "publisher": "NASA GSFC",
+      "record": "2027 solar and lunar eclipse predictions",
+      "url": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html"
+    },
+    "IMO_METEOR_CALENDAR_2027": {
+      "publisher": "International Meteor Organization",
+      "record": "2027 Meteor Shower Calendar · Table 5",
+      "url": "https://www.imo.net/files/data/calendar/cal2027.pdf"
+    },
+    "NAOJ_PLANETARY_2027": {
+      "publisher": "National Astronomical Observatory of Japan",
+      "record": "2027 planetary phenomena",
+      "url": "https://eco.mtk.nao.ac.jp/cgi-bin/koyomi/cande/phenomena_en.cgi?lst=1&year=2027"
+    },
+    "COMET_PROSPECTS_2027": {
+      "publisher": "Jonathan Shanklin",
+      "record": "Comet Prospects for 2027",
+      "url": "https://people.ast.cam.ac.uk/~jds/preds27.pdf"
+    },
+    "PAGASA_DECEMBER_2026": {
+      "publisher": "PAGASA",
+      "record": "December 2026 Astronomical Diary",
+      "url": "https://pagasa.dost.gov.ph/astronomy/astronomical-diary"
+    },
+    "USNO_LUNAR_PHASES_2026_2028": {
+      "publisher": "United States Naval Observatory",
+      "record": "Sealed A8 primary lunar phase schedule",
+      "url": "https://aa.usno.navy.mil/data/MoonPhases",
+      "scheduleSHA256": "cd4704a0554de90e69d1a1b34017a68f09f0b53f97d8a0b3144d6a2e3479f4f0"
     }
   }
 }

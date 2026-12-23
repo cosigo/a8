@@ -1751,6 +1751,18 @@
   <link rel="apple-touch-icon" sizes="180x180" href="https://cosigo.io/apple-touch-icon.png">
   <!-- COSIGO-CANONICAL-FAVICON-END -->
 <link rel="stylesheet" href="/assets/calendar-print-bridge.css?v=calendar-bridge-v1">
+
+<style id="a8-wilson-month-browser-style">
+#a8WilsonMonthBrowser[hidden],
+#explore[hidden] {
+    display:none !important;
+}
+#a8WilsonMonthBrowser {
+    font-size:.85rem;
+    margin:.5rem 0 1rem;
+    cursor:pointer;
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to calendar</a>
@@ -2043,7 +2055,17 @@
 </section>
 
 <main id="main">
-  <section id="explore" aria-labelledby="explore-title">
+  
+  <button type="button"
+          class="button"
+          id="a8WilsonMonthBrowser"
+          aria-controls="explore"
+          aria-expanded="false"
+          hidden>
+    ▾ Browse the 360-day calendar
+  </button>
+
+<section id="explore" aria-labelledby="explore-title">
     <div class="section-head">
       <div><div class="eyebrow">3-bit month register</div><h2 id="explore-title">Eight compass months</h2></div>
       <p>Binary identifies the machine state, the octal digit is the compact A8 readable abbreviation, and the compass name makes the month memorable.</p>
@@ -2904,6 +2926,57 @@
     },2600);
   }
 
+
+  function syncWilsonMonthBrowser(active){
+
+    const button=document.getElementById('a8WilsonMonthBrowser');
+    const explore=document.getElementById('explore');
+
+    if(!button || !explore) return;
+
+    if(button.dataset.wired!=='true'){
+
+      button.dataset.wired='true';
+
+      button.addEventListener('click',()=>{
+
+        const expanded=button.getAttribute('aria-expanded')==='true';
+
+        button.setAttribute('aria-expanded',String(!expanded));
+
+        syncWilsonMonthBrowser(true);
+      });
+    }
+
+    if(!active){
+
+      button.hidden=true;
+      button.setAttribute('aria-expanded','false');
+
+      explore.hidden=false;
+      explore.classList.remove('wilson-live-parked');
+
+      return;
+    }
+
+    // Enter Wilson's Week with the structured calendar collapsed.
+    if(button.hidden){
+      button.setAttribute('aria-expanded','false');
+    }
+
+    button.hidden=false;
+
+    const expanded=button.getAttribute('aria-expanded')==='true';
+
+    explore.hidden=!expanded;
+
+    explore.classList.toggle('wilson-live-parked',!expanded);
+
+    button.textContent=expanded
+      ? '▴ Hide the 360-day calendar'
+      : '▾ Browse the 360-day calendar';
+  }
+
   function renderWilsonExperience(identity,yearDay,preview=false) {
     const section=document.getElementById('wilsonLiveSection');
     const compass=document.getElementById('wilsonCompass');
@@ -2938,12 +3011,7 @@
     section.classList.toggle('preview',preview);
     section.setAttribute('aria-hidden',show?'false':'true');
 
-    if(explore) {
-      explore.classList.toggle(
-        'wilson-live-parked',
-        isWilson && !preview
-      );
-    }
+    syncWilsonMonthBrowser(isWilson);
 
     if(!show) {
       compass.classList.remove('free');
@@ -3304,6 +3372,7 @@
       yearDay,
       true
     );
+    paintMoonOverlayOnWilson(identity);
 
     document.getElementById(
       'wilsonLiveSection'
@@ -3336,6 +3405,7 @@
         false
       );
     } else {
+      syncWilsonMonthBrowser(false);
       document.getElementById('wilsonLiveSection')
         ?.classList.remove('active','preview');
     }
@@ -3411,13 +3481,15 @@
         ? modBig(BigInt(y.phase27),YEAR_PHASE27_STATES)
         : null;
 
-    const calendarPhase=
-      phaseAvailable
-        ? absolute
-        : null;
-
     const counted=countedYearDay(calendarPayload);
     const yearDay=counted.yearDay;
+
+    // Calendar indicator: one position per counted A8 day.
+    // Independent of Sol and external annual transport.
+    const calendarPhase=
+      BigInt(yearDay - 1) *
+      YEAR_PHASE27_STATES /
+      BigInt(counted.yearLength);
 
     const identity=
       calendarIdentity(
@@ -3468,9 +3540,7 @@
     document.getElementById('todayLiveDot').style.boxShadow='0 0 0 4px rgba(120,214,156,.1),0 0 16px rgba(120,214,156,.7)';
     document.getElementById('todayRefreshState').textContent=`SERVER-OWNED COUNTED CALENDAR · +${counted.delta.toString()} CORE20 DAYS FROM NATIVE ANCHOR`;
     document.getElementById('todayPhase').textContent=
-      phaseAvailable
-        ? `${phaseDecimal2(calendarPhase)} A8 · ${phaseOctal2(calendarPhase)}`
-        : publicYearAngleStatus(y);
+      `${phaseDecimal2(calendarPhase)} A8 · ${phaseOctal2(calendarPhase)}`;
 
     document.getElementById('todayAbsolutePhase').textContent=
       phaseAvailable
@@ -3506,31 +3576,17 @@
       counted.isLeapYear===true
     );
 
-    if(phaseAvailable) {
-      document.getElementById('dialPhase').textContent=
-        phaseOctal2(calendarPhase);
+    document.getElementById('dialPhase').textContent=
+      phaseOctal2(calendarPhase);
 
-      todayDial.style.setProperty(
-        '--year-deg',
-        `${Number(calendarPhase)*360/Number(YEAR_PHASE27_STATES)}deg`
-      );
+    todayDial.style.setProperty(
+      '--year-deg',
+      `${Number(calendarPhase)*360/Number(YEAR_PHASE27_STATES)}deg`
+    );
 
-      highlightNearestCompassPoint(
-        calendarPhase
-      );
-    } else {
-      document.getElementById('dialPhase').textContent='—';
-
-      todayDial.style.removeProperty(
-        '--year-deg'
-      );
-
-      document
-        .querySelectorAll('.dial-label')
-        .forEach(
-          x=>x.classList.remove('current')
-        );
-    }
+    highlightNearestCompassPoint(
+      calendarPhase
+    );
 
     const showButton=document.getElementById('showTodayButton');
     showButton.disabled=false;
@@ -3798,7 +3854,7 @@
    * expressed in native Calendar coordinates rather than volatile
    * Core20 civil dayCount.
    *
-   * Cycle B · YEAR DAY 265 · DAY_PHASE17 18841
+   * Cycle B · YEAR DAY 254 · DAY_PHASE17 18841
    *
    * Core dayCount may be rebased by a recovered runtime while the
    * native Calendar continues through its persisted checkpoint.
@@ -3806,7 +3862,7 @@
    */
   const MOON_ANCHOR_SOURCE_EPOCH='3';
   const MOON_ANCHOR_YEAR_CYCLE4=1;
-  const MOON_ANCHOR_YEAR_DAY=265;
+  const MOON_ANCHOR_YEAR_DAY=254;
   const MOON_ANCHOR_DAY_PHASE17=18841;
 
   const MOON_YEAR_LENGTH_BY_CYCLE=[
@@ -3903,44 +3959,73 @@
   }
 
 
-  function moonPhaseAtYearDay(targetYearDay){
 
-    const wholeDayDelta=
-      moonDayDeltaFromAnchor(
-        targetYearDay
-      );
+  // A8 SEALED LUNA PHASE SCHEDULE · 2026–2028
+  // External evidence converted once; native count drives lookup.
+  const A8_LUNA_POINTS = [[-32863027.2,256],[-31914120.533333335,384],[-30843335.111111112,0],[-29877134.222222224,128],[-28995857.066666666,256],[-27998799.644444443,384],[-26954046.577777777,0],[-26034176.0,128],[-25121132.088888887,256],[-24083478.755555555,384],[-23079958.755555555,0],[-22195677.866666667,128],[-21240490.666666668,256],[-20177442.133333333,384],[-19221617.777777776,0],[-18355086.222222224,128],[-17356481.422222223,256],[-16287243.377777778,384],[-15376019.91111111,0],[-14506757.688888889,128],[-13471470.933333334,256],[-12416068.266666668,384],[-11537339.733333332,0],[-10647051.377777778,128],[-9587461.688888889,256],[-8563188.622222222,384],[-7699023.644444444,0],[-6774055.822222223,128],[-5706274.133333334,256],[-4724599.466666667,384],[-3854791.111111111,0],[-2887315.9111111113,128],[-1830365.8666666667,256],[-893474.1333333333,384],[0.0,0],[1011894.0444444445,128],[2039079.822222222,256],[2938015.288888889,384],[3868717.511111111,0],[4919296.0,128],[5902336.0,256],[6777605.688888889,384],[7752817.777777778,0],[8827426.133333333,128],[9761769.244444445,256],[10631486.577777777,384],[11651299.555555556,0],[12726272.0,128],[13620656.355555555,256],[14502752.711111112,384],[15559065.6,0],[16608551.822222222,128],[17480817.777777776,256],[18390857.955555554,384],[19466831.644444443,0],[20471899.02222222,128],[21342526.577777777,256],[22292161.422222223,384],[23363766.044444446,0],[24319135.28888889,128],[25205600.71111111,256],[26200473.6,384],[27243315.2,0],[28155812.97777778,128],[29070677.333333332,256],[30107511.466666665,384],[31105115.02222222,0],[31988576.71111111,128],[32940214.044444446,256],[34005083.02222222,384],[34953716.62222222,0],[35823524.97777778,128],[36816395.37777778,256],[37887726.93333333,384],[38795036.44444445,0],[39666756.266666666,128],[40699494.4,256],[41754441.95555556,384],[42634626.844444446,0],[43523822.93333333,128],[44586507.37777778,256],[45607594.666666664,384],[46477220.97777778,0],[47399276.08888889,128],[48472610.13333333,256],[49451736.177777775,384],[50327005.86666667,0],[51294663.11111111,128],[52354161.777777776,256],[53291872.71111111,384],[54188168.53333333,0],[55206161.06666667,128],[56229796.97777778,256],[57132919.46666667,384],[58064622.93333333,0],[59123939.55555555,128],[60100334.93333333,256],[60979791.64444444,384],[61957461.333333336,0],[63035892.62222222,128],[63966412.8,256],[64836858.31111111,384],[65862314.666666664,0],[66932553.95555556,128],[67827666.48888889,256],[68707305.24444444,384],[69769443.55555555,0],[70809372.44444445,128],[71683549.86666666,256],[72591678.57777777,384],[73668289.42222223,0],[74666257.06666666,128],[75535610.31111111,256],[76486883.55555555,384],[77552753.77777778,0],[78506575.64444445,128],[79387943.82222222,256],[80386821.68888889,384],[81422017.42222223,0],[82335880.53333333,128],[83245465.6,256],[84284757.33333333,384],[85278720.0,0],[86161908.62222221,128],[87112271.64444445,256],[88175866.31111111,384],[89126684.44444445,0],[89993033.95555556,128],[90989727.28888889,256],[92057873.06666666,384],[92969824.71111111,0],[93837448.53333333,128],[94876103.1111111,256],[95930049.42222223,384],[96812782.93333334,0],[97701705.95555556,128],[98768031.28888889,256],[99792213.33333333,384],[100660565.33333333,0],[101588627.91111112,128],[102661233.77777778,256],[103645092.97777778,384],[104518178.13333334,0],[105495392.71111111,128],[106551796.62222221,256],[107491054.93333334,384],[108389171.2,0],[109413990.4,128],[110435532.8,256]];
 
-    if(wholeDayDelta===null){
+  function moonPhaseAtYearDay(targetYearDay, cycleOverride=null){
+
+    const counted = liveToday?.counted;
+    const liveCycle = Number(counted?.yearCycle4);
+    const liveDay = Number(liveToday?.yearDay ?? counted?.yearDay);
+    const coreDay = Number(counted?.coreDayCount);
+
+    const starts = [null,0,365,730];
+    const liveStart = starts[liveCycle];
+
+    // Prevent accidental reuse of predictions four years later.
+    if(liveStart===null || liveStart===undefined ||
+       !Number.isInteger(coreDay) ||
+       coreDay!==liveStart+liveDay-255){
       return null;
     }
 
-    /*
-      Each tiny Calendar Moon represents the midpoint
-      of that native A8 civil day.
-    */
+    const cycle = cycleOverride===null
+      ? liveCycle : Number(cycleOverride);
 
-    const elapsedA8Second=
-      wholeDayDelta*A8_DAY_SECOND
-      + A8_DAY_MIDPOINT
-      - MOON_ANCHOR_DAY_PHASE17;
+    const start = starts[cycle];
 
-    const lunarPosition=
-      moonMod(
-        elapsedA8Second,
-        MOON_RECURRENCE_A8_SECOND
-      );
+    if(start===null || start===undefined ||
+       !Number.isInteger(targetYearDay) ||
+       targetYearDay<1 ||
+       targetYearDay>MOON_YEAR_LENGTH_BY_CYCLE[cycle]){
+      return null;
+    }
 
-    const fraction=
-      lunarPosition
-      / MOON_RECURRENCE_A8_SECOND;
+    const elapsed =
+      (start+targetYearDay-MOON_ANCHOR_YEAR_DAY)*A8_DAY_SECOND
+      + A8_DAY_MIDPOINT-MOON_ANCHOR_DAY_PHASE17;
 
-    const phaseIndex=
-      Math.round(fraction*8)%8;
+    const points=A8_LUNA_POINTS;
+
+    // Do not silently extrapolate beyond the sealed schedule.
+    if(elapsed<points[0][0] ||
+       elapsed>points[points.length-1][0]){
+      return null;
+    }
+
+    let lo=0;
+    let hi=points.length-1;
+
+    while(hi-lo>1){
+      const mid=(lo+hi)>>1;
+      if(points[mid][0]<=elapsed) lo=mid;
+      else hi=mid;
+    }
+
+    const a=points[lo], b=points[hi];
+    const f=(elapsed-a[0])/(b[0]-a[0]);
+
+    const angle=moonMod(a[1]+128*f,512);
+    const fraction=angle/512;
+    const phaseIndex=Math.round(fraction*8)%8;
 
     return {
       fraction,
       phaseIndex,
-      name:MOON_PHASE_NAMES[phaseIndex]
+      name:MOON_PHASE_NAMES[phaseIndex],
+      predictionModel:'SEALED_PRIMARY_PHASE_SCHEDULE'
     };
   }
 
@@ -4188,12 +4273,10 @@
   }
 
 
-  function makeMoonGlyph(targetYearDay){
+  function makeMoonGlyph(targetYearDay,cycleOverride=null){
 
     const phase=
-      moonPhaseAtYearDay(
-        targetYearDay
-      );
+      moonPhaseAtYearDay(targetYearDay,cycleOverride);
 
     if(!phase){
       return null;
@@ -4424,7 +4507,73 @@
   }
 
 
+
+  let a8WilsonEventIdentity=null;
+
+  function paintWilsonCalendarEvents(identity){
+
+    a8WilsonEventIdentity=identity;
+
+    const root=document.getElementById('wilsonLiveSection');
+    if(!root) return;
+
+    root.querySelectorAll('.a8-wilson-event-star')
+      .forEach(x=>x.remove());
+
+    if(!identity || identity.kind!=='WILSON') return;
+
+    const counted=liveToday?.counted;
+    const liveCycle=Number(counted?.yearCycle4);
+    const liveDay=Number(liveToday?.yearDay ?? counted?.yearDay);
+    const coreDay=Number(counted?.coreDayCount);
+    const start=[null,0,365,730][liveCycle];
+
+    // Prevent reuse four years beyond the published predictions.
+    if(start===null || start===undefined ||
+       coreDay!==start+liveDay-255) return;
+
+    const count=identity.isLeapYear===true ||
+      Number(identity.yearLength)===366 ? 6 : 5;
+
+    for(let gold=1;gold<=count;gold++){
+
+      const day=360+gold;
+      const cycle=wilsonPreviewActive
+        ? Number(wilsonPreviewCycleForDay(day))
+        : liveCycle;
+
+      const label=findWilsonGoldLabel(gold);
+      if(!label) continue;
+
+      const holder=document.createElement('span');
+
+      paintCalendarEventMarker(holder,day,cycle);
+
+      const star=holder.querySelector('.a8-event-star');
+
+      if(!star) continue;
+
+      star.classList.add('a8-wilson-event-star');
+
+      // Keep the existing marker appearance but use inline placement.
+      star.style.position='static';
+      star.style.marginInlineStart='0.25em';
+      star.style.verticalAlign='middle';
+
+      // Avoid nesting a button inside another interactive element.
+      const control=label.closest('button,a,[role="button"]');
+
+      if(control && root.contains(control)){
+        control.insertAdjacentElement('afterend',star);
+      }else{
+        label.appendChild(star);
+      }
+    }
+  }
+
   function paintMoonOverlayOnWilson(identity){
+
+    paintWilsonCalendarEvents(identity);
 
     clearWilsonMoons();
 
@@ -4462,7 +4611,10 @@
 
       const moon=
         makeMoonGlyph(
-          targetYearDay
+          targetYearDay,
+          wilsonPreviewActive
+            ? wilsonPreviewCycleForDay(targetYearDay)
+            : null
         );
 
       if(moon){
@@ -4532,9 +4684,14 @@
   }
 
 
-  function calendarEventsForYearDay(
-    yearDay
-  ){
+  function calendarEventsForYearDay(yearDay,cycleOverride=null){
+
+    if(cycleOverride!==null){
+      return calendarEventsByDay.get(
+        calendarEventKey(Number(cycleOverride),yearDay)
+      ) || [];
+    }
+
 
     const cycle4=
       activeCalendarEventCycle4();
@@ -4638,14 +4795,10 @@
   }
 
 
-  function openCalendarEventPopup(
-    yearDay
-  ){
+  function openCalendarEventPopup(yearDay,cycleOverride=null){
 
     const events=
-      calendarEventsForYearDay(
-        yearDay
-      );
+      calendarEventsForYearDay(yearDay,cycleOverride);
 
     if(!events.length){
       return;
@@ -4854,10 +5007,7 @@
   }
 
 
-  function paintCalendarEventMarker(
-    td,
-    yearDay
-  ){
+  function paintCalendarEventMarker(td,yearDay,cycleOverride=null){
 
     td
       .querySelectorAll(
@@ -4868,9 +5018,7 @@
       );
 
     const events=
-      calendarEventsForYearDay(
-        yearDay
-      );
+      calendarEventsForYearDay(yearDay,cycleOverride);
 
     if(!events.length){
       return;
@@ -4905,9 +5053,7 @@
         event.preventDefault();
         event.stopPropagation();
 
-        openCalendarEventPopup(
-          yearDay
-        );
+        openCalendarEventPopup(yearDay,cycleOverride);
       }
     );
 
@@ -4989,16 +5135,34 @@
           );
         }
 
-        next
-          .get(key)
-          .push(event);
+        next.get(key).push(event);
+
+        const through=event.a8.wilsonActiveThroughYearDay;
+        const start=event.a8.yearDay;
+        const cycle=event.a8.yearCycle4;
+        const maxDay=cycle===3 ? 366 : 365;
+
+        if(start>=361 &&
+           Number.isInteger(through) &&
+           through>=start && through<=maxDay){
+
+          for(let day=start+1;day<=through;day++){
+            const extra=calendarEventKey(cycle,day);
+
+            if(!next.has(extra)) next.set(extra,[]);
+
+            next.get(extra).push(event);
+          }
+        }
+
       }
 
       calendarEventsByDay=
         next;
 
-      calendarEventsDefaultCycle4=
-        defaultCycle;
+      calendarEventsDefaultCycle4=defaultCycle;
+
+      paintWilsonCalendarEvents(a8WilsonEventIdentity);
 
 
       const activeButtons=
