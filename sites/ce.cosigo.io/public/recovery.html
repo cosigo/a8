@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RECOVERY DESK | Auspicious 8 CE</title>
+
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#080d12;
+  --panel:rgba(16,24,32,.80);
+  --panel2:rgba(12,19,26,.80);
+  --line:#293844;
+  --text:#e9f1f7;
+  --muted:#8fa4b5;
+  --good:#7fdaa0;
+  --warn:#e0bd72;
+  --bad:#ff8a80;
+  --blue:#79b7ff;
+  --cyan:#70e5f3;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:url('/assets/ce_controls.png');
+  background-position:center top;
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+  color:var(--text);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+
+header{
+  border-bottom:1px solid var(--line);
+  background:rgba(7,11,15,.80);
+  padding:18px 22px;
+}
+
+.header-inner,
+main{
+  max-width:1500px;
+  margin:auto;
+}
+
+.topline{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+h1{
+  margin:0;
+  font-size:clamp(1.6rem,4vw,2.8rem);
+}
+
+.kicker{
+  color:var(--warn);
+  font-weight:900;
+  letter-spacing:.10em;
+  font-size:.72rem;
+}
+
+.subtitle{
+  margin:8px 0 0;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+nav{
+  margin-left:auto;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+a.button,
+button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:40px;
+  padding:9px 13px;
+  border-radius:9px;
+  border:1px solid #496174;
+  background:rgba(17,28,37,.80);
+  color:var(--text);
+  font:inherit;
+  font-weight:850;
+  text-decoration:none;
+  cursor:pointer;
+}
+
+button:hover,
+a.button:hover{
+  border-color:#7aa5c5;
+}
+
+button:disabled{
+  opacity:.38;
+  cursor:not-allowed;
+}
+
+button.primary{
+  border-color:#558ed4;
+  background:rgba(16,35,58,.80);
+}
+
+button.warn{
+  border-color:#b68a38;
+  background:rgba(43,33,16,.80);
+}
+
+button.danger{
+  border-color:#a54e48;
+  background:rgba(48,22,20,.80);
+}
+
+main{
+  padding:20px 18px 72px;
+}
+
+.panel{
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--panel);
+  padding:16px;
+  margin-bottom:16px;
+}
+
+.panel h2{
+  margin:0 0 12px;
+  font-size:1.08rem;
+}
+
+.note{
+  color:var(--muted);
+  line-height:1.55;
+  font-size:.82rem;
+}
+
+.good{color:var(--good)}
+.warn-text{color:var(--warn)}
+.bad{color:var(--bad)}
+.blue{color:var(--blue)}
+.cyan{color:var(--cyan)}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+}
+
+.stat{
+  min-width:0;
+  padding:11px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--panel2);
+}
+
+.stat .k{
+  display:block;
+  color:var(--muted);
+  font-size:.66rem;
+  letter-spacing:.08em;
+}
+
+.stat .v{
+  display:block;
+  margin-top:5px;
+  font-weight:900;
+  overflow-wrap:anywhere;
+}
+
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  align-items:center;
+}
+
+input,
+select{
+  min-height:40px;
+  padding:8px 10px;
+  border:1px solid #496174;
+  border-radius:8px;
+  background:rgba(9,16,23,.80);
+  color:var(--text);
+  font:inherit;
+}
+
+.workflow{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+}
+
+.step{
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:rgba(13,21,28,.80);
+}
+
+.step b{
+  display:block;
+  margin-bottom:6px;
+  color:var(--cyan);
+}
+
+details{
+  border:1px solid var(--line);
+  border-radius:10px;
+  margin-top:12px;
+  overflow:hidden;
+}
+
+summary{
+  cursor:pointer;
+  padding:11px 13px;
+  font-weight:900;
+}
+
+details > .inside{
+  padding:0 13px 13px;
+}
+
+pre{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  overflow:auto;
+  margin:0;
+  padding:12px;
+  border:1px solid #263640;
+  border-radius:8px;
+  background:rgba(6,11,15,.80);
+  line-height:1.45;
+  font-size:.76rem;
+  max-height:540px;
+}
+
+#recorderLog{
+  min-height:280px;
+}
+
+.recorder-toolbar{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+
+.filter.active{
+  border-color:var(--cyan);
+  color:var(--cyan);
+}
+
+.danger-zone{
+  border-color:#7e3a35;
+  background:rgba(27,14,13,.80);
+}
+
+.danger-zone h2{
+  color:#ff9c92;
+}
+
+.statusline{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+
+.pill{
+  padding:6px 9px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  font-size:.72rem;
+  font-weight:900;
+}
+
+@media(max-width:1050px){
+  .grid,.workflow{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:620px){
+  .grid,.workflow{grid-template-columns:1fr}
+  nav{margin-left:0;width:100%}
+}
+
+
+/* ==========================================================
+   A8 CE · CONSULT-FIRST CONTROL DESK
+   Front-panel safety only. Existing backend remains authority.
+   ========================================================== */
+
+.ce-safety-console{
+  margin:16px 0;
+  padding:16px;
+  border:2px solid rgba(224,189,114,.72);
+  border-radius:14px;
+  background:rgba(20,14,8,.86);
+  box-shadow:
+    inset 0 0 28px rgba(224,189,114,.07),
+    0 0 18px rgba(224,189,114,.07);
+}
+
+.ce-safety-banner{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  padding:12px;
+  border:1px solid rgba(255,138,128,.60);
+  border-radius:10px;
+  background:rgba(55,15,14,.72);
+  font-weight:900;
+  letter-spacing:.05em;
+}
+
+.ce-safety-lamp{
+  width:15px;
+  height:15px;
+  flex:0 0 15px;
+  border-radius:50%;
+  background:var(--bad);
+  box-shadow:
+    0 0 7px var(--bad),
+    0 0 18px rgba(255,138,128,.70);
+  animation:a8-ce-danger-pulse 1.25s ease-in-out infinite;
+}
+
+.ce-safety-bank[data-armed="true"] .ce-safety-lamp{
+  background:var(--good);
+  box-shadow:
+    0 0 7px var(--good),
+    0 0 18px rgba(127,218,160,.65);
+  animation:none;
+}
+
+.ce-safety-bank{
+  margin-top:12px;
+  padding:13px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:rgba(9,16,23,.78);
+}
+
+.ce-safety-bank-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  font-weight:900;
+}
+
+.ce-safety-bank input{
+  width:min(760px,100%);
+}
+
+.ce-procedure{
+  margin:10px 0 0 22px;
+  padding:0;
+  line-height:1.55;
+  color:var(--muted);
+  font-size:.82rem;
+}
+
+.ce-procedure b{
+  color:var(--text);
+}
+
+.ce-big-lock{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:9px 12px;
+  border:1px solid rgba(255,138,128,.60);
+  border-radius:9px;
+  background:rgba(55,15,14,.62);
+  color:var(--bad);
+  font-weight:900;
+}
+
+@keyframes a8-ce-danger-pulse{
+  0%,100%{opacity:.55}
+  50%{opacity:1}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .ce-safety-lamp{
+    animation:none;
+  }
+}
+
+
+
+/* ==========================================================
+   A8 CE · CONTROL ROOM COSMETIC FINISH
+   Presentation only.
+   ========================================================== */
+
+.ce-room-legend{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  margin-top:15px;
+}
+
+.ce-room-chip{
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:9px 11px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:rgba(9,16,23,.82);
+  color:var(--text);
+  text-decoration:none;
+  font-size:.70rem;
+  font-weight:900;
+  letter-spacing:.03em;
+  line-height:1.35;
+}
+
+.ce-room-chip:hover{
+  border-color:#8297a8;
+}
+
+.ce-room-dot{
+  width:10px;
+  height:10px;
+  flex:0 0 10px;
+  border-radius:50%;
+}
+
+.ce-room-main{
+  border-color:rgba(121,183,255,.58);
+}
+
+.ce-room-main .ce-room-dot{
+  background:var(--blue);
+  box-shadow:0 0 12px rgba(121,183,255,.75);
+}
+
+.ce-room-shadow{
+  border-color:rgba(112,229,243,.54);
+}
+
+.ce-room-shadow .ce-room-dot{
+  background:var(--cyan);
+  box-shadow:0 0 12px rgba(112,229,243,.72);
+}
+
+.ce-room-nature{
+  border-color:rgba(224,189,114,.54);
+}
+
+.ce-room-nature .ce-room-dot{
+  background:var(--warn);
+  box-shadow:0 0 12px rgba(224,189,114,.66);
+}
+
+.ce-room-glass{
+  border-color:rgba(143,164,181,.42);
+  color:var(--muted);
+}
+
+.ce-room-glass .ce-room-dot{
+  background:var(--muted);
+  box-shadow:0 0 9px rgba(143,164,181,.45);
+}
+
+#a8-ce-main-ab-zone > .ce-system-title{
+  border-left:5px solid var(--blue);
+  padding-left:12px;
+}
+
+#a8-ce-shadow-cd-zone > .ce-system-title{
+  border-left:5px solid var(--cyan);
+  padding-left:12px;
+}
+
+#a8-ce-natural-orientation-header{
+  border-color:rgba(224,189,114,.48);
+}
+
+#a8-ce-behind-glass-header{
+  opacity:.88;
+}
+
+@media(max-width:1000px){
+  .ce-room-legend{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:580px){
+  .ce-room-legend{
+    grid-template-columns:1fr;
+  }
+}
+
+</style>
+
+  <!-- COSIGO-CANONICAL-FAVICON-BEGIN -->
+  <link rel="icon" href="https://cosigo.io/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="https://cosigo.io/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://cosigo.io/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://cosigo.io/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://cosigo.io/apple-touch-icon.png">
+  <!-- COSIGO-CANONICAL-FAVICON-END -->
+
+<style id="a8-ce-mirror-finish-v1">
+#a8-ce-main-ab-zone,
+#a8-ce-shadow-cd-zone{
+  display:flex;
+  flex-direction:column;
+}
+
+#a8-ce-main-ab-zone .ce-bank-subhead,
+#a8-ce-shadow-cd-zone .ce-bank-subhead{
+  margin-top:18px;
+  padding:8px 10px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:rgba(9,16,23,.72);
+}
+
+#a8-ce-main-ab-zone .controls,
+#a8-ce-shadow-cd-zone .controls{
+  align-items:end;
+}
+
+#a8-ce-main-ab-zone details,
+#a8-ce-shadow-cd-zone details{
+  margin-top:12px;
+}
+
+#a8-ce-critical-controls #a8-ce-original-fallback{
+  margin:16px 0;
+  background:rgba(43,33,16,.34);
+}
+</style>
+
+
+<style id="a8-json-partial-copy-v1">
+pre.a8-json-display {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  cursor: text;
+}
+</style>
+
+<style id="a8-ce-system-organization-v1">
+.ce-system-zone{
+  margin-top:18px;
+  padding:16px;
+  border:2px solid var(--line);
+  border-radius:14px;
+  background:rgba(8,14,20,.70);
+}
+
+.ce-main-zone{
+  border-color:rgba(121,183,255,.48);
+  box-shadow:
+    inset 0 0 28px rgba(121,183,255,.035);
+}
+
+.ce-shadow-zone{
+  border-color:rgba(112,229,243,.42);
+  box-shadow:
+    inset 0 0 28px rgba(112,229,243,.035);
+}
+
+.ce-system-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:14px;
+}
+
+.ce-system-title h2{
+  margin:4px 0 0;
+  font-size:1.22rem;
+}
+
+.ce-bank-subhead{
+  margin:18px 0 10px;
+}
+
+.ce-system-zone > section.panel{
+  margin:14px 0;
+  background:rgba(12,19,26,.72);
+}
+
+.ce-carrier-grid{
+  margin-top:10px;
+}
+
+#a8-ce-main-ab-zone .ce-safety-bank,
+#a8-ce-shadow-cd-zone .ce-safety-bank{
+  margin-top:14px;
+}
+
+@media(max-width:760px){
+  .ce-system-title{
+    align-items:flex-start;
+  }
+}
+</style>
+<style>
+.ce-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.ce-door{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:12px;padding:18px;text-decoration:none;color:var(--text);background:rgba(12,19,26,.91);min-height:112px}
+.ce-door:hover,.ce-door:focus-visible{border-color:var(--cyan);outline:1px solid var(--cyan)}
+.ce-door strong{font-size:1.05rem}.ce-door .note{margin:0}
+.ce-door .badge-text{color:var(--warn);font-size:.72rem}
+.ce-roomlinks{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 0}
+.ce-roomlinks a[aria-current=page]{border-color:var(--cyan);color:var(--cyan)}
+.ce-group-title{font-size:.85rem;color:var(--muted);margin:20px 0 9px}
+@media(max-width:560px){header{padding:12px}main{padding:10px}.ce-directory{grid-template-columns:1fr}.ce-door{min-height:0}}
+</style>
+</head>
+<body data-core22-endpoint="/api/ce/core22/status"><header><div class="header-inner"><div class="topline"><div><div class="kicker">AUSPICIOUS 8 · CHIEF ENGINEER</div><h1>RECOVERY DESK</h1></div><nav><a class="button" href="/">← CE DIRECTORY</a></nav></div><p class="subtitle">Shared evidence sealing and Ship presentation recovery · Authenticated access</p><nav class="ce-roomlinks" aria-label="CE rooms"><a class="button" href="/index.html">CE DIRECTORY</a><a class="button" href="/core22.html">CORE22</a><a class="button" href="/core21.html">CORE21</a><a class="button" href="/core20.html">CORE20</a><a class="button" href="/ab.html">A/B</a><a class="button" href="/cd.html">C/D</a><a class="button" href="/infrastructure.html">INFRASTRUCTURE</a><a class="button" href="/nature.html">NATURE</a><a class="button" href="/recovery.html" aria-current="page">RECOVERY</a><a class="button" href="/behind-glass.html">BEHIND GLASS</a></nav></div></header><main>
+<section class="panel" id="a8-ce-recovery-desk">
+  <div class="kicker">A/B + C/D · UNIFIED RECOVERY</div>
+  <h2>CE RECOVERY DESK · BOTH PHYSICAL CARRIERS</h2>
+  <p class="note">Live native state, sky coordinate, calendar and independent checkpoints.
+  Preview, evidence seal, and restricted offline restore-input bundle. Commit remains locked; no clock, carrier or calendar writes.</p>
+  <div class="grid" style="margin-top:14px">
+    <div class="stat"><span class="k">A/B · CORE20</span><span class="v cyan" id="recoveryDeskAB">CHECKING…</span></div>
+    <div class="stat"><span class="k">C/D · CORE21</span><span class="v cyan" id="recoveryDeskCD">CHECKING…</span></div>
+    <div class="stat"><span class="k">CLOCK AGREEMENT</span><span class="v" id="recoveryDeskPhase">CHECKING…</span></div>
+    <div class="stat"><span class="k">CALENDAR AGREEMENT</span><span class="v" id="recoveryDeskCalendar">CHECKING…</span></div>
+    <div class="stat"><span class="k">JOVIAN COORDINATE SEPARATION</span><span class="v" id="recoveryDeskSky">CHECKING…</span></div>
+    <div class="stat"><span class="k">NATIVE CHECKPOINT TIMERS</span><span class="v" id="recoveryDeskCheckpoints">CHECKING…</span></div>
+  </div>
+  <p class="note" id="recoveryDeskStatus">FETCHING · no change to either core</p>
+  <button type="button" id="recoveryDeskRefresh">REFRESH BOTH CORES</button>
+  <button type="button" id="recoveryDeskPreview">PREVIEW RECOVERY EVIDENCE</button>
+  <button type="button" id="recoveryDeskSeal">SEAL BOTH CORES · EVIDENCE ONLY</button>
+  <button type="button" id="recoveryDeskBundle">SEAL RECOVERY FILE BUNDLE</button>
+  <pre id="recoveryDeskEvidence" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+  <button type="button" disabled title="Requires independently qualified handoff and restart/rollback procedure">COMMIT RECOVERY · LOCKED</button>
+</section>
+<section class="panel" id="shipRecoveryPanel">
+  <h2>SHIP PRESENTATION RECOVERY</h2>
+
+  <p class="note">
+    One-shot recovery of the public Terra Ship Slip presentation only.
+    This control does not touch Core20, Caddy, lifetime state or Git history.
+  </p>
+
+  <div class="grid">
+    <div>
+      <div class="kicker">RECOVERY STATUS</div>
+      <div id="shipRecoveryState">CHECKING…</div>
+    </div>
+
+    <div>
+      <div class="kicker">PINNED RECOVERY</div>
+      <div id="shipRecoveryTag">—</div>
+    </div>
+
+    <div>
+      <div class="kicker">PINNED COMMIT</div>
+      <div id="shipRecoveryCommit">—</div>
+    </div>
+
+    <div>
+      <div class="kicker">LIVE SHA-256</div>
+      <div id="shipRecoveryLiveHash"
+           style="overflow-wrap:anywhere">—</div>
+    </div>
+
+    <div>
+      <div class="kicker">PINNED SHA-256</div>
+      <div id="shipRecoveryPinnedHash"
+           style="overflow-wrap:anywhere">—</div>
+    </div>
+
+    <div>
+      <div class="kicker">ONE-SHOT PERMIT</div>
+      <div id="shipRecoveryPermit">NOT ARMED</div>
+    </div>
+  </div>
+
+  <div class="controls" style="margin-top:16px">
+    <button id="shipRecoveryRefresh">
+      REFRESH RECOVERY STATUS
+    </button>
+
+    <button id="shipRecoveryArm" class="warn" disabled>
+      ARM ONE-SHOT SHIP RESTORE
+    </button>
+
+    <button id="shipRecoveryApply" class="danger" disabled>
+      APPLY ARMED SHIP RESTORE
+    </button>
+  </div>
+
+  <details style="margin-top:16px">
+    <summary>SHIP RECOVERY HISTORY</summary>
+    <div class="inside">
+      <pre id="shipRecoveryHistory">—</pre>
+    </div>
+  </details>
+</section>
+
+<details id="ceEvidenceReport" class="panel ce-evidence-report">
+  <summary>STATUS EVIDENCE · JSON</summary>
+  <p class="note">Native server responses. Independent samples, not a synchronized measurement. Shared endpoints are identified; sensitive response bodies and all write requests are excluded.</p>
+  <div class="controls">
+    <button type="button" id="ceEvidenceRefresh">Refresh status</button>
+    <button type="button" id="ceEvidenceCopy">Copy JSON</button>
+    <button type="button" id="ceEvidenceSave">Save JSON</button>
+  </div>
+  <p class="note" id="ceEvidenceNotice" role="status">Read only · no control action.</p>
+  <pre id="ceEvidenceText" tabindex="0" aria-label="Status JSON report">Open for native status evidence.</pre>
+</details>
+<style>
+.ce-evidence-report summary{cursor:pointer;color:var(--warn);font-weight:850}
+.ce-evidence-report[open] summary{margin-bottom:12px}
+.ce-evidence-report pre{max-height:420px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#101b24;color:#e4edf2;padding:12px;border:1px solid var(--line);border-radius:8px;font-size:.78rem;line-height:1.5;user-select:text}
+</style>
+</main>
+<script id="ce-evidence-report-v1">
+(() => {
+  'use strict';
+  const routes = ["/api/ce/core20-service/recovery-desk/status", "/api/ship-recovery/status", "/api/ship-recovery/history"];
+  const room = "recovery";
+  const get = id => document.getElementById(id);
+  const panel = get('ceEvidenceReport');
+  const output = get('ceEvidenceText');
+  const notice = get('ceEvidenceNotice');
+  const refresh = get('ceEvidenceRefresh');
+  const records = new Map();
+  let sequence = 0;
+  const newest = new Map();
+  let refreshing = false;
+  let selectionFrozen = false;
+  const shared = new Set(routes.filter(p => /carrier-compensation|wan-transport\/status|recovery-desk/.test(p)));
+
+  // Validation only: never serialize the parsed numbers back into evidence.
+  // Omit sensitive response bodies rather than silently exposing a permit or credential.
+  function hasSecret(value) {
+    const stack = [value];
+    while (stack.length) {
+      const item = stack.pop();
+      if (!item || typeof item !== 'object') continue;
+      for (const [key,val] of Object.entries(item)) {
+        const normalized = key.toLowerCase().replace(/[^a-z0-9]/g,'');
+        if (/^(password|passwd|passphrase|token|accesstoken|refreshtoken|permittoken|secrettoken|authtoken|secret|clientsecret|apikey|authorization|cookie|setcookie|privatekey|credential|credentials|routerpassword)$/.test(normalized)
+            && val !== null && val !== false && val !== '') return true;
+        if (val && typeof val === 'object') stack.push(val);
+      }
+    }
+    return false;
+  }
+
+  // Layout only; preserves original number/string lexemes, including BigInt-sized
+  // integer literals, exact rational strings and escaped string content.
+  function pretty(raw) {
+    const tokens = raw.match(/"(?:\\[\s\S]|[^"\\])*"|[{}\[\],:]|[^\s{}\[\],:]+/g) || [];
+    let depth=0, result='';
+    const line=()=> '\n'+'  '.repeat(depth);
+    for(let i=0;i<tokens.length;i++){
+      const t=tokens[i], next=tokens[i+1], prev=tokens[i-1];
+      if(t==='{' || t==='['){
+        result+=t; depth++;
+        if(next!=='}' && next!==']') result+=line();
+      }else if(t==='}' || t===']'){
+        depth--; if(prev!=='{' && prev!=='[')result+=line();
+        result+=t;
+      }else if(t===','){result+=','+line();}
+      else if(t===':'){result+=': ';}
+      else result+=t;
+    }
+    return result;
+  }
+  function renderReport() {
+    const items=routes.map(path=>{
+      const record=records.get(path);
+      const header={endpoint:path,sharedSource:shared.has(path),
+        ...(record?record.meta:{state:'NOT_SAMPLED'})};
+      const encoded=JSON.stringify(header,null,2);
+      if(!record || record.raw===null)return encoded;
+      const payload=pretty(record.raw).replace(/\n/g,'\n  ');
+      return encoded.slice(0,-2)+',\n  "payload": '+payload+'\n}';
+    });
+    return '{\n  "schema": "A8-CE-ROOM-EVIDENCE-V1",\n  "room": '+JSON.stringify(room)+
+      ',\n  "role": "READ_ONLY_DIAGNOSTIC",\n  "sampling": "INDEPENDENT_ENDPOINT_RESPONSES_NOT_SYNCHRONIZED",\n  "responses": [\n'+
+      items.map(s=>'    '+s.replace(/\n/g,'\n    ')).join(',\n')+'\n  ]\n}\n';
+  }
+  function paint() { if(panel.open && !selectionFrozen)output.textContent=renderReport(); }
+  function put(path, id, meta, raw=null) {
+    if(newest.get(path)!==id)return;
+    records.set(path,{meta,raw}); paint();
+    if (typeof window.ceCore21EvidenceWitness === 'function') {
+      try { window.ceCore21EvidenceWitness(path, meta, raw); } catch (_) {}
+    }
+  }
+  function start(path) {
+    const id=++sequence; newest.set(path,id);
+    put(path,id,{state:'REQUEST_PENDING',requestId:id});
+    return id;
+  }
+  async function capture(response,path,id) {
+    const meta={httpStatus:response.status,requestId:id};
+    try {
+      if(response.status===401 || response.status===403) {
+        put(path,id,{...meta,state:'ACCESS_DENIED'});return;
+      }
+      const raw=await response.clone().text();
+      if(raw.length>16*1024*1024) {
+        put(path,id,{...meta,state:'RESPONSE_TOO_LARGE'});return;
+      }
+      const parsed=JSON.parse(raw);
+      if(hasSecret(parsed)) {
+        put(path,id,{...meta,state:'BODY_WITHHELD_SENSITIVE_FIELD'});return;
+      }
+      put(path,id,{...meta,state:response.ok?'RECEIVED':'HTTP_ERROR'},raw);
+    } catch (_) { put(path,id,{...meta,state:'NON_JSON_OR_UNREADABLE_RESPONSE'}); }
+  }
+  // Explicitly called by the existing page controllers. No global fetch patch,
+  // new interval, POST capture, header capture, or outgoing request-body capture.
+  window.ceEvidenceFetch = async function(path,options={}) {
+    const observe=typeof path==='string' && routes.includes(path) &&
+      String(options.method||'GET').toUpperCase()==='GET';
+    if(!observe)return window.fetch(path,options);
+    const id=start(path);
+    try {
+      const r=await window.fetch(path,options);
+      // Clone before the instrument consumes its response.
+      // Evidence capture must not delay the existing instrument.
+      void capture(r,path,id);
+      return r;
+    } catch(err) {
+      put(path,id,{state:'REQUEST_FAILED',requestId:id});throw err;
+    }
+  };
+  panel.addEventListener('toggle',()=>{selectionFrozen=false;paint();});
+  refresh.addEventListener('click',async()=>{
+    if(refreshing)return;
+    refreshing=true;selectionFrozen=false;refresh.disabled=true;notice.textContent='Reading status endpoints…';
+    try{
+      const todo=routes.filter(p=> !p.endsWith('/preview'));
+      await Promise.allSettled(todo.map(async path=>{
+        const id=start(path);
+        const controller=new AbortController();
+        const timer=setTimeout(()=>controller.abort(),8000);
+        try{
+          const r=await window.fetch(path,{method:'GET',cache:'no-store',credentials:'same-origin',
+            headers:{'X-A8-CE-Control':'1'},signal:controller.signal});
+          await capture(r,path,id);
+        }catch(_){put(path,id,{state:'REQUEST_FAILED',requestId:id});}
+        finally{clearTimeout(timer);}
+      }));
+      notice.textContent='Refresh complete · see individual response states.';
+    }finally{refreshing=false;refresh.disabled=false;paint();}
+  });
+  get('ceEvidenceCopy').addEventListener('click',async()=>{
+    const report=renderReport();
+    try{
+      if(!navigator.clipboard || !navigator.clipboard.writeText)throw Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(report);
+      notice.textContent='JSON copied.';
+    }catch(_){
+      // SSH HTTP previews may not expose Clipboard API; select for manual copy.
+      selectionFrozen=true; output.textContent=report;
+      const range=document.createRange();range.selectNodeContents(output);
+      const selection=window.getSelection();
+      if(selection){selection.removeAllRanges();selection.addRange(range);}
+      notice.textContent='Clipboard unavailable · report selected and held; Ctrl+C to copy. Refresh to resume display.';
+    }
+  });
+  get('ceEvidenceSave').addEventListener('click',()=>{
+    const url=URL.createObjectURL(new Blob([renderReport()],{type:'application/json'}));
+    const a=document.createElement('a');
+    a.href=url;a.download='a8-ce-'+room+'-status.json';
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    notice.textContent='JSON download requested · diagnostic evidence only.';
+  });
+})();
+</script>
+<script id="a8-ce-unified-recovery-desk-v1">
+(() => {
+  const $ = id => document.getElementById(id);
+  const show = (id, value) => { $(id).textContent = value ?? 'UNAVAILABLE'; };
+  async function refresh() {
+    try {
+      const r = await ceEvidenceFetch('/api/ce/core20-service/recovery-desk/status', {cache:'no-store'});
+      const p = await r.json();
+      if (!r.ok || !p.ok) throw new Error(p.error || 'Recovery desk unavailable');
+      const d=p.desk, a=d.aB, c=d.cD, w=d.crossWitness;
+      show('recoveryDeskAB', `${a.service} · EPOCH ${a.physicalEpoch ?? '—'} · RAW ${a.physicalRaw ?? '—'} · WHEEL ${a.wheelOffset ?? '—'}`);
+      show('recoveryDeskCD', `${c.service} · HANDOFF ${c.handoff} · ABSOLUTE SKY ${c.absoluteMoonPhaseQualified===true?'QUALIFIED':'NOT QUALIFIED'}`);
+      show('recoveryDeskPhase', w.phaseDifferenceStates==null?'UNKNOWN':`${w.phaseDifferenceStates} A8 states · DAY ${a.dayCount}/${c.dayCount}`);
+      show('recoveryDeskCalendar', w.calendarDifferenceDays==null?'UNKNOWN':`${a.calendarOctal ?? a.calendarYearDay} / ${c.calendarOctal ?? c.calendarYearDay} · Δ ${w.calendarDifferenceDays} days`);
+      show('recoveryDeskSky', w.skyModelRawSeparationApprox==null?'UNKNOWN':`${w.skyModelRawSeparationApprox.toFixed(3)} RAW · diagnostic only`);
+      show('recoveryDeskCheckpoints', `A/B ${d.checkpoints.abTimer} · C/D ${d.checkpoints.cdTimer}`);
+      show('recoveryDeskStatus', 'OBSERVATION ONLY · transaction commit locked · native continuity must be independently qualified');
+    } catch(err) { show('recoveryDeskStatus', 'UNAVAILABLE · '+err.message); }
+  }
+  async function action(kind) {
+    const output=$('recoveryDeskEvidence');
+    const isSeal=kind==='seal';
+    if (isSeal && !confirm('Seal an A/B + C/D recovery evidence file on Trade? No clock or service changes.'))return;
+    $('recoveryDeskSeal').disabled=true;
+    $('recoveryDeskPreview').disabled=true;
+    output.textContent='REQUESTING '+kind.toUpperCase()+'…';
+    try {
+      const r=await ceEvidenceFetch('/api/ce/core20-service/recovery-desk/'+kind,{
+        method:isSeal?'POST':'GET',cache:'no-store',headers:{'Accept':'application/json'}
+      });
+      const p=await r.json();
+      if(!r.ok||!p.ok)throw new Error(p.error||'Evidence operation unavailable');
+      output.textContent=JSON.stringify(isSeal?p.seal:p.preview,null,2);
+    }catch(err){output.textContent='BLOCKED · '+err.message;}
+    finally{$('recoveryDeskSeal').disabled=false;$('recoveryDeskPreview').disabled=false;}
+  }
+  $('recoveryDeskBundle').addEventListener('click',async()=>{
+    if(!confirm('Create a restricted offline recovery input bundle on Trade? No live changes.'))return;
+    const el=$('recoveryDeskEvidence');el.textContent='SEALING RECOVERY FILE BUNDLE…';
+    $('recoveryDeskBundle').disabled=true;
+    try {
+      const r=await ceEvidenceFetch('/api/ce/core20-service/recovery-desk/bundle',{
+        method:'POST',cache:'no-store',headers:{'Accept':'application/json'}});
+      const p=await r.json();if(!r.ok||!p.ok)throw new Error(p.error||'Bundle failed');
+      el.textContent=JSON.stringify(p.bundle,null,2);
+    }catch(err){el.textContent='BUNDLE BLOCKED · '+err.message;}
+    finally{$('recoveryDeskBundle').disabled=false;}
+  });
+  $('recoveryDeskPreview').addEventListener('click',()=>action('preview'));
+  $('recoveryDeskSeal').addEventListener('click',()=>action('seal'));
+  $('recoveryDeskRefresh').addEventListener('click',refresh);
+  refresh(); setInterval(refresh,30000);
+})();
+</script>
+<script id="a8-ce-ship-recovery">
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+  let shipRecoveryPermitToken = null;
+
+  async function shipRecoveryRequest(
+    path,
+    method = 'GET',
+    body = null
+  ) {
+    const options = {
+      method,
+      headers: {
+        'accept': 'application/json'
+      }
+    };
+
+    if (body !== null) {
+      options.headers['content-type'] =
+        'application/json';
+
+      options.body =
+        JSON.stringify(body);
+    }
+
+    const response =
+      await ceEvidenceFetch(path, options);
+
+    let payload = null;
+
+    try {
+      payload =
+        await response.json();
+    } catch (_) {
+      payload = {
+        ok: false,
+        error:
+          `HTTP_${response.status}`
+      };
+    }
+
+    if (!response.ok) {
+      const err =
+        new Error(
+          payload &&
+          payload.error
+            ? payload.error
+            : `HTTP_${response.status}`
+        );
+
+      err.status =
+        response.status;
+
+      err.payload =
+        payload;
+
+      throw err;
+    }
+
+    return payload;
+  }
+
+  function renderShipRecoveryHistory(payload) {
+    const records =
+      payload &&
+      Array.isArray(payload.records)
+        ? payload.records
+        : [];
+
+    $('shipRecoveryHistory').textContent =
+      records.length
+        ? JSON.stringify(
+            records,
+            null,
+            2
+          )
+        : 'NO RECOVERY HISTORY';
+  }
+
+  async function refreshShipRecovery() {
+    try {
+      const [
+        status,
+        history
+      ] =
+        await Promise.all([
+          shipRecoveryRequest(
+            '/api/ship-recovery/status'
+          ),
+
+          shipRecoveryRequest(
+            '/api/ship-recovery/history'
+          )
+        ]);
+
+      const recovery =
+        status.recovery || {};
+
+      const live =
+        status.live || {};
+
+      $('shipRecoveryTag').textContent =
+        recovery.tag || '—';
+
+      $('shipRecoveryCommit').textContent =
+        recovery.commit || '—';
+
+      $('shipRecoveryLiveHash').textContent =
+        live.sha256 || '—';
+
+      $('shipRecoveryPinnedHash').textContent =
+        recovery.expectedSha256 || '—';
+
+      if (
+        live.matchesPinnedRecovery === true
+      ) {
+        $('shipRecoveryState').textContent =
+          'HEALTHY · LIVE MATCHES PINNED RECOVERY';
+      } else if (
+        status.recoveryNeeded === true
+      ) {
+        $('shipRecoveryState').textContent =
+          'RECOVERY AVAILABLE · LIVE DIFFERS';
+      } else {
+        $('shipRecoveryState').textContent =
+          'RECOVERY NOT AVAILABLE';
+      }
+
+      if (status.permit) {
+        $('shipRecoveryPermit').textContent =
+          `ARMED · ${status.permit.id} · EXPIRES ${status.permit.expiresAt}`;
+      } else if (shipRecoveryPermitToken) {
+        $('shipRecoveryPermit').textContent =
+          'ARMED IN THIS CE SESSION';
+      } else {
+        $('shipRecoveryPermit').textContent =
+          'NOT ARMED';
+      }
+
+      $('shipRecoveryArm').disabled =
+        status.armAllowed !== true;
+
+      $('shipRecoveryApply').disabled =
+        !shipRecoveryPermitToken;
+
+      renderShipRecoveryHistory(
+        history
+      );
+
+    } catch (err) {
+      $('shipRecoveryState').textContent =
+        `RECOVERY STATUS FAIL · ${err.message}`;
+
+      $('shipRecoveryArm').disabled =
+        true;
+
+      $('shipRecoveryApply').disabled =
+        true;
+    }
+  }
+
+  $('shipRecoveryRefresh').addEventListener(
+    'click',
+    async () => {
+      await refreshShipRecovery();
+    }
+  );
+
+  $('shipRecoveryArm').addEventListener(
+    'click',
+    async () => {
+      if (
+        !confirm(
+          'ARM ONE-SHOT SHIP PRESENTATION RESTORE?\n\n' +
+          'This does not restore yet. It creates a short-lived permit bound to the current live Ship hash.'
+        )
+      ) {
+        return;
+      }
+
+      try {
+        const payload =
+          await shipRecoveryRequest(
+            '/api/ship-recovery/arm',
+            'POST',
+            {
+              confirm:
+                'ARM ONE-SHOT SHIP RESTORE'
+            }
+          );
+
+        shipRecoveryPermitToken =
+          payload &&
+          payload.permit
+            ? payload.permit.token
+            : null;
+
+        if (!shipRecoveryPermitToken) {
+          throw new Error(
+            'PERMIT_TOKEN_MISSING'
+          );
+        }
+
+        $('shipRecoveryPermit').textContent =
+          `ARMED · ${payload.permit.id} · EXPIRES ${payload.permit.expiresAt}`;
+
+        $('shipRecoveryApply').disabled =
+          false;
+
+        await refreshShipRecovery();
+
+      } catch (err) {
+        shipRecoveryPermitToken =
+          null;
+
+        $('shipRecoveryApply').disabled =
+          true;
+
+        alert(
+          `SHIP RECOVERY ARM FAIL · ${err.message}`
+        );
+
+        await refreshShipRecovery();
+      }
+    }
+  );
+
+  $('shipRecoveryApply').addEventListener(
+    'click',
+    async () => {
+      if (!shipRecoveryPermitToken) {
+        alert(
+          'NO ACTIVE SHIP RECOVERY PERMIT'
+        );
+
+        return;
+      }
+
+      if (
+        !confirm(
+          'APPLY THE ARMED ONE-SHOT SHIP RESTORE?\n\n' +
+          'The current Ship presentation will first be backed up, then replaced by the pinned recovered presentation if every hash gate still passes.'
+        )
+      ) {
+        return;
+      }
+
+      const token =
+        shipRecoveryPermitToken;
+
+      /*
+       * Browser copy is one-shot too.
+       * Once APPLY is attempted, require ARM again.
+       */
+      shipRecoveryPermitToken =
+        null;
+
+      $('shipRecoveryApply').disabled =
+        true;
+
+      try {
+        const payload =
+          await shipRecoveryRequest(
+            '/api/ship-recovery/apply',
+            'POST',
+            {
+              confirm:
+                'APPLY ONE-SHOT SHIP RESTORE',
+
+              token
+            }
+          );
+
+        alert(
+          'SHIP PRESENTATION RESTORED\n\n' +
+          `OLD · ${payload.oldLiveSha256}\n` +
+          `NEW · ${payload.newLiveSha256}\n` +
+          `BACKUP · ${payload.backupPath}`
+        );
+
+      } catch (err) {
+        alert(
+          `SHIP RECOVERY APPLY FAIL · ${err.message}\n\n` +
+          'Permit consumed. Re-arm after reviewing status.'
+        );
+      }
+
+      await refreshShipRecovery();
+    }
+  );
+
+  refreshShipRecovery();
+
+  setInterval(
+    refreshShipRecovery,
+    5000
+  );
+
+
+})();
+</script>
+
+<script id="a8-json-partial-copy-v1-script">
+/* A8-CE-JSON-PARTIAL-COPY-V1
+   Presentation only. Hold selected diagnostic text
+   against automatic refresh until selection clears.
+*/
+(() => {
+  const ids = [
+    "abRecoveryEvidence",
+    "clockAdjustJson",
+    "pulseBoxJson",
+    "carrierAbReviewJson",
+    "cdRecoveryEvidence",
+    "core21ClockAdjustJson",
+    "carrierCdReviewJson",
+    "recoveryDeskEvidence",
+    "clockJson",
+    "calendarJson",
+    "yearJson",
+    "carrierCompJson",
+    "shipRecoveryHistory",
+    "recorderLog"
+  ];
+
+  function install() {
+    const original =
+      Object.getOwnPropertyDescriptor(
+        Node.prototype, "textContent"
+      );
+
+    if (!original?.get || !original?.set) return;
+
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (!el || el.tagName !== "PRE") continue;
+
+      el.classList.add("a8-json-display");
+
+      Object.defineProperty(el, "textContent", {
+        configurable: true,
+        get() {
+          return original.get.call(this);
+        },
+        set(value) {
+          const selection = window.getSelection();
+
+          if (
+            selection &&
+            !selection.isCollapsed &&
+            selection.rangeCount &&
+            (
+              this.contains(selection.anchorNode) ||
+              this.contains(selection.focusNode)
+            )
+          ) {
+            return;
+          }
+
+          return original.set.call(this, value);
+        }
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded", install, {once:true}
+    );
+  } else {
+    install();
+  }
+})();
+</script>
+</body></html>

@@ -245,11 +245,11 @@ footer{
 <main>
   <div class="kicker">AUSPICIOUS 8 · PHYSICAL WITNESS SYSTEM</div>
   <h1>SHADOW · PHYSICAL WITNESSES</h1>
-  <div class="sub">Primary A → B · Remote Ghost C → D · qualified standby · read-only observation</div>
+  <div class="sub">Primary A → B · Remote Ghost C → D · independent Core22 / Core21 · read-only observation</div>
 
   <section class="clocks">
     <article class="card">
-      <h2>CORE20 · CURRENT STATE</h2>
+      <h2>CORE22 · CURRENT STATE</h2>
       <div class="clock good" id="coreClock">—:—:—</div>
       <div class="rows">
         <div>DAY_PHASE17 · <b id="corePhase">—</b></div>
@@ -276,10 +276,10 @@ footer{
       <div class="rows">
         <div>SEQUENCE · <b id="ghostSequence">—</b></div>
         <div>LINK · <b id="ghostLink">WAITING</b></div>
-        <div>STANDBY QUALIFICATION · <b id="ghostPower">—</b></div>
-        <div>CHAIN · <b>ARDUINO P → ARDUINO C</b></div>
-        <div>ROLE · <b>QUALIFIED STANDBY CARRIER / PHYSICAL WITNESS</b></div>
-        <div>AUTHORITY · <b>NONE UNTIL CONTROLLED HANDOFF</b></div>
+        <div>HARDWARE QUALIFICATION · <b id="ghostPower">—</b></div>
+        <div>CHAIN · <b>ARDUINO C → ARDUINO D</b></div>
+        <div>ROLE · <b>CORE21 C/D CARRIER / PHYSICAL WITNESS</b></div>
+        <div>AUTHORITY · <b>GANYMEDE DEFINES · HARDWARE CARRIES</b></div>
       </div>
     </article>
 
@@ -321,8 +321,8 @@ footer{
       </div>
     </article>
 
-    <!-- CORE22 reference only; independent runtime not yet installed. -->
-    <article class="card core22-card" aria-label="Core22 construction reference">
+    <!-- CORE22 independent commissioning status · read only. -->
+    <article class="card core22-card" aria-label="Core22 commissioning detail">
       <h2>CORE22 · EUROPA SUCCESSOR</h2>
       <div class="a8-core22-commissioning-side" aria-label="Provisional Core22 Europa clock">
         <div class="a8-core22-commissioning-label">EUROPA · COMMISSIONING CLOCK</div>
@@ -347,10 +347,10 @@ footer{
       <div class="rows">
         <div>NATURAL AUTHORITY · <b>EUROPA</b></div>
         <div>NATURAL RECURRENCE · <b>9,344,598 RAW / REVOLUTION</b></div>
-        <div>PHYSICAL SOURCE · <b>A/B · SHARED OBSERVATION</b></div>
-        <div>PROCESSING · <b>INDEPENDENT FROM CORE20</b></div>
-        <div>DAY_COUNT / DAY_PHASE17 · <b>NOT AVAILABLE</b></div>
-        <div>EUROPA CLOCK · <b>NOT INITIALIZED</b></div>
+        <div>PHYSICAL SOURCE · <b>A/B · DISCIPLINED CARRIER</b></div>
+        <div>PROCESSING · <b>INDEPENDENT FROM CORE21</b></div>
+        <div>DAY_COUNT / DAY_PHASE17 · <b>COMMISSIONING DATA ABOVE</b></div>
+        <div>EUROPA CLOCK · <b>PROVISIONAL PROJECTION</b></div>
         <div>CONTROL AUTHORITY · <b>NONE ON SHADOW</b></div>
       </div>
       <a href="/core22.html" target="_blank" rel="noopener noreferrer">
@@ -362,13 +362,13 @@ footer{
   <section class="card divergence">
     <div class="kicker">SHADOW ROLE</div>
     <div class="value warn" id="divergence">
-      PARALLEL PHYSICAL OBSERVATION · NO CORE20 CONTROL
+      PARALLEL PHYSICAL OBSERVATION · NO CORE CONTROL
     </div>
   </section>
 
   <footer>
     Primary physical: Arduino A → B · Remote Ghost: Arduino C → D ·
-    Shadow observation is read-only · Core20 control: NO
+    Shadow observation is read-only · Core control: NO
   </footer>
 </main>
 
@@ -416,23 +416,23 @@ async function getJson(url, timeoutMs=1200){
 }
 
 let primaryActive = false;
-let core20Online = false;
+let core22Online = false;
 
 function updateDivergence(){
   const el =
     document.getElementById('divergence');
 
-  if(core20Online){
+  if(core22Online){
     el.textContent =
       primaryActive
-        ? 'PARALLEL PHYSICAL OBSERVATION · NO CORE20 CONTROL'
+        ? 'PARALLEL PHYSICAL OBSERVATION · NO CORE CONTROL'
         : 'PRIMARY PHYSICAL FEED UNAVAILABLE';
 
   }else{
     el.textContent =
       primaryActive
-        ? 'PRIMARY PHYSICAL ACTIVE · CORE20 OFFLINE / RECOVERY HOLD'
-        : 'PRIMARY PHYSICAL FEED UNAVAILABLE · CORE20 OFFLINE';
+        ? 'PRIMARY PHYSICAL ACTIVE · CORE22 OFFLINE / RECOVERY HOLD'
+        : 'PRIMARY PHYSICAL FEED UNAVAILABLE · CORE22 OFFLINE';
   }
 }
 
@@ -444,22 +444,22 @@ function updateDivergence(){
 async function updatePrimary(){
   try{
     const d =
-      await getJson('/api/shadow/comparison');
+      await getJson('/api/shadow/ab-pi',1800);
 
-    const p =
-      d.physical555 || {};
+    const p = d.source || {};
+    if (!/^\d+$/.test(String(p.SOURCE_EPOCH)) || !/^\d+$/.test(String(p.RAW_COUNT))) throw Error('A/B FEED CONTRACT');
 
     document.getElementById('primaryEpoch').textContent =
-      p.sourceEpoch ?? '—';
+      p.SOURCE_EPOCH ?? '—';
 
     document.getElementById('primaryRaw').textContent =
-      p.rawCount ?? '—';
+      p.RAW_COUNT ?? '—';
 
     document.getElementById('primaryStatus').textContent =
-      p.status ?? '—';
+      p.STATUS ?? '—';
 
     primaryActive =
-      String(p.status || '') === 'ACTIVE';
+      String(p.STATUS || '') === 'ACTIVE';
 
   }catch(err){
     primaryActive = false;
@@ -472,76 +472,6 @@ async function updatePrimary(){
 
     document.getElementById('primaryStatus').textContent =
       'FEED UNAVAILABLE';
-
-  }finally{
-    updateDivergence();
-  }
-}
-
-
-/*
-  CORE20 · EUROPA
-  Independent comparison lane.
-*/
-async function updateCore20(){
-  try{
-    const d =
-      await getJson('/api/shadow/comparison');
-
-    const c =
-      d.core20 || {};
-
-    core20Online = true;
-
-    document.getElementById('corePhase').textContent =
-      c.dayPhase17 ?? '—';
-
-    document.getElementById('coreEpoch').textContent =
-      c.sourceEpoch ?? '—';
-
-    document.getElementById('coreState').textContent =
-      'ONLINE';
-
-    const phase =
-      Number(c.dayPhase17);
-
-    if(Number.isFinite(phase)){
-      const h =
-        Math.floor(phase / 4096);
-
-      const rem =
-        phase % 4096;
-
-      const m =
-        Math.floor(rem / 64);
-
-      const sec =
-        rem % 64;
-
-      document.getElementById('coreClock').textContent =
-        String(h).padStart(2,'0') + ':' +
-        String(m).padStart(2,'0') + ':' +
-        String(sec).padStart(2,'0');
-
-    }else{
-      document.getElementById('coreClock').textContent =
-        '—:—:—';
-    }
-
-  }catch(err){
-    core20Online = false;
-
-    document.getElementById('coreClock').textContent =
-      'OFFLINE';
-
-    document.getElementById('corePhase').textContent =
-      '—';
-
-    document.getElementById('coreEpoch').textContent =
-      '—';
-
-    document.getElementById('coreState').textContent =
-      'OFFLINE · RECOVERY HOLD';
 
   }finally{
     updateDivergence();
@@ -735,7 +665,6 @@ function startLane(fn, intervalMs=1000){
 updateDivergence();
 
 startLane(updatePrimary);
-startLane(updateCore20);
 startLane(updateCore21);
 startLane(updateGhost);
 </script>
@@ -759,6 +688,12 @@ startLane(updateGhost);
     clockDay.textContent = "—";
     clockPhase.textContent = "—";
     clockState.textContent = message;
+    core22Online = false;
+    document.getElementById('coreClock').textContent='—:—:—';
+    document.getElementById('corePhase').textContent='—';
+    document.getElementById('coreEpoch').textContent='—';
+    document.getElementById('coreState').textContent=message;
+    updateDivergence();
   }
 
 
@@ -818,21 +753,31 @@ startLane(updateGhost);
         d.continuity === "OBSERVING";
 
       const cc = d.commissioningClock;
+      let projecting = false;
       if (observing && cc &&
           cc.schema === "A8-CORE22-COMMISSIONING-CLOCK-V1" &&
           cc.status === "PROJECTING" &&
           cc.clockAuthority === "NONE" &&
           cc.consumerAuthority === "NONE" &&
           cc.qualification === "PROVISIONAL_NOT_QUALIFIED" &&
-          cc.core22Raw === raw.toString() &&
+          /^\d+$/.test(String(cc.core22Raw)) &&
+          /^\d+$/.test(String(cc.reportSequence)) &&
+          (String(cc.reportSequence)!==seq.toString() || cc.core22Raw===raw.toString()) &&
           /^[0-3][0-7]:[0-7]{2}:[0-7]{2}₈$/.test(cc.nativeTime) &&
           /^(?:[0-2][0-9]|3[01]):(?:[0-5][0-9]|6[0-3]):(?:[0-5][0-9]|6[0-3])$/.test(cc.decimalTime) &&
           /^\d+$/.test(cc.dayCount) && /^\d+$/.test(cc.dayPhase17) &&
           Number(cc.dayPhase17) < 131072) {
+        projecting = true;
         clock.textContent = cc.decimalTime;
         clockDay.textContent = cc.dayCount;
         clockPhase.textContent = cc.dayPhase17;
         clockState.textContent = "PROVISIONAL · NO CONSUMER AUTHORITY";
+        core22Online = true;
+        document.getElementById('coreClock').textContent=cc.decimalTime;
+        document.getElementById('corePhase').textContent=cc.dayPhase17;
+        document.getElementById('coreEpoch').textContent=String(epoch);
+        document.getElementById('coreState').textContent='PROJECTING · COMMISSIONING';
+        updateDivergence();
       } else {
         clearClock(cc && cc.reason ? "HOLD · " + String(cc.reason) : "COMMISSIONING HOLD");
       }
@@ -840,47 +785,41 @@ startLane(updateGhost);
       const lines = [
         "INTAKE · " + (observing ? "OBSERVING" : "HOLD / NOT OBSERVING"),
         "CORE22 RAW · " + raw.toString(),
-        "A/B PHYSICAL RAW · " + physical.toString(),
+        "A/B CONTINUOUS PHYSICAL RAW · " + physical.toString(),
         "SOURCE EPOCH · " + epoch,
         "REPORT SEQUENCE · " + seq.toString(),
         "EUROPA CLOCK · " + String(d.clockStatus),
-        "DAY_COUNT / DAY_PHASE17 · NOT INITIALIZED",
+        projecting
+          ? "DISCIPLINED CLOCK · PROJECTING"
+          : "DISCIPLINED CLOCK · HOLD",
         "CE CONTROLS · LOCKED"
       ];
 
       show(
         lines.join("\n"),
         observing
-          ? "PHYSICAL INTAKE ACTIVE · CLOCK NOT INITIALIZED"
+          ? (projecting ? "CORE22 · COMMISSIONING ACTIVE" : "PHYSICAL INTAKE ACTIVE · CLOCK HOLD")
           : "PHYSICAL INTAKE HOLD · CLOCK NOT INITIALIZED"
       );
 
     } catch (error) {
-      clearClock("CORE22 OBSERVER UNAVAILABLE");
+      clearClock("CORE22 · PAUSED / UNAVAILABLE");
       show(
         "CORE22 STATUS UNAVAILABLE\n" +
         "LAST VALID VALUES WITHHELD\n" +
         String(error.message || error),
-        "CORE22 OBSERVER UNAVAILABLE"
+        "CORE22 · PAUSED / UNAVAILABLE"
       );
     } finally {
       clearTimeout(timer);
     }
   }
 
-  if (document.body.dataset.core22Commissioned === "true") {
-    poll();
-    setInterval(poll, 1000);
-  } else {
-    clearClock("CONSTRUCTION STANDBY · NOT COMMISSIONED");
-    show(
-      "CORE22 · EUROPA SUCCESSOR\n" +
-      "CONSTRUCTION STANDBY · NOT COMMISSIONED\n" +
-      "INTAKE AND STATUS SERVICES · INACTIVE\n" +
-      "NO LIVE POLLING · CONTROLS LOCKED",
-      "CORE22 · CONSTRUCTION STANDBY"
-    );
+  async function observeLoop() {
+    await poll();
+    setTimeout(observeLoop, 1000);
   }
+  observeLoop();
 })();
 </script>
 

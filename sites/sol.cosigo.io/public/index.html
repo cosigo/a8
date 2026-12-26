@@ -40,7 +40,7 @@
 /*
  * SOL GALACTIC BACKGROUND
  * PRESENTATION ONLY.
- * No Core20 / raw / Sol / year-angle authority.
+ * No clock / raw / Sol / year-angle authority.
  */
 
 html,
@@ -260,6 +260,14 @@ body {
 
 </head>
 <body>
+<div style="padding:10px;text-align:center;
+background:#30271b;color:#f4d893;
+border-bottom:1px solid #886f43">
+CORE22 · SOL · PRIVATE COMMISSIONING
+ · ABSOLUTE SOL PHASE UNQUALIFIED
+ · NO PRODUCTION AUTHORITY
+</div>
+
 
 <style id="a8-topside-coherence-02-style">
 #a8-topside-coherence-02{
@@ -400,8 +408,8 @@ body {
     <h1 class="sol">SOL</h1>
     <p><b>EARTH ORBITAL-DIRECTION WITNESS · PHYSICAL + PREDICTIVE PROGRAM</b></p>
     <p class="muted">
-      Epoch-7 physical RAW supplies the designated running pace through the
-      Core20 mapped domain. The recovered Sol-return rate advances that mapping;
+      The A/B disciplined carrier supplies the count for Core22's native projection.
+      The Europa recurrence remains the natural ruler;
       the A8 Year Angle is a separate orientation instrument. Real sky observation
       remains the field-evidence path.
     </p>
@@ -434,10 +442,10 @@ body {
     </div>
 
     <div class="card">
-      <span class="k">CORE20 SELECTED RAW COORDINATE</span>
+      <span class="k">CORE22 · CURRENT RAW COORDINATE</span>
       <span id="liveRaw" class="v">—</span>
       <p class="muted">
-        Running raw coordinate used by the current mapped domain.
+        Current native projection coordinate · read only.
       </p>
     </div>
 
@@ -651,8 +659,7 @@ body {
 
         <p class="muted">
           Preserved historical/comparison frame.
-          The read-only backend remains
-          <code>/api/core20/year-angle</code>.
+          Historical orientation evidence is retained in the engineering archive.
           It does not define or feed A8 Annual Frame V1.
         </p>
 
@@ -664,9 +671,9 @@ body {
       </div>
 
       <div class="card">
-        <span class="k">CORE20 INTERNAL DOMAIN · DIAGNOSTIC</span>
+        <span class="k">CORE22 · PROJECTION STATUS</span>
         <span id="coreVersion" class="v">CONNECTING</span>
-        <p class="muted">Presentation reads <code>/api/state</code>.</p>
+        <p class="muted">Presentation reads <code>/api/core22/sol</code>.</p>
       </div>
 
       <div class="card">
@@ -829,7 +836,7 @@ RESIDUAL       · NOT YET BOUND TO MATCHING PRESERVED PREDICTION</pre>
   <section class="card" style="margin-top:16px">
     <h2>Sol observation boundary · sky evidence, not a clock</h2>
     <p class="muted">
-      <b>SIMULATION / INJECTION CONTRACT · STANDBY ENGINEERING TOOL</b>
+      <b>HISTORICAL OBSERVATION CONTRACT · DISABLED IN CORE22 PREVIEW</b>
     </p>
 
     <pre>OBSERVED SOL DIRECTION
@@ -848,9 +855,9 @@ SolCelestialObserver
         └── changesAuthority = false</pre>
 
     <p>
-      Sol direction is an astronomical observation. Core20 accepts the
+      Sol direction is an astronomical observation. The historical observer accepted the
       observation as <code>event type + raw pulse + witness + exact native
-      angle512</code>. The Sol observer remains read-only and has no path
+      angle512</code>. The current public projection is read-only and has no path
       that can advance the A8 clock or change clock authority.
     </p>
 
@@ -887,12 +894,12 @@ CORE RAW STATE       MUST NOT MOVE</pre>
     </p>
   </section>
   <section class="card" style="margin-top:16px">
-    <h2>Current Core20 Sol role</h2>
+    <h2>Current Core22 Sol role</h2>
 
-    <pre>EPOCH-5 PHYSICAL RAW
+    <pre>A/B DISCIPLINED RAW
         │
         ▼
-TEMPORARY CORE20 MAPPED DOMAIN
+CORE22 · EUROPA NATIVE PROJECTION
         │
         ├──────────────► Mintaka · Earth axial-rotation witness
         │
@@ -913,7 +920,7 @@ TEMPORARY CORE20 MAPPED DOMAIN
     <p>
       Sol remains an orbital-direction witness, not an independent clock and
       not a direct clock-write input. The running pace currently arrives from
-      Epoch-5 physical RAW through Core20's temporary mapped domain.
+      the A/B disciplined carrier through Core22's native projection.
     </p>
 
     <p class="muted">
@@ -926,439 +933,9 @@ TEMPORARY CORE20 MAPPED DOMAIN
   </section>
 </main>
 
-<script>
-function rationalText(r){
-  if(!r) return '—';
-  if(r.denominator === '1') return r.numerator;
-  return `${r.numerator}/${r.denominator}`;
-}
 
 
-let a8SolPulseBoxPrevious = null;
-let a8SolPulseBoxBusy = false;
 
-function a8SolPulseBoxMotion(sample) {
-  if (
-    !sample ||
-    sample.SOURCE_EPOCH == null ||
-    sample.RAW_COUNT == null ||
-    sample.REPORT_SEQUENCE == null
-  ) {
-    return 'CHECK · INCOMPLETE REPORT';
-  }
-
-  const epoch =
-    String(sample.SOURCE_EPOCH);
-
-  let raw;
-  let sequence;
-
-  try {
-    raw =
-      BigInt(String(sample.RAW_COUNT));
-
-    sequence =
-      BigInt(String(sample.REPORT_SEQUENCE));
-  } catch (_) {
-    return 'CHECK · INVALID REPORT';
-  }
-
-  if (!a8SolPulseBoxPrevious) {
-    a8SolPulseBoxPrevious = {
-      epoch,
-      raw,
-      sequence,
-      lastAdvance: null
-    };
-
-    return 'BASELINE';
-  }
-
-  if (epoch !== a8SolPulseBoxPrevious.epoch) {
-    a8SolPulseBoxPrevious = {
-      epoch,
-      raw,
-      sequence,
-      lastAdvance: null
-    };
-
-    return 'NEW PHYSICAL EPOCH · BASELINE';
-  }
-
-  if (sequence < a8SolPulseBoxPrevious.sequence) {
-    return 'CHECK · REPORT SEQUENCE REGRESSION';
-  }
-
-  if (raw < a8SolPulseBoxPrevious.raw) {
-    return 'CHECK · RAW REGRESSION';
-  }
-
-  if (raw > a8SolPulseBoxPrevious.raw) {
-    const delta =
-      raw - a8SolPulseBoxPrevious.raw;
-
-    a8SolPulseBoxPrevious = {
-      epoch,
-      raw,
-      sequence,
-      lastAdvance: delta
-    };
-
-    return (
-      'ADVANCE OBSERVED · LATEST RAW +' +
-      delta
-    );
-  }
-
-  const lastAdvance =
-    a8SolPulseBoxPrevious.lastAdvance;
-
-  a8SolPulseBoxPrevious = {
-    epoch,
-    raw,
-    sequence,
-    lastAdvance
-  };
-
-  return lastAdvance === null
-    ? 'BASELINE · SAME RAW'
-    : (
-        'ADVANCE OBSERVED · LATEST RAW +' +
-        lastAdvance
-      );
-}
-
-async function refreshSolPulseBox(){
-  if (a8SolPulseBoxBusy) return;
-
-  a8SolPulseBoxBusy = true;
-
-  try {
-    const response =
-      await fetch(
-        '/api/pulse-box/snapshot',
-        {cache:'no-store'}
-      );
-
-    if (!response.ok) {
-      throw new Error(
-        `HTTP ${response.status}`
-      );
-    }
-
-    const p =
-      await response.json();
-
-    const motion =
-      a8SolPulseBoxMotion(p);
-
-    document
-      .getElementById(
-        'a8SolPhysicalPulseState'
-      )
-      .textContent =
-        `${p.STATUS || 'CHECK'} · ${motion}`;
-
-    document
-      .getElementById(
-        'a8SolPhysicalPulseDetail'
-      )
-      .textContent =
-        `EPOCH ${p.SOURCE_EPOCH ?? '—'} · RAW ${p.RAW_COUNT ?? '—'} · SEQ ${p.REPORT_SEQUENCE ?? '—'}`;
-
-  } catch (_) {
-    document
-      .getElementById(
-        'a8SolPhysicalPulseState'
-      )
-      .textContent =
-        'UNREACHABLE · CORE20 UNAFFECTED';
-
-    document
-      .getElementById(
-        'a8SolPhysicalPulseDetail'
-      )
-      .textContent =
-        'PHYSICAL REPORT UNAVAILABLE';
-  } finally {
-    a8SolPulseBoxBusy = false;
-  }
-}
-
-async function refresh(){
-  refreshSolPulseBox();
-
-  try{
-    const [coreResponse,solResponse]=await Promise.all([
-      fetch('/api/state',{cache:'no-store'}),
-      fetch('/api/sol',{cache:'no-store'})
-    ]);
-
-    const core=await coreResponse.json();
-    const solPayload=await solResponse.json();
-    const s=solPayload.observer || {};
-
-    document.getElementById('coreVersion').textContent =
-      core.version ? `A8 v${core.version}` : 'A8 CORE';
-
-    document.getElementById('observerStatus').textContent=s.status || '—';
-    document.getElementById('sampleCount').textContent=String(s.sampleCount ?? 0);
-    document.getElementById('lastAngle').textContent =
-      s.lastAngle512 ? `${rationalText(s.lastAngle512)} A8` : '—';
-    document.getElementById('totalAdvance').textContent =
-      s.accumulatedForwardAdvance512
-        ? `${rationalText(s.accumulatedForwardAdvance512)} A8`
-        : '—';
-  }catch(err){
-    document.getElementById('coreVersion').textContent='CORE UNAVAILABLE';
-    document.getElementById('observerStatus').textContent='OBSERVER UNAVAILABLE';
-  }
-}
-
-refresh();
-setInterval(refresh,1000);
-</script>
-
-<script id="a8-live-core20-sol-script">
-(() => {
-  const byId = id => document.getElementById(id);
-
-  function decimalRational(numerator, denominator, digits = 9) {
-    let n = BigInt(numerator);
-    let d = BigInt(denominator);
-
-    if (d <= 0n) return '—';
-
-    let sign = '';
-
-    if (n < 0n) {
-      sign = '-';
-      n = -n;
-    }
-
-    const whole = n / d;
-    const rem = n % d;
-
-    if (rem === 0n) {
-      return sign + whole.toString();
-    }
-
-    const scale = 10n ** BigInt(digits);
-
-    const frac = ((rem * scale) / d)
-      .toString()
-      .padStart(digits, '0')
-      .replace(/0+$/, '');
-
-    return (
-      sign +
-      whole.toString() +
-      (frac ? '.' + frac : '')
-    );
-  }
-
-
-  function liveRelativeSol(solPayload, scale) {
-
-    const observed =
-      solPayload.observer || {};
-
-    const selected =
-      solPayload.selectedSource || {};
-
-    const rate =
-      scale.solAdvancePerRawPulse512 || {};
-
-    if (
-      selected.rawPulse == null ||
-      observed.lastRawPulse == null ||
-      !observed.lastAngle512 ||
-      rate.numerator == null ||
-      rate.denominator == null
-    ) {
-      return null;
-    }
-
-    const rawNow =
-      BigInt(selected.rawPulse);
-
-    const rawAnchor =
-      BigInt(observed.lastRawPulse);
-
-    if (rawNow < rawAnchor) {
-      return null;
-    }
-
-    const anchorNum =
-      BigInt(observed.lastAngle512.numerator);
-
-    const anchorDen =
-      BigInt(observed.lastAngle512.denominator);
-
-    const rateNum =
-      BigInt(rate.numerator);
-
-    const rateDen =
-      BigInt(rate.denominator);
-
-    const deltaRaw =
-      rawNow - rawAnchor;
-
-
-    /*
-     * LIVE SOL POSITION
-     *
-     * observed Sol angle
-     * +
-     * selected raw difference
-     * ×
-     * recovered Sol angle/raw
-     *
-     * No browser elapsed-time term exists.
-     */
-
-    let numerator =
-      anchorNum * rateDen +
-      deltaRaw * rateNum * anchorDen;
-
-    const denominator =
-      anchorDen * rateDen;
-
-    const fullTurn =
-      512n * denominator;
-
-    numerator =
-      ((numerator % fullTurn) + fullTurn) %
-      fullTurn;
-
-    return {
-      numerator,
-      denominator,
-      text:
-        decimalRational(
-          numerator,
-          denominator,
-          9
-        )
-    };
-  }
-
-
-  async function refreshLiveCore20Sol() {
-
-    try {
-
-      const [
-        solResponse,
-        scaleResponse,
-        yearResponse
-      ] = await Promise.all([
-
-        fetch(
-          '/api/sol',
-          {cache:'no-store'}
-        ),
-
-        fetch(
-          '/api/hardware/sol-orbital-scale',
-          {cache:'no-store'}
-        ),
-
-        fetch(
-          '/api/core20/year-angle',
-          {cache:'no-store'}
-        )
-      ]);
-
-
-      if (!solResponse.ok) {
-        throw new Error(
-          `SOL HTTP ${solResponse.status}`
-        );
-      }
-
-      if (!scaleResponse.ok) {
-        throw new Error(
-          `SOL SCALE HTTP ${scaleResponse.status}`
-        );
-      }
-
-      if (!yearResponse.ok) {
-        throw new Error(
-          `YEAR HTTP ${yearResponse.status}`
-        );
-      }
-
-
-      const solPayload =
-        await solResponse.json();
-
-      const scalePayload =
-        await scaleResponse.json();
-
-      const yearPayload =
-        await yearResponse.json();
-
-
-      const selected =
-        solPayload.selectedSource || {};
-
-      const scale =
-        scalePayload.scale || {};
-
-      const year =
-        yearPayload.yearAngle || {};
-
-      const live =
-        liveRelativeSol(
-          solPayload,
-          scale
-        );
-
-
-      byId('liveSolAngle').textContent =
-        live
-          ? `${live.text} A8 · LIVE`
-          : '—';
-
-
-      byId('liveRaw').textContent =
-        selected.rawPulse ??
-        year.currentSelectedRawPulse ??
-        '—';
-
-
-      byId('solRate').textContent =
-        scale.solAdvancePerRawPulse512?.text
-          ? (
-              scale.solAdvancePerRawPulse512.text +
-              ' A8/raw'
-            )
-          : '—';
-
-
-    } catch (err) {
-
-      byId('liveSolAngle').textContent =
-        `DISCONNECTED · ${err.message}`;
-    }
-  }
-
-
-  /*
-   * Polling cadence is presentation only.
-   * Every displayed position is recalculated
-   * from server-owned raw state.
-   */
-  refreshLiveCore20Sol();
-
-  setInterval(
-    refreshLiveCore20Sol,
-    1000
-  );
-
-})();
-</script>
 
 
 
@@ -1371,10 +948,10 @@ setInterval(refresh,1000);
    * A8 ANNUAL FRAME V1 · PRESENTATION ONLY
    *
    * Source:
-   *   /api/annual-frame -> local read-only sidecar :18030
+   *   /api/core22/sol -> native Core22 consumer
    *
-   * The old /api/core20/year-angle feed remains available behind glass.
-   * This script does not write Core20, carrier state, Calendar, evidence,
+   * Historical orientation evidence remains archived.
+   * This script does not write Core22, carrier state, Calendar, evidence,
    * or the Annual Frame contract.
    */
 
@@ -1656,219 +1233,270 @@ setInterval(refresh,1000);
     };
   }
 
-  function render() {
-    if (!latest || rendering) return;
 
-    rendering = true;
+  /*
+   * CORE22 · ONE CONFIRMED SAMPLE
+   *
+   * Annual angle, mean orbit and carrier diagnostics
+   * originate in the same read-only server response.
+   */
 
-    try {
-      const annual =
-        latest.annualV1Output || {};
+  let busy=false;
+  let lastSequence=null;
+  let continuity=null;
 
-      const annualContinuous =
-        Number(
-          annual.natureAnnualAngle512Continuous
-        );
+  const byId=id=>document.getElementById(id);
 
-      const seam =
-        latest.annualSeamResidual || {};
+  function put(id,value){
+    setText(byId(id),value);
+  }
 
-      const legacy =
-        latest.liveInputs?.preservedLegacyYearAngle?.payload?.yearAngle || {};
+  function label(id,value){
+    const el=byId(id);
+    const card=el?.closest('.card');
+    const k=card?.querySelector('.k');
 
-      const hasLiveNatureAngle =
-        annual.physicalRawAnchorSealed === true &&
-        annual.natureAnnualAngle512 != null &&
-        Number.isFinite(
-          Number(
-            annual.natureAnnualAngle512
-          )
-        );
+    if(k) setText(k,value);
+  }
 
-      const annualIsAdvancing =
-        hasLiveNatureAngle &&
-        (
-          annual.progressionStatus ===
-            'PHYSICAL_RAW_PREDICTION_ACTIVE' ||
-          annual.progressionStatus ===
-            'PHYSICAL_RAW_HOLDOVER_ACTIVE'
-        );
+  function exactDecimal(q){
+    const n=Number(q.numerator);
+    const d=Number(q.denominator);
 
-      const displayedAngle =
-        hasLiveNatureAngle
-          ? norm512(
-              annual.natureAnnualAngle512
-            )
-          : PHYSICAL_WITNESS_ANGLE512;
+    if(!Number.isFinite(n/d) || d<=0){
+      throw new Error('INVALID EXACT COORDINATE');
+    }
 
-      const wheel =
-        renderAnnualWheel(
-          displayedAngle
-        );
+    return n/d;
+  }
 
-      renderMeanPathOdometer(
-        Number.isFinite(annualContinuous)
-          ? annualContinuous
-          : wheel.angle
+  label('a8SolPhysicalPulseState',
+        'A/B DISCIPLINED CARRIER · READ ONLY');
+
+  label('solRate',
+        'MEAN ORBIT ADVANCE / DISCIPLINED RAW');
+
+  label('liveRaw',
+        'A/B DISCIPLINED RAW');
+
+  label('absoluteSolAngle',
+        'SOL ANNUAL ANGLE · PROVISIONAL');
+
+  label('liveSolAngle',
+        'MEAN ORBIT POSITION · DIAGNOSTIC');
+
+  label('coreVersion',
+        'CORE22 · COMMISSIONING');
+
+  function renderCore22(p){
+
+    const c=p.clock;
+    const a=p.annualFrame;
+    const r=p.solMintaka;
+    const b=p.authorityBoundary;
+
+    if(
+      p.ok!==true ||
+      p.schema!=='A8-CORE22-CONSUMER-SOL-V1' ||
+      c.status!=='CORE22_EUROPA_COMMISSIONING' ||
+      c.naturalAuthority.body!=='EUROPA' ||
+      String(c.naturalAuthority.recurrenceRaw)!=='9344598' ||
+      a.status!=='PROJECTING' ||
+      r.status!=='PROJECTING' ||
+      b.productionAuthority!=='NONE' ||
+      b.additionalOscillatorCompensation!=='1/1' ||
+      a.absoluteSolPhaseQualified!==false ||
+      r.absoluteMintakaPhaseQualified!==false ||
+      r.independentMintakaRecurrenceQualified!==false
+    ){
+      throw new Error('CORE22 CONTRACT MISMATCH');
+    }
+
+    const seq=BigInt(c.carrier.reportSequence);
+
+    if(
+      seq!==BigInt(a.reportSequence) ||
+      seq!==BigInt(r.reportSequence)
+    ){
+      throw new Error('CARRIER SAMPLE MISMATCH');
+    }
+
+    const currentContinuity=
+      String(c.carrier.sourceEpoch)+':'+
+      String(c.carrier.segment);
+
+    if(continuity!==null &&
+       currentContinuity!==continuity){
+      throw new Error('CARRIER CONTINUITY CHANGED');
+    }
+
+    if(lastSequence!==null && seq<lastSequence){
+      throw new Error('REPORT SEQUENCE REGRESSION');
+    }
+
+    const angle=exactDecimal(a.natureAnnualAngle512Exact);
+
+    const mean=exactDecimal(
+      r.shipSlip.relativeAnnualPosition512
+    );
+
+    const raw=exactDecimal(c.carrier.disciplinedRawExact);
+    const rate=exactDecimal(r.solAdvancePerRaw);
+
+    if(angle<0 || angle>=512 || mean<0 || mean>=512){
+      throw new Error('ANNUAL COORDINATE RANGE');
+    }
+
+    continuity=currentContinuity;
+    lastSequence=seq;
+
+    /*
+     * Existing native annual wheel, including reversed
+     * backside geometry. Use confirmed continuous angle.
+     */
+
+    const wheel=renderAnnualWheel(angle);
+
+    /*
+     * Preserve the existing About mean-path comparison.
+     * This is an angle-proportional distance model,
+     * not an independently sealed elliptical path.
+     */
+    renderMeanPathOdometer(angle);
+
+    setText(
+      front,
+      wheel.angleOctal+' · PROVISIONAL LIVE'
+    );
+
+    setText(
+      frontDecimal,
+      angle.toFixed(4)+' A8 · ANNUAL FRAME V1'
+    );
+
+    setText(
+      anchorState,
+      'CORE22 · SEALED COMMISSIONING ANCHOR'
+    );
+
+    setText(
+      anchorDetail,
+      'ZERO · A8 NEW YEAR · ABSOLUTE SOL PHASE UNQUALIFIED'
+    );
+
+    setText(
+      seamTest,
+      wheel.onFront
+        ? '000₈ → 200₈ → 400₈ · ADVANCE →'
+        : '400₈ → 600₈ → 000₈ · ADVANCE ←'
+    );
+
+    setText(
+      mappingStatus,
+      'CORE22 · NATIVE ANNUAL PROJECTION · NO PRODUCTION AUTHORITY'
+    );
+
+    put(
+      'a8SolPhysicalPulseState',
+      'A/B · DISCIPLINED SAMPLE CONFIRMED'
+    );
+
+    put(
+      'a8SolPhysicalPulseDetail',
+      'EPOCH '+c.carrier.sourceEpoch+
+      ' · SEGMENT '+c.carrier.segment+
+      ' · REPORT '+seq.toString()+
+      ' · ADDITIONAL COMPENSATION 1/1'
+    );
+
+    put('liveRaw',raw.toFixed(6));
+
+    put(
+      'solRate',
+      rate.toPrecision(10)+' A8/raw · MEAN'
+    );
+
+    put(
+      'liveSolAngle',
+      oct3(mean)+' · '+mean.toFixed(6)+' A8 · MEAN'
+    );
+
+    put('coreVersion','CORE22 · EUROPA · COMMISSIONING');
+
+    /*
+     * Historical observations remain historical.
+     * Do not fabricate or import live observation counts.
+     */
+    put('observerStatus','HISTORICAL · NOT CONNECTED');
+    put('sampleCount','—');
+    put('lastAngle','—');
+    put('totalAdvance','—');
+
+    setText(
+      legacyStatus,
+      'HISTORICAL FRAME · NOT CONNECTED TO CORE22'
+    );
+
+    setText(
+      externalFallback,
+      'EXTERNAL WITNESS ONLY · NO RUNTIME FEED'
+    );
+  }
+
+  async function refreshAnnualFrameV1(){
+
+    if(busy) return;
+    busy=true;
+
+    try{
+      const response=await fetch(
+        '/api/core22/sol',
+        {
+          cache:'no-store',
+          signal:AbortSignal.timeout(5000)
+        }
+      );
+
+      if(!response.ok){
+        throw new Error('HTTP '+response.status);
+      }
+
+      const p=await response.json();
+
+      renderCore22(p);
+
+    }catch(e){
+
+      // Preserve the last real sample, not estimated motion.
+      setText(
+        mappingStatus,
+        'CORE22 ANNUAL FRAME HELD · '+e.message
       );
 
       setText(
         front,
-        wheel.angleOctal +
-        (
-          annualIsAdvancing
-            ? ' · LIVE'
-            : hasLiveNatureAngle
-              ? ' · HELD'
-              : ' · PHYSICAL WITNESS'
+        front.textContent.replace(
+          'PROVISIONAL LIVE','HELD'
         )
       );
 
-      setText(
-        frontDecimal,
-        (
-          Number.isFinite(annualContinuous)
-            ? annualContinuous.toFixed(4)
-            : String(wheel.angle)
-        ) +
-        ' A8 · ANNUAL FRAME V1'
+      put(
+        'a8SolPhysicalPulseState',
+        'HOLD · CARRIER SAMPLE UNAVAILABLE'
       );
 
-      setText(
-        anchorState,
-        annual.physicalRawAnchorSealed
-          ? 'PHYSICAL RAW ANCHOR · SEALED'
-          : 'EPOCH-7 RAW · 13,665,935 .. 13,665,968'
-      );
+      put('coreVersion','CORE22 · HOLD');
 
-      setText(
-        anchorDetail,
-        hasLiveNatureAngle
-          ? (
-              'ZERO · A8 NEW YEAR · ' +
-              (annualIsAdvancing
-                ? 'RUNNING FROM SEALED PHYSICAL ANCHOR'
-                : 'LAST ACCEPTED POSITION · PROGRESSION HELD')
-            )
-          : (
-              'ZERO · A8 NEW YEAR · ' +
-              'REPRESENTATIVE RAW 13,665,968'
-            )
-      );
-
-      setText(
-        seamTest,
-        (
-          wheel.onFront
-            ? (
-                'FRONT / OUTBOUND · ' +
-                '000₈ → 200₈ → 400₈ · ADVANCE →'
-              )
-            : (
-                'RETURN / BACKSIDE · ' +
-                '400₈ → 600₈ → 000₈ · ADVANCE ←'
-              )
-        ) +
-        ' · SEAM ' +
-        (seam.status || '—')
-      );
-
-      setText(
-        mappingStatus,
-        annualIsAdvancing
-          ? 'ANNUAL FRAME V1 · LIVE PHYSICAL PROGRESSION'
-          : hasLiveNatureAngle
-            ? (
-                'ANNUAL FRAME V1 · HELD · ' +
-                (annual.progressionStatus || 'NO ACTIVE PROGRESSION') +
-                ' · ' +
-                (annual.progressionError || 'PROGRESSION UNAVAILABLE')
-              )
-            : 'ANNUAL FRAME V1 · PHYSICAL WITNESS · ADVANCE PENDING'
-      );
-
-      const legacyText =
-        'BACKEND STATUS · ' +
-        (legacy.status || '—') +
-        (
-          legacy.yearZero
-            ? ' · ZERO ' + legacy.yearZero
-            : ''
-        );
-
-      setText(
-        legacyStatus,
-        legacyText
-      );
-
-      if (externalFallback) {
-        setText(
-          externalFallback,
-          legacyText
-        );
-      }
-
-    } finally {
-      rendering = false;
+    }finally{
+      busy=false;
     }
-  }
-
-  async function refreshAnnualFrameV1() {
-    try {
-      const response =
-        await fetch(
-          '/api/annual-frame',
-          {cache:'no-store'}
-        );
-
-      if (!response.ok) {
-        throw new Error(
-          `ANNUAL FRAME HTTP ${response.status}`
-        );
-      }
-
-      latest =
-        await response.json();
-
-      render();
-
-    } catch (err) {
-      setText(
-        mappingStatus,
-        `ANNUAL FRAME DISCONNECTED · ${err.message}`
-      );
-    }
-  }
-
-  const observer =
-    new MutationObserver(() => {
-      render();
-    });
-
-  for (const el of [
-    front,
-    frontDecimal,
-    anchorState,
-    anchorDetail,
-    seamTest,
-    mappingStatus
-  ]) {
-    if (!el) continue;
-
-    observer.observe(el, {
-      childList:true,
-      characterData:true,
-      subtree:true
-    });
   }
 
   refreshAnnualFrameV1();
+  setInterval(refreshAnnualFrameV1,1000);
 
-  setInterval(
-    refreshAnnualFrameV1,
-    1000
-  );
 })();
+
 </script>
 
 </body>

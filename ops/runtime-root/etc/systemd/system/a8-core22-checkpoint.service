@@ -1,0 +1,12 @@
+[Unit]
+Description=A8 Core22 Native Preservation Checkpoint
+
+[Service]
+Type=oneshot
+User=root
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/a8-preservation
+ExecStart=/usr/bin/python3 /usr/local/sbin/a8-native-preservation --core 22 --kind checkpoint --root /var/lib/a8-preservation/core22/checkpoint --prune

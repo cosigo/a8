@@ -4365,7 +4365,7 @@
           ) {
             $('coreStatus')
               .textContent =
-                'CORE20 CONNECTED · PREVIEW UNLOCKED';
+                'CORE21 CONNECTED · PREVIEW UNLOCKED';
 
             $('coreStatus')
               .className =
@@ -6400,7 +6400,7 @@
         } catch (error) {
           $('coreStatus')
             .textContent =
-              'CORE20 CONNECTION FAILED';
+              'CORE21 CONNECTION FAILED';
 
           $('coreStatus')
             .className =

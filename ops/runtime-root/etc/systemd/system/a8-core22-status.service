@@ -1,0 +1,19 @@
+[Unit]
+Description=A8 Core22 Read-Only Status
+After=network.target
+
+[Service]
+Type=simple
+User=greg
+Group=greg
+ExecStart=/usr/bin/python3 /opt/a8-core22/status_server.py
+WorkingDirectory=/opt/a8-core22
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

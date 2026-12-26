@@ -3,7 +3,7 @@
   'use strict';
 
   const CALENDAR_URL=
-    'https://calendar.cosigo.io/api/core20/calendar';
+    'https://date.cosigo.io/api/core21/calendar';
 
   const EVENTS_URL=
     '/data/astronomical-events.json';
@@ -410,7 +410,7 @@
         textElement(
           'div',
           'a8-live-state',
-          `CORE20 CALENDAR · CYCLE ${calendar.yearCycleLabel || cycle} · YEAR DAY ${today}`
+          `CORE21 CALENDAR · CYCLE ${calendar.yearCycleLabel || cycle} · YEAR DAY ${today}`
         )
       );
 

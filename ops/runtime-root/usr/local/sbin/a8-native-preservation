@@ -1,0 +1,366 @@
+#!/usr/bin/env python3
+"""A8 Core21/Core22 preservation. Read-only native evidence; no restoration code."""
+import argparse, datetime as dt, hashlib, json, os, re, shutil, stat
+import subprocess, sys, tempfile, uuid
+from pathlib import Path
+from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHandler
+
+MAX_FILE = 16 * 1024**2
+MAX_ARCHIVE = 64 * 1024**2
+MIN_FREE = 2 * 1024**3
+STATE21 = [
+    "cd-ganymede-handoff.json", "civil-handoff.json", "ganymede-natural.json",
+    "jovian-family.json", "jovian-sky-handoff.json", "latest-cd.json",
+    "jovian-sky/a8-moons-continuous-v2.json",
+    "jovian-sky/legacy-ab-moons-handoff.json",
+    "clock-adjust-history.jsonl", "ganymede-rate-qualification.jsonl",
+]
+STATE22 = [
+    "annual-coordinate-anchor-v1.json", "calendar-anchor-v1.json",
+    "commissioning-disciplined-anchor-v1.json", "gearbox-witness-v1.json",
+    "instrument-calibration-provisional-v1.json", "intake-checkpoint-v1.json",
+    "jovian-coordinate-anchor-v1.json", "physical-birth-v1.json", "segment5-seal.json",
+]
+FILES = {
+    "21": ["/var/lib/a8-core21/"+p for p in STATE21] +
+    ["/opt/a8-core21/"+p for p in ("server.py","civil.py","ganymede.py","jovian_family.py","jovian_sky.py")] +
+    ["/etc/a8-core21-calendar/calendar-v1.json","/opt/a8-core21-calendar/server.py",
+     "/usr/local/sbin/a8-core21-cd-auto-handoff.py","/usr/local/sbin/a8-core21-checkpoint"] +
+    ["/etc/systemd/system/"+p for p in ("a8-core21.service","a8-core21-cd-auto-handoff.service",
+     "a8-core21-calendar.service","a8-core21-checkpoint.service","a8-core21-checkpoint.timer")],
+    "22": ["/var/lib/a8-core22/"+p for p in STATE22] +
+    ["/etc/a8-core22/"+p for p in ("instrument-calibration-contract-v1.json","jovian-wheel-v1.json","natural-wheel-v2.json")] +
+    ["/opt/a8-core22/"+p for p in ("four_moon.py","CONSTRUCTION-V1.json","sol_mintaka.py","ab_intake.py","status_server.py","consumer_api.py","edge_stream.py","ce_register.py",
+     "models/annual-coordinate-v1.json","models/a8-moons-continuous-20261220-v2.json","models/a8-moons-continuous-v2.json",
+     "commissioning/core22_europa_forward_v1.py","commissioning/annual_frame.py",
+     "commissioning/core22_europa_provisional_rate_v1.json","commissioning/disciplined_clock.py",
+     "commissioning/calendar_engine.py","commissioning/carrier_stream.py","commissioning/jovian_sky.py",
+     "commissioning/core22-europa-phase-candidate-v1.json","commissioning/rotation_orbit.py")] +
+    ["/etc/systemd/system/"+p for p in ("a8-core22-intake.service","a8-core22-status.service")],
+}
+PINS = {
+    "21": {
+      "/var/lib/a8-core21/jovian-sky/a8-moons-continuous-v2.json":"23f807e98a41e69192d609839b5a1504000e58907383adc6a90c4891757f09b6",
+    },
+    "22": {
+      "/var/lib/a8-core22/physical-birth-v1.json":"2a1fc90d21c7d377e1fb015f3b57628a250a8d6db024ea513ed9f4ba39d5cd34",
+      "/var/lib/a8-core22/commissioning-disciplined-anchor-v1.json":"52bbb92491422724a02c7935a28cb92c9be99ecf0bb5d4795e0500dc99762783",
+      "/var/lib/a8-core22/gearbox-witness-v1.json":"64dc09b6374479d2f746e00be90a27181991c2b956b2185d04680ea6450400d5",
+      "/var/lib/a8-core22/jovian-coordinate-anchor-v1.json":"4c19ea4d9764cb0789e9ec60f3e8bbce1f53dfff12c4e94e579ea434e6307d82",
+      "/var/lib/a8-core22/annual-coordinate-anchor-v1.json":"6e88ee59edc7fcc3fc9d4b11443fd8a6f404edf25f03e5ca9a44cc7ce07defa6",
+      "/var/lib/a8-core22/calendar-anchor-v1.json":"ae0558db36d8c7dc1df64884ec5e11e9817570c0469c6db594fd2b038d53a56b",
+      "/opt/a8-core22/models/annual-coordinate-v1.json":"a7789e9ec6c4364f9e6be7984e5907a72ef63fb3ab18e1112d1027a37b88e91f",
+      "/opt/a8-core22/models/a8-moons-continuous-20261220-v2.json":"23f807e98a41e69192d609839b5a1504000e58907383adc6a90c4891757f09b6",
+      "/opt/a8-core22/models/a8-moons-continuous-v2.json":"9e68d679b814a9c082bca3a8bcd401cbc6d50293ef16e35b411a12ba5aa8b119",
+    },
+}
+MUTABLE = {"/var/lib/a8-core21/latest-cd.json",
+    "/var/lib/a8-core21/clock-adjust-history.jsonl",
+    "/var/lib/a8-core21/ganymede-rate-qualification.jsonl",
+    "/var/lib/a8-core22/intake-checkpoint-v1.json"}
+UNITS = {
+  "21":("a8-core21.service","a8-core21-calendar.service","a8-core21-cd-auto-handoff.service","a8-shadow-ghost.service"),
+  "22":("a8-core22-intake.service","a8-core22-status.service"),
+}
+API = {
+    "21": {"core21-status":"http://127.0.0.1:18032/api/core21/status",
+           "core21-calendar":"http://127.0.0.1:18033/calendar",
+           "shadow-cd":"http://127.0.0.1:18027/api/shadow/ghost"},
+    "22": {"core22-status":"http://127.0.0.1:18034/api/core22/status",
+           "physical-source":"http://127.0.0.1:28788/snapshot",
+           "disciplined-carrier":"http://127.0.0.1:28789/health"},
+}
+
+def require(ok, reason):
+    if not ok: raise ValueError(reason)
+
+def sha(data): return hashlib.sha256(data).hexdigest()
+
+def json_object(data):
+    def bad(c): raise ValueError("non-finite JSON constant")
+    obj=json.loads(data, parse_constant=bad)
+    require(isinstance(obj,dict), "expected JSON object")
+    return obj
+
+def read_file(path):
+    # O_NOFOLLOW prevents following a replaced symlink; a replaced atomic
+    # checkpoint stays readable through its already-open descriptor.
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+    with os.fdopen(fd,"rb") as f:
+        require(stat.S_ISREG(os.fstat(f.fileno()).st_mode),"not a regular file")
+        b=f.read(MAX_FILE+1)
+    require(0<len(b)<=MAX_FILE,"empty or oversized input")
+    return b
+
+def check_content(path,data):
+    if path.endswith(".json"): json_object(data)
+    elif path.endswith(".jsonl"):
+        require(data.endswith(b"\n"),"incomplete JSONL line")
+        for line in data.splitlines():
+            if line.strip(): json_object(line)
+    elif path.endswith(".py"): compile(data,path,"exec")
+
+def state_of(unit):
+    p=subprocess.run(["systemctl","show",unit,"--property=ActiveState","--value"],
+                     capture_output=True,text=True,timeout=5,check=True)
+    value=p.stdout.strip()
+    require(value in ("active","inactive","failed","activating","deactivating","reloading"),"unknown systemd state")
+    return value
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self,*args,**kwargs): raise ValueError("redirect rejected")
+OPENER=build_opener(ProxyHandler({}),NoRedirect())
+def fetch(url):
+    with OPENER.open(Request(url,headers={"Accept":"application/json","Cache-Control":"no-store"}),timeout=5) as r:
+        require(r.status==200,"HTTP failure")
+        b=r.read(MAX_FILE+1)
+    require(0<len(b)<=MAX_FILE,"empty or oversized API response")
+    return b,json_object(b)
+
+def check_core22_birth(birth_bytes, chk_bytes, expected_sha):
+    require(sha(birth_bytes)==expected_sha,"birth hash mismatch")
+    b=json_object(birth_bytes); c=json_object(chk_bytes); p=b["physicalSource"]
+    require(c["schema"]=="A8-CORE22-INTAKE-CHECKPOINT-V1","checkpoint schema")
+    require(c["birthSha256"]==expected_sha,"checkpoint birth binding")
+    require(c["sourceEpoch"]==p["sourceEpoch"]==9,"checkpoint epoch")
+    require(b["core22RawAtBirth"]=="0","birth origin")
+    for key in ("lastPhysicalRaw","lastSequence","core22Raw","birthPhysicalRaw","birthSequence"):
+        require(type(c[key]) is int and c[key]>=0,"checkpoint integer "+key)
+    require(c["birthPhysicalRaw"]==int(p["birthPhysicalRaw"]) and c["birthSequence"]==int(p["birthReportSequence"]),"birth counters")
+    require(c["core22Raw"]==c["lastPhysicalRaw"]-c["birthPhysicalRaw"] and
+            c["lastPhysicalRaw"]>=c["birthPhysicalRaw"] and c["lastSequence"]>=c["birthSequence"],
+            "checkpoint odometer identity")
+    return c["status"]
+
+def operating_mode(core,states):
+    main="a8-core21.service" if core=="21" else "a8-core22-intake.service"
+    if states.get(main)=="active":
+        require(all(s=="active" for s in states.values()),"required service not active")
+        return "LIVE"
+    if states.get(main)=="inactive":
+        require(all(s in ("active","inactive") for s in states.values()),"service failure or transition")
+        return "PAUSED"
+    raise ValueError("main service failed or transitioning")
+
+def live_contract(core,mode,api):
+    if core=="21":
+        if mode=="LIVE":
+            s=api["core21-status"]; c=s["civilClock"]; calendar=api["core21-calendar"]["calendar"]
+            require(s["authority"]=="GANYMEDE" and str(c["status"]).startswith("CORE21_GANYMEDE_CLOCK_RUNNING"),"Core21 civil status not running")
+            require(str(c["naturalAuthority"]["recurrenceRaw"])=="18866420","Ganymede recurrence")
+            require(api["core21-calendar"]["ok"] is True and calendar["anchored"] is True,"calendar not anchored")
+            require(calendar["status"]=="CALENDAR_RUNNING_FROM_CORE21_COUNT","calendar status")
+            # No comparison of values from individually sampled endpoints.
+    else:
+        if "core22-status" in api:
+            s=api["core22-status"]
+            require(s["schema"]=="A8-CORE22-STATUS-V1" and s["core"]=="CORE22" and s["controls"]=="LOCKED","Core22 status contract")
+            if mode=="LIVE":
+                require(s["commissioningClock"]["status"]=="PROJECTING","Core22 projection HOLD")
+                require(s["ceRecoveryReview"]["status"]=="CURRENT_BINDING_VERIFIED","Core22 binding HOLD")
+                require(s["commissioningClock"]["additionalOscillatorCompensation"]=="1/1","compensation mismatch")
+            else:
+                require(s["commissioningClock"]["status"]!="PROJECTING","paused status projects")
+        if mode=="LIVE":
+            require(api["physical-source"]["STATUS"]=="ACTIVE","physical source HOLD")
+            require(api["disciplined-carrier"]["status"]=="READY","disciplined source HOLD")
+
+def select_apis(core,mode,states):
+    if mode=="LIVE": return API[core]
+    if core=="22" and states.get("a8-core22-status.service")=="active":
+        return {"core22-status":API[core]["core22-status"]}
+    return {}
+
+def write_bytes(path,data):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    with path.open("xb") as f:
+        f.write(data);f.flush();os.fsync(f.fileno())
+
+def dump(path,obj): write_bytes(path,(json.dumps(obj,indent=2,sort_keys=True)+"\n").encode())
+
+def seal(folder):
+    files=sorted(p for p in folder.rglob("*") if p.is_file())
+    lines=[sha(read_file(p))+"  "+p.relative_to(folder).as_posix()+"\n" for p in files]
+    write_bytes(folder/"SHA256SUMS","".join(lines).encode())
+    verify(folder)
+
+def verify(folder):
+    lines=read_file(folder/"SHA256SUMS").decode().splitlines()
+    names=set()
+    for line in lines:
+        h,name=line.split("  ",1)
+        rel=Path(name)
+        require(not rel.is_absolute() and ".." not in rel.parts and name not in names,"unsafe manifest")
+        names.add(name)
+        require(sha(read_file(folder/rel))==h,"manifest mismatch: "+name)
+    actual={p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file() and p!=folder/"SHA256SUMS"}
+    require(names==actual,"manifest coverage mismatch")
+
+def fsync_dir(p):
+    fd=os.open(p,os.O_RDONLY|os.O_DIRECTORY)
+    try:os.fsync(fd)
+    finally:os.close(fd)
+
+def capture(core,kind,root,reader=read_file,fetcher=fetch,unit_reader=state_of,files=None,pins=None):
+    root=root.resolve()
+    root.mkdir(mode=0o700,parents=True,exist_ok=True)
+    st=root.stat()
+    require(st.st_uid==os.geteuid() and st.st_mode & 0o077==0,"archive root must be owned by caller and private (0700)")
+    require(shutil.disk_usage(root).free>MIN_FREE,"insufficient free disk")
+    files=FILES[core] if files is None else files
+    pins=PINS[core] if pins is None else pins
+    stamp=dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    name=f"core{core}-{kind}-{stamp}-{uuid.uuid4().hex[:8]}"
+    stage=Path(tempfile.mkdtemp(prefix=".a8-stage-",dir=root))
+    final=root/name
+    errors=[]; captured={}; api={}; states={}; mode="UNKNOWN"; total=0
+    try:
+        for u in UNITS[core]:
+            try:states[u]=unit_reader(u)
+            except Exception as e:errors.append({"service":u,"error":str(e)})
+        try:mode=operating_mode(core,states)
+        except Exception as e:errors.append({"operatingMode":str(e)})
+        for path in files:
+            try:
+                b=reader(path)
+                require(total+len(b)<=MAX_ARCHIVE,"archive size limit")
+                # Preserve questionable bytes as evidence when readable.
+                write_bytes(stage/"files"/path.lstrip("/"),b)
+                total+=len(b); captured[path]=sha(b)
+                check_content(path,b)
+                if path in pins:require(captured[path]==pins[path],"sealed hash mismatch")
+            except Exception as e:errors.append({"path":path,"error":str(e)})
+        try:
+            if core=="22":
+                cstatus=check_core22_birth(
+                    read_file(stage/"files/var/lib/a8-core22/physical-birth-v1.json"),
+                    read_file(stage/"files/var/lib/a8-core22/intake-checkpoint-v1.json"),
+                    pins["/var/lib/a8-core22/physical-birth-v1.json"])
+                if mode=="LIVE": require(cstatus=="OBSERVING","intake checkpoint not observing")
+        except Exception as e:errors.append({"nativeState":str(e)})
+        for key,url in select_apis(core,mode,states).items():
+            try:
+                b,obj=fetcher(url)
+                require(total+len(b)<=MAX_ARCHIVE,"archive size limit")
+                write_bytes(stage/"api"/(key+".json"),b);total+=len(b);api[key]=obj
+                require(obj.get("ok") is not False,"API reports failure")
+            except Exception as e:errors.append({"endpoint":url,"error":str(e)})
+        try:live_contract(core,mode,api)
+        except Exception as e:errors.append({"liveContract":str(e)})
+        for path,h in captured.items():
+            if path in MUTABLE:continue
+            try:require(sha(reader(path))==h,"file changed during capture")
+            except Exception as e:errors.append({"path":path,"error":str(e)})
+        for u,v in states.items():
+            try:require(unit_reader(u)==v,"service changed during capture")
+            except Exception as e:errors.append({"service":u,"error":str(e)})
+        status="PARTIAL" if errors else mode+"_VERIFIED"
+        dump(stage/"archive-meta.json",{
+            "schema":"A8-NATIVE-PRESERVATION-V1","core":"CORE"+core,"kind":kind,
+            "status":status,"serviceStates":states,"captureMode":mode,
+            "archiveIndexUtcEvidenceOnly":stamp,"authority":"NONE","definesRawContinuity":False,
+            "writesTimingState":False,"restoresState":False,"infersElapsedTime":False,
+            "samplesSynchronized":False,"capturedSourceHashes":captured,
+            "capturedEndpoints":list(api),"qualification":"ARCHIVE_INTEGRITY_ONLY",
+            "retentionDays":10 if kind=="checkpoint" else 30,"errors":errors,
+        })
+        write_bytes(stage/"CHECKPOINT_STATUS",(status+"\n").encode())
+        seal(stage)
+        for directory in sorted([p for p in stage.rglob("*") if p.is_dir()],key=lambda x:len(x.parts),reverse=True):fsync_dir(directory)
+        fsync_dir(stage);stage.rename(final);fsync_dir(root)
+        return final,status,errors
+    except BaseException:
+        # Never publish an unsealed archive. Only the private staging directory is removed.
+        shutil.rmtree(stage,ignore_errors=True)
+        raise
+
+def prune(root,core,kind,days):
+    # Explicit opt-in only, bounded to archives made by this engine.
+    # Never remove the newest archive or newest verified one.
+    pattern=re.compile(rf"core{core}-{kind}-(\d{{8}}T\d{{12}}Z)-[0-9a-f]{{8}}")
+    entries=[]
+    for p in root.iterdir():
+        m=pattern.fullmatch(p.name)
+        if not m or p.is_symlink() or not p.is_dir():continue
+        try:
+            meta=json_object(read_file(p/"archive-meta.json"))
+            require(meta["schema"]=="A8-NATIVE-PRESERVATION-V1" and meta["core"]=="CORE"+core and meta["kind"]==kind and meta["archiveIndexUtcEvidenceOnly"]==m[1],"archive identity")
+            timestamp=dt.datetime.strptime(m[1],"%Y%m%dT%H%M%S%fZ").replace(tzinfo=dt.timezone.utc)
+            entries.append((timestamp,p,meta["status"]))
+        except Exception:continue
+    keep={max(entries)[1]} if entries else set()
+    good=[e for e in entries if e[2] in ("LIVE_VERIFIED","PAUSED_VERIFIED")]
+    if good:keep.add(max(good)[1])
+    cutoff=dt.datetime.now(dt.timezone.utc)-dt.timedelta(days=days)
+    for t,p,s in entries:
+        if t<cutoff and p not in keep:
+            shutil.rmtree(p);print("RETENTION REMOVED",p.name)
+    fsync_dir(root)
+
+def self_test():
+    # Mock inputs, never a claim of actual astronomy or production availability.
+    global MIN_FREE
+    orig=MIN_FREE;MIN_FREE=0
+    with tempfile.TemporaryDirectory() as d:
+        root=Path(d)/"archives"
+        p="/var/lib/a8-core22/physical-birth-v1.json";q="/var/lib/a8-core22/intake-checkpoint-v1.json"
+        b=json.dumps({"physicalSource":{"sourceEpoch":9,"birthPhysicalRaw":"10","birthReportSequence":"20"},"core22RawAtBirth":"0"}).encode()
+        h=sha(b)
+        c={"schema":"A8-CORE22-INTAKE-CHECKPOINT-V1","birthSha256":h,"sourceEpoch":9,"birthPhysicalRaw":10,"birthSequence":20,"lastPhysicalRaw":13,"lastSequence":23,"core22Raw":3,"status":"OBSERVING"}
+        data={p:b,q:json.dumps(c).encode()}
+        args=dict(reader=lambda s:data[s],fetcher=lambda s:(_ for _ in ()).throw(ValueError("unexpected fetch")),
+                  unit_reader=lambda s:"inactive",files=[p,q],pins={p:h})
+        a,status,err=capture("22","checkpoint",root,**args)
+        assert status=="PAUSED_VERIFIED" and not err;verify(a)
+        assert (a/"files"/p.lstrip("/")).read_bytes()==b
+        print("PASS · paused evidence archived without live API or reconstructed time")
+        c["core22Raw"]=4;data[q]=json.dumps(c).encode()
+        a,status,err=capture("22","checkpoint",root,**args);assert status=="PARTIAL" and err;verify(a)
+        print("PASS · exact odometer error rejects verified status")
+        a,status,err=capture("21","recovery",root,reader=lambda x:b'{"a":123456789012345678901234567890}',fetcher=lambda s:(_ for _ in ()).throw(ValueError("fixture endpoint unavailable")),unit_reader=lambda s:"active",files=["/test.json"],pins={})
+        assert status=="PARTIAL" and err;verify(a)
+        assert (a/"files/test.json").read_bytes()==b'{"a":123456789012345678901234567890}'
+        print("PASS · failed live API produces PARTIAL; exact bytes preserved")
+        fixtures={
+            API["21"]["core21-status"]: {"authority":"GANYMEDE","civilClock":{"status":"CORE21_GANYMEDE_CLOCK_RUNNING_CALCULATION","naturalAuthority":{"recurrenceRaw":"18866420"}}},
+            API["21"]["core21-calendar"]: {"ok":True,"calendar":{"status":"CALENDAR_RUNNING_FROM_CORE21_COUNT","anchored":True}},
+            API["21"]["shadow-cd"]: {"ghost":{"rawCount":"123"}},
+        }
+        def fixture_fetch(url):
+            obj=fixtures[url];return json.dumps(obj).encode(),obj
+        a,status,err=capture("21","checkpoint",root,reader=lambda x:b'{"test":1}',fetcher=fixture_fetch,unit_reader=lambda s:"active",files=["/test.json"],pins={})
+        assert status=="LIVE_VERIFIED" and not err;verify(a)
+        print("PASS · live Core21 fixture and separate native calendar evidence")
+        fixtures[API["21"]["core21-calendar"]]["ok"]=False
+        a,status,err=capture("21","checkpoint",root,reader=lambda x:b'{"test":1}',fetcher=fixture_fetch,unit_reader=lambda s:"active",files=["/test.json"],pins={})
+        assert status=="PARTIAL" and err;verify(a)
+        print("PASS · HTTP-success JSON calendar failure is PARTIAL")
+        (a/"CHECKPOINT_STATUS").write_text("forged")
+        try:verify(a)
+        except ValueError:print("PASS · changed archive detected")
+        else:raise AssertionError("tamper not detected")
+    MIN_FREE=orig
+
+def main():
+    os.umask(0o077)
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--self-test",action="store_true")
+    ap.add_argument("--core",choices=FILES)
+    ap.add_argument("--kind",choices=("checkpoint","recovery"),default="checkpoint")
+    ap.add_argument("--root",type=Path)
+    ap.add_argument("--prune",action="store_true")
+    a=ap.parse_args()
+    if a.self_test:self_test();return 0
+    if not a.core or not a.root:ap.error("--core and --root required")
+    path,status,errors=capture(a.core,a.kind,a.root)
+    print(status,"·",path)
+    print("SHA256 MANIFEST VERIFIED")
+    for e in errors:print(json.dumps(e,ensure_ascii=False))
+    if a.prune and status in ("LIVE_VERIFIED","PAUSED_VERIFIED"):
+        prune(a.root.resolve(),a.core,a.kind,10 if a.kind=="checkpoint" else 30)
+    return 0 if status in ("LIVE_VERIFIED","PAUSED_VERIFIED") else 2
+
+if __name__=="__main__":
+    try:sys.exit(main())
+    except Exception as e:
+        print("FAILED ·",str(e),file=sys.stderr);sys.exit(1)

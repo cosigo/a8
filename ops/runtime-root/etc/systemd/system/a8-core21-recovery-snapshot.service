@@ -1,0 +1,12 @@
+[Unit]
+Description=A8 Core21 Native Recovery Evidence
+
+[Service]
+Type=oneshot
+User=root
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/a8-preservation
+ExecStart=/usr/bin/python3 /usr/local/sbin/a8-native-preservation --core 21 --kind recovery --root /var/lib/a8-preservation/core21/recovery --prune

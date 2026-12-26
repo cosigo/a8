@@ -4277,27 +4277,222 @@ def backup_one(name):
     }
 
 
-def core_backup_status():
-    return {
-        "schema":
-            "A8-CE-CORE-BACKUP-STATUS-V1",
 
-        "readOnly":
-            True,
+def native_preservation_status(core, kind):
+    import hashlib
+    import re
+    from pathlib import Path
 
-        "writesTimingState":
-            False,
+    root = Path("/var/lib/a8-preservation") / core / kind
+    hourly = kind == "checkpoint"
+    interval = 3600 if hourly else 28800
+    unit = "a8-" + core + ("-checkpoint" if hourly else "-recovery-snapshot")
 
-        "generatedUtcEvidenceOnly":
-            datetime.now(
-                timezone.utc
+    service = backup_systemd_state(unit + ".service")
+    timer = backup_systemd_state(unit + ".timer")
+
+    result = {
+        "core": core.upper(),
+        "kind": kind,
+        "status": "UNKNOWN",
+        "reason": "NO_ARCHIVE",
+        "cadenceSeconds": interval,
+        "staleAfterSeconds": interval * 2,
+        "retentionDays": 10 if hourly else 30,
+        "ageSeconds": None,
+        "latestCheckpoint": None,
+        "service": service,
+        "timer": timer,
+        "archiveIntegrity": "NOT_VERIFIED",
+    }
+
+    try:
+        prefix = core + "-" + kind + "-"
+        pattern = re.compile(
+            re.escape(prefix) + r"(\d{8}T\d{12}Z)-[0-9a-f]{8}"
+        )
+
+        candidates = []
+
+        for p in root.iterdir():
+            m = pattern.fullmatch(p.name)
+
+            if not m or p.is_symlink() or not p.is_dir():
+                continue
+
+            epoch = datetime.strptime(
+                m[1], "%Y%m%dT%H%M%S%fZ"
+            ).replace(tzinfo=timezone.utc).timestamp()
+
+            candidates.append((epoch, p.name, p))
+
+        if not candidates:
+            raise ValueError("NO_NATIVE_ARCHIVE")
+
+        epoch, name, folder = max(candidates)
+
+        artifact = {
+            "name": name,
+            "timestampUtc": datetime.fromtimestamp(
+                epoch, tz=timezone.utc
             ).isoformat(),
+            "epoch": epoch,
+            "checkpointStatus": None,
+        }
 
-        "core20":
-            backup_one("core20"),
+        result["latestCheckpoint"] = artifact
+        result["ageSeconds"] = max(0, int(time.time() - epoch))
 
-        "core21":
-            backup_one("core21"),
+        manifest = folder / "SHA256SUMS"
+        if manifest.is_symlink() or manifest.stat().st_size > 1048576:
+            raise ValueError("INVALID_MANIFEST")
+
+        seen = set()
+        total = 0
+
+        for line in manifest.read_text().splitlines():
+            expected, filename = line.split("  ", 1)
+            rel = Path(filename)
+
+            if (
+                rel.is_absolute()
+                or ".." in rel.parts
+                or filename in seen
+                or not re.fullmatch(r"[0-9a-f]{64}", expected)
+            ):
+                raise ValueError("INVALID_MANIFEST_ENTRY")
+
+            f = folder / rel
+
+            if (
+                not f.is_file()
+                or f.is_symlink()
+                or folder not in f.resolve().parents
+            ):
+                raise ValueError("INVALID_ARCHIVE_FILE")
+
+            size = f.stat().st_size
+            total += size
+
+            if size > 16 * 1024**2 or total > 65 * 1024**2:
+                raise ValueError("ARCHIVE_SIZE_GUARD")
+
+            if hashlib.sha256(f.read_bytes()).hexdigest() != expected:
+                raise ValueError("ARCHIVE_HASH_MISMATCH")
+
+            seen.add(filename)
+
+        actual = {
+            p.relative_to(folder).as_posix()
+            for p in folder.rglob("*")
+            if p.is_file() and p != manifest
+        }
+
+        if actual != seen:
+            raise ValueError("MANIFEST_COVERAGE_MISMATCH")
+
+        if not {
+            "archive-meta.json",
+            "CHECKPOINT_STATUS"
+        }.issubset(seen):
+            raise ValueError("REQUIRED_METADATA_MISSING")
+
+        meta = json.loads(
+            (folder / "archive-meta.json").read_text()
+        )
+
+        status = (folder / "CHECKPOINT_STATUS").read_text().strip()
+
+        if (
+            meta.get("schema") != "A8-NATIVE-PRESERVATION-V1"
+            or meta.get("core") != core.upper()
+            or meta.get("kind") != kind
+            or meta.get("status") != status
+            or meta.get("authority") != "NONE"
+            or meta.get("writesTimingState") is not False
+            or meta.get("retentionDays") != result["retentionDays"]
+        ):
+            raise ValueError("ARCHIVE_METADATA_MISMATCH")
+
+        artifact["checkpointStatus"] = status
+        result["archiveIntegrity"] = "SHA256_VERIFIED"
+
+        if status == "PARTIAL":
+            result.update(
+                status="PARTIAL",
+                reason="INCOMPLETE_NATIVE_CAPTURE"
+            )
+
+        elif status not in ("LIVE_VERIFIED", "PAUSED_VERIFIED"):
+            raise ValueError("INVALID_NATIVE_STATUS")
+
+        elif service.get("ActiveState") in ("active", "activating"):
+            result.update(status="IN PROGRESS", reason="BACKUP_RUNNING")
+
+        elif (
+            service.get("Result") != "success"
+            or service.get("ExecMainStatus") != "0"
+        ):
+            result.update(status="FAILED", reason="LAST_RUN_FAILED")
+
+        elif (
+            timer.get("ActiveState") != "active"
+            or timer.get("SubState") != "waiting"
+            or timer.get("UnitFileState") != "enabled"
+        ):
+            result.update(status="FAILED", reason="TIMER_NOT_ARMED")
+
+        elif result["ageSeconds"] > interval * 2:
+            result.update(status="STALE", reason="ARCHIVE_TOO_OLD")
+
+        else:
+            result.update(status="HEALTHY", reason=status)
+
+    except Exception as exc:
+        result.update(
+            status="FAILED",
+            reason=str(exc),
+            archiveIntegrity="NOT_VERIFIED"
+        )
+
+    return result
+
+
+def core_backup_status():
+    legacy = backup_one("core20")
+
+    recovery_timer = backup_systemd_state(
+        "a8-core20-recovery-snapshot.timer"
+    )
+
+    retired = (
+        legacy["timer"].get("ActiveState") == "inactive"
+        and legacy["timer"].get("UnitFileState") == "disabled"
+        and recovery_timer.get("ActiveState") == "inactive"
+        and recovery_timer.get("UnitFileState") == "disabled"
+    )
+
+    legacy.update(
+        status="RETIRED" if retired else "REVIEW",
+        reason="SCHEDULE_RETIRED" if retired else "RETIREMENT_NOT_CONFIRMED",
+        archiveIntegrity="LEGACY_ARCHIVE",
+        recoveryTimer=recovery_timer,
+    )
+
+    c21 = native_preservation_status("core21", "checkpoint")
+    c22 = native_preservation_status("core22", "checkpoint")
+
+    c21["recovery"] = native_preservation_status("core21", "recovery")
+    c22["recovery"] = native_preservation_status("core22", "recovery")
+
+    return {
+        "schema": "A8-CE-CORE-BACKUP-STATUS-V1",
+        "readOnly": True,
+        "writesTimingState": False,
+        "generatedUtcEvidenceOnly": datetime.now(timezone.utc).isoformat(),
+        "core20": legacy,
+        "core21": c21,
+        "core22": c22,
     }
 
 

@@ -1,0 +1,11 @@
+[Unit]
+Description=A8 Successor UTC Witness Observation Timer
+
+[Timer]
+OnActiveSec=10s
+OnUnitActiveSec=60s
+AccuracySec=1s
+Unit=a8-successor-witness.service
+
+[Install]
+WantedBy=timers.target

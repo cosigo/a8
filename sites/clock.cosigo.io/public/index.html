@@ -117,7 +117,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;margin:16px 0}
   #clockRightColumn > *{order:3}
 }
 #loadConverted,#resetTime,#resetDay,#resetAll{display:none!important}
-#core20LiveBinary{color:#6fe8ff}
+#core22LiveBinary{color:#6fe8ff}
 
 </style>
 
@@ -528,7 +528,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;margin:16px 0}
 
       <div id="pub" class="big">00:00:00</div>
       <div id="eng" class="small">native 00:00:00₈</div>
-      <div id="core20LiveBinary"
+      <div id="core22LiveBinary"
            class="small"
            style="margin-top:7px;font-family:ui-monospace,monospace;font-weight:800;letter-spacing:.08em">
         DAY_PHASE17 · 00000 000000 000000
@@ -925,7 +925,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;margin:16px 0}
   </section>
 
   <section>
-    <h2>LIVE NATIVE REGISTER · CORE20 READ ONLY</h2>
+    <h2>LIVE NATIVE REGISTER · CORE22 READ ONLY</h2>
     <div class="row">
       <button id="resetTime">RESET TIME</button>
       <button id="resetDay">RESET DAY COUNT</button>
@@ -952,12 +952,12 @@ footer{font-size:12px;color:var(--muted);text-align:center;margin:16px 0}
       </div>
     </div>
 
-    <div id="runStatus" class="small" style="margin-top:14px">CLOCK STATIC · OBSERVE CORE20</div>
+    <div id="runStatus" class="small" style="margin-top:14px">CLOCK STATIC · OBSERVE CORE22</div>
     <div class="small" style="margin-top:7px"><b>OBSERVER PACER</b> · NODE-ANCHORED LOCAL MONOTONIC INTERPOLATION · OUTPUT ONLY</div>
-    <div class="small" style="margin-top:7px"><b>OBSERVE CORE</b> opens a read-only view of the already-running Node/Core20 clock. The browser supplies no time, timestamp, phase, pace or authority. <b>Jupiter → A8 period · Arduino → physical carrier · Core20 → DAY_PHASE17 / clock.</b> Mintaka remains the rotation/orientation witness. Sol owns Year Angle / orbital orientation.</div>
+    <div class="small" style="margin-top:7px"><b>OBSERVE CORE</b> opens a read-only view of the already-running Node/Core22 clock. The browser supplies no time, timestamp, phase, pace or authority. <b>Jupiter → A8 period · Arduino → physical carrier · Core22 → DAY_PHASE17 / clock.</b> Mintaka remains the rotation/orientation witness. Sol owns Year Angle / orbital orientation.</div>
   </section>
 
-  <footer>One Core20-owned clock state, multiple representations. Decimal comfort is primary; octal and binary remain native representations. This page directly observes server DAY_PHASE17.</footer>
+  <footer>One Core22-owned clock state, multiple representations. Decimal comfort is primary; octal and binary remain native representations. This page directly observes server DAY_PHASE17.</footer>
 </main>
 <footer class="cosigo-site-footer">
   <strong>COSIGO Labs · Auspicious 8 experimental laboratory</strong>
@@ -977,7 +977,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;margin:16px 0}
   <p>© 2026 COSIGO. COSIGO™ rights and trademark notices remain governed by the official COSIGO site.</p>
 </footer>
 
-<script src="/a8-music-player-v1.js?v=2821023e320657b7"></script>
+<script src="/a8-music-player-v1.js?v=47ca0ddba94749b5"></script>
 <script>
 'use strict';
 
@@ -986,7 +986,7 @@ const DAY = 131072;
 /*
  * v5.4.18 observer behavior restored.
  * This conventional-duration value is DISPLAY PACING ONLY.
- * It cannot write Core20, raw pulses, recovered scales, or alignment.
+ * It cannot write Core22, raw pulses, recovered scales, or alignment.
  */
 const A8_STATE_MS = (86400 * 1000) / DAY;
 let phase = 0;
@@ -1005,7 +1005,7 @@ let audioCtx = null;
  * A8 CLOCK WEEKLY DITTY ALARM v1.1
  *
  * AUTHORITY:
- *   authoritative Core20 A8 edge
+ *   authoritative Core22 A8 edge
  *      -> local A8 phase
  *      -> alarm comparison
  *
@@ -1027,7 +1027,7 @@ let alarmArmText = '';
  * STRICT A8 AUDIO EDGE STREAM
  *
  * Audio is allowed to fire only from server-pushed authoritative
- * Core20 DAY_PHASE17 edges. Polling and visual interpolation cannot sound.
+ * Core22 DAY_PHASE17 edges. Polling and visual interpolation cannot sound.
  */
 let coreEdgeStream = null;
 let coreAudioLastEdgeSeq = null;
@@ -1036,7 +1036,7 @@ let coreAudioSourceEpoch = null;
 /*
  * AUDIO OUTPUT JITTER BUFFER
  *
- * Core20 edges remain the sole authorization for audible ticks.
+ * Core22 edges remain the sole authorization for audible ticks.
  * WebAudio only smooths final speaker rendering after an edge exists.
  * No timer, browser clock, interpolation or audio scheduler may
  * manufacture an A8-second event.
@@ -1106,7 +1106,7 @@ function serverContinuousTotal(st) {
 
 function observerContinuousTotal() {
   /*
-   * Integer civil cadence is Core20-edge authoritative.
+   * Integer civil cadence is Core22-edge authoritative.
    *
    * Browser elapsed time is not permitted to manufacture
    * DAY_PHASE17 states between server edges.
@@ -1119,44 +1119,20 @@ function observerContinuousTotal() {
 }
 
 function reanchorObserver(st, force = false) {
-  const now = performance.now();
-  const serverTotal = serverContinuousTotal(st);
-  const nextRunning = true;
-  const nextEpoch = String(st.sourceEpoch ?? '');
+  if (!force && observerReady) return;
 
-  if (
-    !observerReady ||
-    force ||
-    nextEpoch !== observerEpoch ||
-    nextRunning !== observerRunning
-  ) {
-    observerAnchorTotal = serverTotal;
-    observerAnchorPerf = now;
-    observerEpoch = nextEpoch;
-    observerReady = true;
-    observerRunning = nextRunning;
-    return;
-  }
+  observerAnchorTotal =
+    Number(st.dayCount) * DAY +
+    Number(st.dayPhase17);
 
-  /*
-   * UNIVERSAL DISPLAY-OBSERVER RULE:
-   *
-   * Ordinary Core20 polling refreshes engineering evidence only.
-   * Packet arrival is never a civil phase-comparison instant and
-   * therefore never moves the visible clock anchor.
-   *
-   * Hard presentation anchors are limited to bootstrap/connect,
-   * sourceEpoch change, reconnect/run transition, and explicit
-   * observer lifecycle boundaries such as visibility return.
-   */
-  observerEpoch = nextEpoch;
-  observerRunning = nextRunning;
+  observerEpoch = String(st.carrier.sourceEpoch);
+  observerReady = true;
 }
 
 function localA8CivilState(basePhase = phase) {
   /*
    * Compatibility/display bridge only.
-   * Civil timezone affects this browser's presentation and NEVER Core20.
+   * Civil timezone affects this browser's presentation and NEVER Core22.
    */
   const offsetMinutes =
     -new Date().getTimezoneOffset();
@@ -1290,8 +1266,8 @@ function renderClock() {
 
   if ($('pub')) $('pub').textContent = face === 'dec' ? decimal : octal;
   if ($('eng')) $('eng').textContent = face === 'dec' ? `native ${octal}` : `decimal ${decimal}`;
-  if ($('core20LiveBinary')) {
-    $('core20LiveBinary').textContent =
+  if ($('core22LiveBinary')) {
+    $('core22LiveBinary').textContent =
       `DAY_PHASE17 · ${bits.slice(0,5)} ${bits.slice(5,11)} ${bits.slice(11)}`;
   }
   if ($('dstat')) $('dstat').textContent = decimal;
@@ -1479,7 +1455,7 @@ function tickTone() {
   /*
    * 980 Hz is speaker/DAC rendering only.
    *
-   * A completed Core20 edge has already authorized this pulse.
+   * A completed Core22 edge has already authorized this pulse.
    * The small lead below absorbs ordinary mobile SSE / event-loop
    * delivery jitter before final speaker rendering.
    *
@@ -1502,7 +1478,7 @@ function tickTone() {
     /*
      * If delivery has bunched badly enough to build a stale audio
      * backlog, drop the audible rendering rather than replay old
-     * ticks later. Core20 itself is unaffected.
+     * ticks later. Core22 itself is unaffected.
      */
     if (
       coreAudioNextTickTime !== null &&
@@ -1561,121 +1537,27 @@ function resetCoreAudioEdge() {
 }
 
 function processAuthoritativeCoreEdge(edge) {
+  const total = confirmedEdge(edge);
+
+  if (confirmedTotal === null)
+    throw new Error('READY SNAPSHOT REQUIRED');
+
+  const delta = total - confirmedTotal;
+
+  if (delta <= 0) return;
+
   if (
-    !edge ||
-    edge.schema !==
-      'A8-CORE20-CLOCK-EDGE-V1'
-  ) {
+    Number(edge.deltaStates) !== delta ||
+    edge.observedGap !== (delta > 1)
+  ) throw new Error('EDGE DELTA MISMATCH');
+
+  const currentPhase = Number(edge.dayPhase17);
+  const contiguous = acceptConfirmedEdge(edge);
+
+  if (!contiguous || document.hidden) {
+    resetCoreAudioScheduler();
     return;
   }
-
-  const epoch =
-    String(edge.sourceEpoch);
-
-  const sequence =
-    Number(edge.sequence);
-
-  const delta =
-    Number(edge.deltaStates);
-
-  const currentPhase =
-    Number(edge.dayPhase17);
-
-  if (
-    !Number.isSafeInteger(sequence) ||
-    !Number.isSafeInteger(delta) ||
-    !Number.isInteger(currentPhase) ||
-    currentPhase < 0 ||
-    currentPhase >= DAY
-  ) {
-    return;
-  }
-
-  if (
-    coreAudioSourceEpoch !==
-      epoch
-  ) {
-    coreAudioSourceEpoch =
-      epoch;
-
-    coreAudioLastEdgeSeq =
-      null;
-  }
-
-  /*
-   * SSE reconnects never replay historical ticks.
-   * Duplicate/out-of-order edge events are ignored.
-   */
-  if (
-    coreAudioLastEdgeSeq !==
-      null &&
-    sequence <=
-      coreAudioLastEdgeSeq
-  ) {
-    return;
-  }
-
-  coreAudioLastEdgeSeq =
-    sequence;
-
-  /*
-   * CORE EDGE OWNS THE VISIBLE INTEGER CLOCK.
-   *
-   * dayCount + dayPhase17 arrive on the same authoritative
-   * A8-CORE20-CLOCK-EDGE-V1 event. Browser timers do not
-   * infer an integer state or day rollover.
-   */
-  const currentDay =
-    Number(edge.dayCount);
-
-  if (
-    !Number.isSafeInteger(currentDay)
-  ) {
-    return;
-  }
-
-  const visualChanged =
-    currentPhase !== phase ||
-    currentDay !== day;
-
-  previousPhase =
-    phase;
-
-  nodePhase =
-    currentPhase;
-
-  phase =
-    currentPhase;
-
-  day =
-    currentDay;
-
-  observerAnchorTotal =
-    currentDay * DAY +
-    currentPhase;
-
-  observerAnchorPerf =
-    performance.now();
-
-  observerEpoch =
-    epoch;
-
-  observerReady =
-    true;
-
-  observerRunning =
-    true;
-
-  if (visualChanged) {
-    renderClock();
-  }
-
-  /*
-   * Exactly one completed Core20 A8 state edge may make one sound.
-   *
-   * A missed multi-state jump still rebases the visible clock
-   * above, but it produces no catch-up tick/gong/alarm burst.
-   */
   if (delta !== 1) {
     return;
   }
@@ -1732,29 +1614,56 @@ function processAuthoritativeCoreEdge(edge) {
 }
 
 function startCoreEdgeStream() {
-  if (coreEdgeStream) {
-    coreEdgeStream.close();
-  }
+  holdCore22('AWAITING SERVER SNAPSHOT');
 
-  resetCoreAudioEdge();
+  const stream = new EventSource('/api/core22/edges');
+  coreEdgeStream = stream;
 
-  coreEdgeStream =
-    new EventSource(
-      '/api/core20/edges'
-    );
+  let ready = false;
 
-  coreEdgeStream.addEventListener(
-    'a8-edge',
-    event => {
-      try {
-        processAuthoritativeCoreEdge(
-          JSON.parse(event.data)
-        );
-      } catch (_) {
-        // Bad observer payload cannot affect Core20.
-      }
+  stream.addEventListener('ready', event => {
+    if (coreEdgeStream !== stream) return;
+
+    try {
+      const x = JSON.parse(event.data);
+
+      if (
+        x.schema !== 'A8-CORE22-CLOCK-EDGE-STREAM-V1' ||
+        x.authority !== 'NONE' ||
+        x.qualification !== 'COMMISSIONING_ONLY'
+      ) throw new Error('INVALID STREAM CONTRACT');
+
+      acceptConfirmedEdge(x.snapshot, true);
+      ready = true;
+    } catch (e) {
+      holdCore22(e.message);
     }
-  );
+  });
+
+  stream.addEventListener('a8-edge', event => {
+    if (coreEdgeStream !== stream || !ready) return;
+
+    try {
+      processAuthoritativeCoreEdge(JSON.parse(event.data));
+    } catch (e) {
+      holdCore22(e.message);
+    }
+  });
+
+  stream.addEventListener('hold', event => {
+    if (coreEdgeStream !== stream) return;
+
+    try {
+      holdCore22(JSON.parse(event.data).reason);
+    } catch (_) {
+      holdCore22('SERVER HOLD');
+    }
+  });
+
+  stream.onerror = () => {
+    if (coreEdgeStream === stream)
+      holdCore22('STREAM DISCONNECTED');
+  };
 }
 
 
@@ -2453,176 +2362,220 @@ function gongTone() {
 }
 
 function applyClockPayload(payload, forceObserverSync = false) {
-  if (!payload || payload.ok !== true || !payload.clock) {
-    throw new Error('invalid Core20 clock payload');
-  }
-
-  const st = payload.clock;
-
-  if (st.status !== 'CORE20_CLOCK_RUNNING') {
-    throw new Error(`Core20 clock not ready: ${st.status}`);
-  }
-
-  const nextPhase =
-    Number(st.dayPhase17);
+  const st = payload?.clock;
+  const b = payload?.authorityBoundary;
 
   if (
-    !Number.isInteger(nextPhase) ||
-    nextPhase < 0 ||
-    nextPhase >= DAY
-  ) {
-    throw new Error(
-      `invalid Core20 DAY_PHASE17: ${st.dayPhase17}`
-    );
-  }
+    payload?.ok !== true ||
+    st?.schema !== 'A8-CORE22-CONSUMER-CLOCK-V1' ||
+    st.status !== 'CORE22_EUROPA_COMMISSIONING' ||
+    b?.productionAuthority !== 'NONE' ||
+    b?.consumerAuthority !== 'NONE' ||
+    b?.additionalOscillatorCompensation !== '1/1'
+  ) throw new Error('INVALID CORE22 CLOCK SNAPSHOT');
 
-  /*
-   * Latest server engineering snapshot.
-   *
-   * During ordinary running this does not advance the visible
-   * clock. processAuthoritativeCoreEdge() owns that cadence.
-   */
-  nodePhase = nextPhase;
+  const p = Number(st.dayPhase17);
+  const d = Number(st.dayCount);
 
-  reanchorObserver(
-    st,
-    forceObserverSync
-  );
+  if (
+    !Number.isInteger(p) || p < 0 || p >= DAY ||
+    !Number.isSafeInteger(d) || d < 0
+  ) throw new Error('INVALID CORE22 CIVIL STATE');
 
-  if (!observerReady) {
-    phase = nextPhase;
-    day = Number(st.dayCount || 0);
-  }
+  reanchorObserver(st, forceObserverSync);
 
-  if ($('nodeConn')) {
-    $('nodeConn').textContent =
-      'CORE20 CONNECTED';
-  }
-
-  if ($('nodeCal')) {
-    $('nodeCal').textContent =
-      'CORE20 CLOCK RUNNING';
-  }
-
-  if ($('nodeAuth')) {
+  if ($('nodeAuth'))
     $('nodeAuth').textContent =
-      'JUPITER · PERIOD → ARDUINO · CARRIER → CORE20 · CLOCK';
-  }
+      'EUROPA · A/B DISCIPLINED · CORE22 COMMISSIONING';
 
-  if ($('nodeEpoch')) {
-    $('nodeEpoch').textContent =
-      st.sourceEpoch;
-  }
-
-  if ($('nodePhysicalEpoch')) {
-    const alignment =
-      st.alignment || {};
-
-    const physicalEpoch =
-      alignment.externalPhysicalSourceEpoch ??
-      st.externalPhysicalSourceEpoch ??
-      st.physicalSourceEpoch ??
-      '—';
-
-    $('nodePhysicalEpoch').textContent =
-      physicalEpoch;
-  }
-
-  if ($('runStatus')) {
-    $('runStatus').textContent =
-      'CORE20 · SERVER OWNED · READ-ONLY OBSERVER';
-  }
+  observerRunning = false;
 }
 
 /*
- * CORE20 CONTINUOUS VISUAL OBSERVER
+ * CORE22 CONTINUOUS VISUAL OBSERVER
  *
  * Visual-only monotonic coordinate, independent of
  * ordinary SSE packet arrival.
  *
- * Core20 alone owns integer native state and audio.
+ * Core22 alone owns integer native state and audio.
  */
 let a8VisualObserverReady = false;
-let a8VisualAnchorTotal = 0;
-let a8VisualAnchorPerf = 0;
-let a8VisualEpoch = null;
 
-function observerFrame() {
-  if (document.hidden || !observerRunning) {
-    a8VisualObserverReady = false;
+// Animation duration is not a clock recurrence.
+const VISUAL_SWEEP_MS = 720;
+
+let visualFrom = 0;
+let visualTo = 0;
+let visualStarted = 0;
+let confirmedTotal = null;
+let confirmedCarrier = null;
+
+function boundedVisual(from, to, started, now) {
+  const f = Math.max(
+    0,
+    Math.min(1, (now - started) / VISUAL_SWEEP_MS)
+  );
+
+  return from + (to - from) * f;
+}
+
+function drawConfirmedPosition(total) {
+  const p = ((total % DAY) + DAY) % DAY;
+
+  hand('ss', (p % 64) / 64 * 360);
+  hand('mm', (p % 4096) / 4096 * 360);
+  hand('hh', p / DAY * 360);
+
+  const offset =
+    -new Date().getTimezoneOffset() * DAY / 1440;
+
+  const local =
+    ((p + offset) % DAY + DAY) % DAY;
+
+  for (const [id, angle] of [
+    ['localSecondHand', (local % 64) / 64 * 360],
+    ['localMinuteHand', (local % 4096) / 4096 * 360],
+    ['localHourHand', local / DAY * 360]
+  ]) {
+    const el = $(id);
+
+    if (el) el.style.transform = `rotate(${angle}deg)`;
   }
+}
+
+function confirmedEdge(edge) {
+  if (
+    edge.schema !== 'A8-CORE22-CLOCK-EDGE-V1' ||
+    edge.authority !== 'NONE' ||
+    edge.consumerAuthority !== 'NONE' ||
+    edge.qualification !== 'COMMISSIONING_ONLY'
+  ) throw new Error('CORE22 EDGE CONTRACT');
+
+  const total = Number(edge.totalState);
+  const d = Number(edge.dayCount);
+  const p = Number(edge.dayPhase17);
 
   if (
-    clockLoaded &&
-    observerReady &&
-    observerRunning &&
-    !document.hidden
-  ) {
-    const now = performance.now();
+    !Number.isSafeInteger(total) ||
+    !Number.isSafeInteger(d) ||
+    d < 0 ||
+    !Number.isInteger(p) ||
+    p < 0 || p >= DAY ||
+    total !== d * DAY + p ||
+    total !== Number(edge.sequence) ||
+    edge.carrier?.bank !== 'A/B' ||
+    edge.carrier?.coordinate !== 'AB_DISCIPLINED_RAW'
+  ) throw new Error('INVALID CORE22 EDGE');
 
-    if (
-      !a8VisualObserverReady ||
-      a8VisualEpoch !== observerEpoch
-    ) {
-      a8VisualAnchorTotal =
-        observerAnchorTotal;
-      a8VisualAnchorPerf = now;
-      a8VisualEpoch = observerEpoch;
-      a8VisualObserverReady = true;
-    }
+  return total;
+}
 
-    /*
-     * No reanchor on ordinary Core20 edge arrival.
-     * Elapsed browser time drives presentation only.
-     */
-    const continuousTotal =
-      a8VisualAnchorTotal +
-      Math.max(0, now - a8VisualAnchorPerf) /
-        A8_STATE_MS;
+function acceptConfirmedEdge(edge, snap = false) {
+  const total = confirmedEdge(edge);
 
-    const visualPhase =
-      ((continuousTotal % DAY) + DAY) % DAY;
+  const carrier =
+    String(edge.carrier.sourceEpoch) + ':' +
+    String(edge.carrier.segment);
 
-    hand(
-      'ss',
-      (visualPhase % 64) / 64 * 360
-    );
-    hand(
-      'mm',
-      (visualPhase % 4096) / 4096 * 360
-    );
-    hand(
-      'hh',
-      visualPhase / DAY * 360
-    );
+  const now = performance.now();
 
-    const offsetStates =
-      -new Date().getTimezoneOffset() *
-      DAY / 1440;
+  const oneState =
+    !snap &&
+    confirmedTotal !== null &&
+    total === confirmedTotal + 1 &&
+    carrier === confirmedCarrier;
 
-    const localPhase =
-      ((visualPhase + offsetStates) % DAY +
-        DAY) % DAY;
+  if (confirmedTotal !== null && total < confirmedTotal) {
+    throw new Error('CORE22 STATE REGRESSION');
+  }
 
-    const localHand = (id, degrees) => {
-      const el = $(id);
-      if (el) {
-        el.style.transform =
-          `rotate(${degrees}deg)`;
-      }
-    };
+  visualFrom = oneState
+    ? boundedVisual(
+        visualFrom, visualTo, visualStarted, now
+      )
+    : total;
 
-    localHand(
-      'localSecondHand',
-      (localPhase % 64) / 64 * 360
-    );
-    localHand(
-      'localMinuteHand',
-      (localPhase % 4096) / 4096 * 360
-    );
-    localHand(
-      'localHourHand',
-      localPhase / DAY * 360
+  visualTo = total;
+  visualStarted = now;
+
+  confirmedTotal = total;
+  confirmedCarrier = carrier;
+
+  day = Number(edge.dayCount);
+  phase = Number(edge.dayPhase17);
+  nodePhase = phase;
+
+  observerAnchorTotal = total;
+  observerEpoch = String(edge.carrier.sourceEpoch);
+  observerReady = true;
+  observerRunning = true;
+  a8VisualObserverReady = true;
+
+  if ($('nodeConn'))
+    $('nodeConn').textContent = 'CORE22 CONNECTED';
+
+  if ($('nodeCal'))
+    $('nodeCal').textContent = 'EUROPA · COMMISSIONING';
+
+  if ($('nodeEpoch'))
+    $('nodeEpoch').textContent = observerEpoch;
+
+  if ($('nodePhysicalEpoch'))
+    $('nodePhysicalEpoch').textContent = observerEpoch;
+
+  if ($('runStatus'))
+    $('runStatus').textContent =
+      'CORE22 · SERVER OWNED · COMMISSIONING ONLY';
+
+  if ($('loadClock')) {
+    $('loadClock').disabled = true;
+    $('loadClock').textContent = 'LIVE CORE22 OBSERVED';
+  }
+
+  renderClock();
+  drawConfirmedPosition(visualFrom);
+
+  return oneState;
+}
+
+function holdCore22(reason) {
+  if (coreEdgeStream) {
+    coreEdgeStream.close();
+    coreEdgeStream = null;
+  }
+
+  observerRunning = false;
+  resetCoreAudioEdge();
+
+  if (confirmedTotal !== null) {
+    visualFrom = confirmedTotal;
+    visualTo = confirmedTotal;
+    drawConfirmedPosition(confirmedTotal);
+  }
+
+  if ($('nodeConn'))
+    $('nodeConn').textContent = 'CORE22 HOLD';
+
+  if ($('runStatus'))
+    $('runStatus').textContent = 'HOLD · ' + reason;
+
+  if ($('loadClock')) {
+    $('loadClock').disabled = false;
+    $('loadClock').textContent = 'RECONNECT CORE22';
+  }
+}
+
+
+function observerFrame() {
+  if (clockLoaded && observerReady &&
+      observerRunning && !document.hidden) {
+    drawConfirmedPosition(
+      boundedVisual(
+        visualFrom,
+        visualTo,
+        visualStarted,
+        performance.now()
+      )
     );
   }
 
@@ -2645,42 +2598,15 @@ async function requestJson(path, options = {}) {
   return payload;
 }
 
-async function pollClock() {
-  if (!clockLoaded || pollBusy) return;
-  pollBusy = true;
+function pollClock() {}
 
-  try {
-    applyClockPayload(await requestJson('/api/core20/clock'));
-  } catch (err) {
-    observerRunning = false;
-
-    if ($('nodeConn')) $('nodeConn').textContent = 'CORE20 DISCONNECTED';
-    if ($('runStatus')) $('runStatus').textContent = `OBSERVER ERROR · ${err.message}`;
-  } finally {
-    pollBusy = false;
-  }
-}
-
-function pollLoop() {
-  if (!clockLoaded) return;
-
-  /*
-   * Health / engineering refresh only.
-   * Core20 SSE edges own civil cadence.
-   */
-  pollClock();
-
-  pollTimer =
-    setTimeout(
-      pollLoop,
-      document.hidden
-        ? 10000
-        : 5000
-    );
-}
+function pollLoop() {}
 
 async function connectToCore() {
-  if (clockLoaded) return;
+  if (clockLoaded) {
+    startCoreEdgeStream();
+    return;
+  }
 
   if ($('loadClock')) {
     $('loadClock').disabled = true;
@@ -2690,19 +2616,19 @@ async function connectToCore() {
 
   if ($('loadClockMsg')) {
     $('loadClockMsg').textContent =
-      'READ ONLY · OBSERVING ALREADY-RUNNING CORE20';
+      'READ ONLY · OBSERVING ALREADY-RUNNING CORE22';
   }
 
   try {
     /*
      * READ ONLY.
      *
-     * Opening this page does not align Core20,
+     * Opening this page does not align Core22,
      * set phase, set pace, inject time or write
      * any clock state.
      */
     const payload =
-      await requestJson('/api/core20/clock');
+      await requestJson('/api/core22/clock');
 
     clockLoaded = true;
     face = 'dec';
@@ -2717,17 +2643,17 @@ async function connectToCore() {
 
     if ($('loadClockTitle')) {
       $('loadClockTitle').textContent =
-        'A8 CLOCK · CORE20 CONNECTED';
+        'A8 CLOCK · CORE22 CONNECTED';
     }
 
     if ($('loadClockNote')) {
       $('loadClockNote').textContent =
-        'Core20 owns clock state. Browser interpolation is visual output only.';
+        'Received Core22 states only. Visual sweep cannot advance the clock.';
     }
 
     if ($('loadClock')) {
       $('loadClock').textContent =
-        'LIVE CORE20 OBSERVED';
+        'LIVE CORE22 OBSERVED';
     }
 
     if ($('loadClockMsg')) {
@@ -2788,7 +2714,7 @@ if ($('tickSound')) {
       () => {
         /*
          * User gesture unlocks speaker rendering only.
-         * Timing remains wholly Core20-edge driven.
+         * Timing remains wholly Core22-edge driven.
          */
         resetCoreAudioScheduler();
 
@@ -2907,32 +2833,17 @@ if ($('off')) {
 
 if ($('loadClock')) $('loadClock').onclick = connectToCore;
 
-document.addEventListener(
-  'visibilitychange',
-  () => {
-    /*
-     * Never carry a queued speaker schedule across mobile
-     * background / foreground transitions.
-     */
-    resetCoreAudioScheduler();
 
-    if (
-      clockLoaded &&
-      !document.hidden
-    ) {
-      /*
-       * Fresh presentation anchor after visibility return.
-       * Core20 supplies the exact coordinate; browser
-       * interpolation resumes only after that anchor.
-       */
-      observerReady = false;
-      observerRunning = false;
-      observerEpoch = null;
+document.addEventListener('visibilitychange', () => {
+  if (!clockLoaded) return;
 
-      pollClock();
-    }
+  if (document.hidden) {
+    holdCore22('BACKGROUND · OBSERVATION PAUSED');
+  } else {
+    startCoreEdgeStream();
   }
-);
+});
+
 
 window.addEventListener('pagehide', () => {
   if (pollTimer !== null) {
@@ -3046,14 +2957,14 @@ renderClock();
       if (role) {
         role.textContent =
           active
-            ? 'SELECTED · AUTHORITY'
+            ? 'SELECTED · COMMISSIONING RULER'
             : 'STBY · WITNESS';
       }
     }
 
     if (status) {
       status.textContent =
-        'LIVE NATURAL AUTHORITY · ' +
+        'CORE22 COMMISSIONING RULER · ' +
         selected +
         ' · READ ONLY';
     }
@@ -3063,7 +2974,7 @@ renderClock();
     try {
       const response =
         await fetch(
-          '/api/jovian-ruler',
+          '/api/core22/clock',
           { cache: 'no-store' }
         );
 
@@ -3076,7 +2987,12 @@ renderClock();
       const state =
         await response.json();
 
-      renderState(state);
+      renderState({
+        authority: {
+          selectedBody:
+            state.clock?.naturalAuthority?.body
+        }
+      });
     } catch (_) {
       renderUnavailable();
     }
@@ -3088,6 +3004,28 @@ renderClock();
     refresh,
     2000
   );
+})();
+
+(() => {
+  const banner = document.createElement('div');
+
+  banner.style.cssText =
+    'background:#513c19;color:#fff4ce;padding:12px;' +
+    'text-align:center;font-weight:700';
+
+  banner.textContent =
+    'CORE22 · EUROPA · PRIVATE COMMISSIONING PREVIEW' +
+    ' · NO PRODUCTION AUTHORITY';
+
+  const install = () => document.body.prepend(banner);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener(
+      'DOMContentLoaded', install, {once:true}
+    );
+  } else {
+    install();
+  }
 })();
 </script>
 

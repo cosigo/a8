@@ -1,0 +1,14 @@
+[Unit]
+Description=A8 Core21 Core22 External UTC Evidence Recorder
+
+[Service]
+Type=oneshot
+User=greg
+Group=greg
+Environment=HOME=/home/greg
+ExecStart=/usr/bin/python3 /usr/local/sbin/a8-successor-recorder-v1.py sample
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/greg/.local/state/a8-successor-witness
+TimeoutStartSec=20s

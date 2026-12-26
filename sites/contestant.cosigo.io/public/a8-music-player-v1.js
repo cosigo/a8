@@ -638,9 +638,10 @@
 
 
     async connectCore() {
+      this.coreReady = false;
       const response =
         await fetch(
-          '/api/core20/clock',
+          '/api/core21/clock',
           {
             cache:
               'no-store'
@@ -657,10 +658,20 @@
       if (
         !response.ok ||
         !payload ||
-        payload.ok === false
+        !(
+        payload?.ok === true &&
+        payload?.clock?.schema === 'A8-CORE21-CONSUMER-CLOCK-V1' &&
+        payload.clock.consumerAuthority === 'NONE' &&
+        payload.clock.naturalAuthority?.body === 'GANYMEDE' &&
+        String(payload.clock.naturalAuthority?.recurrenceRaw) === '18866420' &&
+        payload.clock.carrier?.bank === 'C/D' &&
+        payload.clock.carrier?.coordinate === 'CD_DISCIPLINED_RAW' &&
+        /^\d+$/.test(String(payload.clock.dayPhase17)) &&
+        BigInt(payload.clock.dayPhase17) < 131072n
+    )
       ) {
         throw new Error(
-          'CORE20 CLOCK CONNECTION FAILED'
+          'CORE21 CLOCK CONNECTION FAILED'
         );
       }
 
@@ -957,7 +968,7 @@
         !this.coreReady
       ) {
         throw new Error(
-          'CONNECT TO CORE20 BEFORE PREVIEW'
+          'CONNECT TO CORE21 BEFORE PREVIEW'
         );
       }
 

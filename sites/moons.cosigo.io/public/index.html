@@ -368,7 +368,7 @@ body{
 <style id="a8-moons-glass-cards-final">
   /*
    * MOONS · GLASS PRESENTATION
-   * Visual only. No Core20/Jovian authority changes.
+   * Visual only. No Core21/Jovian authority changes.
    */
 
   /* Main page cards */
@@ -435,8 +435,41 @@ body{
   <link rel="icon" type="image/png" sizes="16x16" href="https://cosigo.io/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="https://cosigo.io/apple-touch-icon.png">
   <!-- COSIGO-CANONICAL-FAVICON-END -->
+
+<style id="a8-core21-stopwatch-contrast">
+#a8-sw-start,
+#a8-sw-stop,
+#a8-sw-reset {
+    background: #f5f1e8 !important;
+    color: #171717 !important;
+    font-weight: 700;
+    border: 1px solid #a89b80;
+    opacity: 1 !important;
+}
+#a8-sw-start:hover:not(:disabled),
+#a8-sw-stop:hover:not(:disabled),
+#a8-sw-reset:hover:not(:disabled) {
+    background: #e2d5b6 !important;
+}
+#a8-sw-start:disabled,
+#a8-sw-stop:disabled,
+#a8-sw-reset:disabled {
+    background: #d5d5d5 !important;
+    color: #595959 !important;
+    cursor: not-allowed;
+}
+</style>
+
 </head>
 <body>
+<div style="padding:10px;text-align:center;
+background:#30271b;color:#f4d893;
+border-bottom:1px solid #886f43">
+CORE21 · GANYMEDE · PRIVATE PREVIEW
+ · ABSOLUTE SKY PHASE UNQUALIFIED
+ · NO PRODUCTION AUTHORITY
+</div>
+
 <nav id="a8-topside-coherence-02"
      class="cosigo-global-nav"
      aria-label="A8 Time Lab navigation">
@@ -488,7 +521,7 @@ body{
   <div class="speed-warning" id="viewModeBanner">
     SKY NOW · LIVE A8 PREDICTION
     <small id="viewModeDetail">
-      1× is anchored to fresh Core20 natural-model RAW.
+      1× is anchored to fresh Core21 natural-model RAW.
       Any other viewing rate is simulation and is not the current sky.
     </small>
   </div>
@@ -526,11 +559,11 @@ body{
   </div>
   <p id="a8-sw-status" class="small">Ready</p>
   <p id="a8-sw-independence" class="small">
-    Stopwatch reads Core20 elapsed time.
-    Changing moon viewing speed does not change the stopwatch’s rate. Stopwatch is an independent Core20 state-edge witness.
+    Stopwatch reads Core21 elapsed time.
+    Changing moon viewing speed does not change the stopwatch’s rate. Stopwatch is an independent Core21 state-edge witness.
   </p>
   <p class="small">
-    Elapsed time from Core20 state-edge coordinates, not moon animation phase.
+    Elapsed time from Core21 state-edge coordinates, not moon animation phase.
     Whole A8 seconds shown. Human selection of the visual tangent
     and button timing limit comparison precision.
   </p>
@@ -569,7 +602,7 @@ body{
   </ul>
 
   <p>
-    <b>1× is special:</b> it follows fresh Core20 natural-model RAW
+    <b>1× is special:</b> it follows fresh Core21 natural-model RAW
     and represents A8's current SKY NOW prediction.
     Selecting any other rate detaches the display from the current sky
     and enters simulation.
@@ -577,7 +610,7 @@ body{
 
   <p>
     Returning to 1× discards the simulated position and fetches
-    a fresh Core20 natural-model snapshot before SKY NOW resumes.
+    a fresh Core21 natural-model snapshot before SKY NOW resumes.
   </p>
 </section>
 
@@ -618,20 +651,20 @@ body{
     </div>
 
     <div class="read">
-      <div class="k">Core20 civil substate</div>
+      <div class="k">Core21 civil substate</div>
       <div id="civilSubstate" class="v">—</div>
     </div>
   </div>
 
   <p class="small">
     At 1× the four moon positions are anchored to the current
-    Core20 natural-model RAW. Browser interpolation only smooths
+    Core21 natural-model RAW. Browser interpolation only smooths
     movement between snapshots. Simulation rates never write to,
-    discipline, or retune the physical source or Core20.
+    discipline, or retune the physical source or Core21.
   </p>
 </section>
 <section class="panel">
-  <h2>Core20 comparison telemetry</h2>
+  <h2>Core21 comparison telemetry</h2>
 
   <div class="reads">
     <div class="read">
@@ -640,7 +673,7 @@ body{
     </div>
 
     <div class="read">
-      <div class="k">Core20 source epoch</div>
+      <div class="k">C/D run ID / segment</div>
       <div id="sourceEpoch" class="v">—</div>
     </div>
 
@@ -675,14 +708,14 @@ body{
 
 <section class="panel">
   <div id="pageStatus" class="status warn">
-    CONNECTING · CORE20 NATURAL MODEL
+    CONNECTING · CORE21 NATURAL MODEL
   </div>
 
   <h1>Four-moon predictive observer</h1>
 
   <p>
     Io, Europa, Ganymede and Callisto are projected from sealed
-    Jupiter-relative Epoch-5 model driven by the live Core20 natural-model coordinate; the physical carrier is diagnostic.
+    Jupiter-relative Epoch-5 model driven by the live Core21 natural-model coordinate; the physical carrier is diagnostic.
     <b>1× SKY NOW</b> is the current A8 prediction.
     Every other viewing rate is simulation.
   </p>
@@ -690,7 +723,7 @@ body{
   <div class="legend small">
     <span class="swatch">
       <span class="status good">SKY NOW</span>
-      current Core20 natural-model anchor
+      current Core21 natural-model anchor
     </span>
 
     <span class="swatch">
@@ -725,8 +758,7 @@ body{
 <script>
 'use strict';
 
-const MODEL_URL =
-  '/assets/a8-moons-continuous-v2.json';
+const MODEL_URL='/assets/core21-natural-model.json';
 
 const HANDOFF_URL =
   '/assets/a8-moons-active-handoff-v1.json';
@@ -1522,6 +1554,16 @@ function renderMoon(m, raw){
    */
   const pos=nativeAtRaw(m,raw);
 
+  // Live X/Y comes from the confirmed Core21 sample.
+  // Existing phase, wheel and simulation geometry remain intact.
+  if(state.rate===1 && core21Latest){
+    const lane=core21Latest.jovian.lanes[m.name.toUpperCase()];
+    if(lane){
+      pos.x=Number(lane.xA8);
+      pos.y=Number(lane.yA8);
+    }
+  }
+
   /*
    * The recurrent source RAW is the same natural
    * orbital point in the sealed coordinate recording.
@@ -1584,7 +1626,7 @@ function renderMoon(m, raw){
    * orbital phase that drives the cartoon position.
    *
    * It does NOT modify fullOrbit, recurrenceRaw, RAW pace,
-   * physical source, Core20, or the A8 clock frequency.
+   * physical source, Core21, or the A8 clock frequency.
    */
   const frontLeg =
     mod(phase,512) < 256;
@@ -1886,12 +1928,12 @@ function setModeText(){
 
   $('viewModeDetail').textContent =
     live
-      ? '1× uses Core20 natural-model coordinates. Physical carrier RAW is diagnostic only. Other viewing rates are simulation.'
+      ? '1× uses Core21 sealed natural-model coordinates. Physical carrier RAW is diagnostic only. Other viewing rates are simulation.'
       : 'This display is detached from current sky position. Return to 1× to resume the natural coordinate.';
 
   $('anchorPolicy').textContent =
     live
-      ? 'CORE20 NATURAL RAW · SKY NOW'
+      ? 'CORE21 NATURAL RAW · GANYMEDE'
       : 'SIMULATION DETACHED';
 
   $('a8-native-selected-rate').textContent =
@@ -1908,7 +1950,7 @@ function setModeText(){
 
   $('a8-native-period-equation').textContent =
     live
-      ? '1× uses the continuous Core20 natural-model progression.'
+      ? '1× uses the confirmed Core21 natural-model progression.'
       : `${fmt(state.ganymedeFull,3)} ÷ ${fmt(state.rate,0)} = ` +
         `${fmt(state.ganymedeFull / state.rate,3)} RAW per displayed Ganymede orbit.`;
 
@@ -1927,48 +1969,118 @@ function setModeText(){
 
 // A8 SKY POSITION LOOKUP ONLY · NOT EARTH CLOCK PHASE
 // Forward whole-RAW coordinate calibration; reversible.
-const SKY_WHEEL_ADVANCE_RAW=336439;
+
+let core21Latest = null;
+let core21Request = null;
+
+const CORE21_PERIODS = Object.freeze({
+  IO:4650745,
+  EUROPA:9344598,
+  GANYMEDE:18866420,
+  CALLISTO:44245909
+});
+
+const CORE21_DAY_RAW = "17662037151309123889181355644928/6725008425933313745451187";
+
+function c21Fraction(q){
+  const n=Number(q.numerator);
+  const d=Number(q.denominator);
+  const x=n/d;
+  if(!Number.isFinite(x) || d<=0)
+    throw new Error('Invalid Core21 fraction');
+  return x;
+}
 
 async function refreshPhysical(){
-  // The existing Core20 natural-model RAW drives all four moon positions.
-  // Arduino RAW and SOURCE_EPOCH are diagnostic, never orbital authority.
-  const response=await fetchJSON('/api/core20/clock');
-  const clock=response.clock || response;
-  const raw=Number(clock.currentClockRawPulse)+SKY_WHEEL_ADVANCE_RAW;
-  const domain=String(clock.clockRawDomain || '');
-  if (
-    clock.status !== 'CORE20_CLOCK_RUNNING' ||
-    domain !== 'EUROPA_NATURAL_MODEL_RAW' ||
-    !Number.isSafeInteger(raw) || raw < 0
-  ) throw new Error('Core20 natural moon coordinate unavailable');
+  if(core21Request) return core21Request;
 
-  const previous=state.naturalRaw;
-  if (previous != null && raw < previous)
-    throw new Error('Core20 natural coordinate moved backward');
+  core21Request=(async ()=>{
+    const p=await fetchJSON('/api/core21/jovian');
 
-  if (state.rate !== 1 && state.simRaw != null && previous != null)
-    state.simRaw += (raw-previous)*state.rate;
-  state.naturalRaw=raw;
-  captureA8HourReference(clock,raw);
+    const c=p.clock;
+    const j=p.jovian;
+    const b=p.authorityBoundary;
 
-  // Read-only carrier display. Failure here must not hide Jupiter's moons.
-  try {
-    const p=await fetchJSON('/api/pulse-box/snapshot');
-    if (p.STATUS === 'ACTIVE' && Number.isSafeInteger(Number(p.RAW_COUNT))){
-      state.physicalRaw=Number(p.RAW_COUNT);
-      state.physicalSequence=Number(p.REPORT_SEQUENCE);
-      state.livePhysicalSourceEpoch=String(p.SOURCE_EPOCH);
-      $('edgeStatus').textContent=p.STATUS;
-      $('edgeStatus').className='v good';
-      $('edgeSequence').textContent=Number(p.REPORT_SEQUENCE).toLocaleString();
-      $('edgeRaw').textContent=Number(p.RAW_COUNT).toLocaleString();
-      $('edgeRole').textContent='READ ONLY';
-      $('a8-native-source-epoch').textContent=
-        `${state.sourceEpoch} MODEL · ${state.livePhysicalSourceEpoch} CARRIER (DIAGNOSTIC)`;
+    if(
+      p.ok!==true ||
+      p.schema!=='A8-CORE21-CONSUMER-JOVIAN-V1' ||
+      c.status!=='CORE21_GANYMEDE_CLOCK_RUNNING_CALCULATION' ||
+      c.naturalAuthority.body!=='GANYMEDE' ||
+      c.naturalAuthority.recurrenceRaw!=='18866420' ||
+      c.clockAuthority!=='GANYMEDE' ||
+      c.consumerAuthority!=='NONE' ||
+      c.carrier.bank!=='C/D' ||
+      c.carrier.coordinate!=='CD_DISCIPLINED_RAW' ||
+      b.core!=='CORE21' ||
+      j.status!=='PROJECTING' ||
+      j.scale!=='1/1' ||
+      b.productionAuthority!=='NONE' ||
+      b.additionalOscillatorCompensation!=='1/1' ||
+      String(j.reportSequence)!==
+        String(c.carrier.reportSequence) ||
+      j.modelSha256!==
+        '23f807e98a41e69192d609839b5a1504000e58907383adc6a90c4891757f09b6'
+    ){
+      throw new Error('Core21 consumer contract mismatch');
     }
-  } catch (e) { console.warn('Physical carrier diagnostic unavailable',e); }
-  return clock;
+
+    for(const [body,period] of Object.entries(CORE21_PERIODS)){
+      const lane=j.lanes[body];
+      if(!lane || Number(lane.recurrenceRaw)!==period ||
+         !Number.isFinite(Number(lane.xA8)) ||
+         !Number.isFinite(Number(lane.yA8))){
+        throw new Error(body+' natural coordinate mismatch');
+      }
+    }
+
+    const raw=c21Fraction(j.modelRawExact);
+    const previous=state.naturalRaw;
+
+    if(previous!=null && raw<previous)
+      throw new Error('Core21 natural coordinate regression');
+
+    if(state.rate!==1 &&
+       state.simRaw!=null &&
+       previous!=null){
+      state.simRaw+=(raw-previous)*state.rate;
+    }
+
+    core21Latest=p;
+    state.naturalRaw=raw;
+
+    captureA8HourReference({
+      ...c,
+      naturalRawPerSunReturn:CORE21_DAY_RAW
+    },raw);
+
+    state.livePhysicalSourceEpoch=
+      String(c.carrier.runId)+':'+String(c.carrier.segment);
+    state.physicalSequence=Number(c.carrier.reportSequence);
+
+    $('edgeStatus').textContent='C/D DISCIPLINED';
+    $('edgeStatus').className='v good';
+    $('edgeSequence').textContent=String(c.carrier.reportSequence);
+
+    // Do not misrepresent disciplined RAW as physical RAW.
+    $('edgeRaw').textContent='—';
+    $('edgeRole').textContent='READ ONLY · CORE21';
+
+    if(state.ready && state.rate===1){
+      $('pageStatus').textContent=
+        'CORE21 · LIVE NATIVE PROJECTION';
+      $('pageStatus').className='status good';
+    }
+
+    return c;
+  })();
+
+  try{
+    return await core21Request;
+  }finally{
+    core21Request=null;
+  }
 }
+
 
 async function reanchorSkyNow(reason='USER'){
   $('pageStatus').textContent =
@@ -2041,55 +2153,30 @@ function parseFraction(value){
   };
 }
 
+
 async function refreshComparison(){
-  try{
-    const [jp,cp] =
-      await Promise.all([
-        fetchJSON('/api/hardware/jovian-timekeeper'),
-        fetchJSON('/api/core20/clock')
-      ]);
+  if(!core21Latest) return;
 
-    const tk = jp?.timekeeper;
-    const jov = jp?.jovian;
-    const clk = cp?.clock;
+  const {clock:c,jovian:j}=core21Latest;
 
-    $('jStatus').textContent =
-      jov?.status || '—';
+  $('jStatus').textContent=j.status;
+  $('sourceEpoch').textContent=
+    String(c.carrier.runId)+':'+String(c.carrier.segment);
+  $('rulerRaw').textContent='18,866,420';
+  $('lockRaw').textContent='—';
+  $('qualification').textContent=
+    j.absoluteMoonPhaseQualified===true
+      ? 'ABSOLUTE PHASE QUALIFIED'
+      : 'PROJECTION · ABSOLUTE PHASE UNQUALIFIED';
+  $('mode').textContent='GANYMEDE · NATIVE PROJECTION';
 
-    $('sourceEpoch').textContent =
-      tk?.sourceEpoch != null
-        ? String(tk.sourceEpoch)
-        : '—';
-
-    $('rulerRaw').textContent =
-      Number.isFinite(Number(tk?.lockedRulerRawPer512))
-        ? Number(tk.lockedRulerRawPer512).toLocaleString()
-        : '—';
-
-    $('lockRaw').textContent =
-      Number.isFinite(Number(tk?.lockRawPulse))
-        ? Number(tk.lockRawPulse).toLocaleString()
-        : '—';
-
-    $('qualification').textContent =
-      jov?.comparator?.reason || '—';
-
-    $('mode').textContent =
-      tk?.mode || jov?.mode || '—';
-
-    if (clk?.exactSubstate){
-      $('civilSubstate').textContent =
-        `${clk.exactSubstate.numerator}/` +
-        `${clk.exactSubstate.denominator}`;
-    }
-
-  } catch(err){
-    console.warn(
-      'Core20 comparison telemetry unavailable',
-      err
-    );
+  if(c.exactSubstate){
+    $('civilSubstate').textContent=
+      c.exactSubstate.numerator+'/'+
+      c.exactSubstate.denominator;
   }
 }
+
 
 function renderStopwatch(total){
   let whole;
@@ -2134,7 +2221,7 @@ function renderStopwatch(total){
  * same-epoch absolute totalState recovers the observation.
  */
 function stopwatchTransportLost(
-  message='WAITING · Core20 state witness'
+  message='WAITING · Core21 state witness'
 ){
   stopwatch.connected=false;
 
@@ -2175,14 +2262,24 @@ function processStopwatchEdge(edge){
   if (
     !edge ||
     edge.schema !==
-      'A8-CORE20-CLOCK-EDGE-V1' ||
-    edge.browserTimingAuthority !== false
+      'A8-CORE21-CLOCK-EDGE-V1' ||
+    edge.clockAuthority !== 'GANYMEDE' ||
+    String(edge.naturalRecurrenceRaw) !== '18866420' ||
+    edge.normalization !== 'NONE' ||
+    edge.browserTimingAuthority !== false ||
+    edge.usesHostTimeForPace !== false ||
+    edge.usesUTCForPace !== false ||
+    edge.definingPathTouched !== false ||
+    typeof edge.runId !== 'string' ||
+    !edge.runId ||
+    !Number.isSafeInteger(Number(edge.carrierSegment))
   ){
     return;
   }
 
   const epoch =
-    String(edge.sourceEpoch);
+    String(edge.runId)+
+    ':'+String(edge.carrierSegment);
 
   const sequence =
     Number(edge.sequence);
@@ -2202,10 +2299,25 @@ function processStopwatchEdge(edge){
   const totalState =
     BigInt(totalText);
 
+  const dayText=String(edge.dayCount ?? '');
+  const phaseText=String(edge.dayPhase17 ?? '');
+
+  if(!/^[0-9]+$/.test(dayText) ||
+     !/^[0-9]+$/.test(phaseText)){
+    return;
+  }
+
+  const phase=BigInt(phaseText);
+
+  if(phase>=131072n ||
+     BigInt(dayText)*131072n+phase!==totalState){
+    return;
+  }
+
   let runningEpochReset=false;
 
   /*
-   * A real Core20 source-epoch transition is a genuine
+   * A real Core21 source-epoch transition is a genuine
    * continuity boundary.
    *
    * If an observation is RUNNING, kill/reset it.
@@ -2230,7 +2342,7 @@ function processStopwatchEdge(edge){
       renderStopwatch(0n);
 
       $('a8-sw-status').textContent =
-        'RESET · Core20 source epoch changed';
+        'RESET · Core21 carrier continuity changed';
 
       runningEpochReset=true;
     }
@@ -2260,7 +2372,7 @@ function processStopwatchEdge(edge){
       stopwatch.latestTotalState
   ){
     stopwatchHardFail(
-      'ERROR · Core20 state coordinate regressed'
+      'ERROR · Core21 state coordinate regressed'
     );
 
     return;
@@ -2296,7 +2408,7 @@ function processStopwatchEdge(edge){
     $('a8-sw-stop').disabled=false;
 
     $('a8-sw-status').textContent =
-      'Running · independent Core20 state witness';
+      'Running · Core21 native state witness';
 
     renderStopwatch(
       elapsed
@@ -2310,11 +2422,11 @@ function processStopwatchEdge(edge){
 
   /*
    * Do not erase a completed STOP result merely because
-   * another Core20 edge arrives.
+   * another Core21 edge arrives.
    */
   if (stopwatch.mode === 'STOPPED'){
     $('a8-sw-status').textContent =
-      'Stopped · independent Core20 state witness';
+      'Stopped · Core21 native state witness';
 
     return;
   }
@@ -2326,7 +2438,7 @@ function processStopwatchEdge(edge){
   stopwatch.mode='READY';
 
   $('a8-sw-status').textContent =
-    'Ready · independent Core20 state witness';
+    'Ready · Core21 native state witness';
 }
 
 
@@ -2349,13 +2461,13 @@ function startStopwatchEdgeStream(){
   $('a8-sw-stop').disabled=true;
 
   $('a8-sw-status').textContent =
-    'CONNECTING · independent Core20 state witness';
+    'CONNECTING · Core21 native state witness';
 
   renderStopwatch(0n);
 
   stopwatchEdgeStream =
     new EventSource(
-      '/api/core20/edges'
+      '/api/core21/edges'
     );
 
   stopwatchEdgeStream.addEventListener(
@@ -2370,11 +2482,33 @@ function startStopwatchEdgeStream(){
       } catch(_){
         /*
          * Malformed witness transport cannot affect
-         * Core20 or Jovian geometry.
+         * Core21 or Jovian geometry.
          */
       }
     }
   );
+
+
+  stopwatchEdgeStream.addEventListener('ready',event=>{
+    try{
+      const p=JSON.parse(event.data);
+      if(p.schema!=='A8-CORE21-CLOCK-EDGE-STREAM-V1' ||
+         p.authority!=='CORE21_GANYMEDE_DAY_PHASE17' ||
+         p.browserTimingAuthority!==false ||
+         p.usesHostTimeForPace!==false ||
+         p.usesUTCForPace!==false){
+        throw new Error('INVALID CORE21 READY');
+      }
+      // READY carries no native state.
+      // Wait for the first confirmed a8-edge event.
+    }catch(_){
+      stopwatchTransportLost('INVALID CORE21 WITNESS');
+    }
+  });
+
+  stopwatchEdgeStream.addEventListener('hold',()=>{
+    stopwatchTransportLost('HOLD · CORE21 PAUSED');
+  });
 
   stopwatchEdgeStream.onerror =
     ()=>{
@@ -2389,7 +2523,7 @@ function startStopwatch(){
     stopwatch.latestTotalState === null
   ){
     $('a8-sw-status').textContent =
-      'START WAIT · awaiting Core20 state edge';
+      'START WAIT · awaiting Core21 state edge';
 
     return;
   }
@@ -2405,7 +2539,7 @@ function startStopwatch(){
   $('a8-sw-stop').disabled=false;
 
   $('a8-sw-status').textContent =
-    'Running · independent Core20 state witness';
+    'Running · Core21 native state witness';
 
   renderStopwatch(0n);
 }
@@ -2446,7 +2580,7 @@ function stopStopwatch(){
   $('a8-sw-stop').disabled=true;
 
   $('a8-sw-status').textContent =
-    'Stopped · independent Core20 state witness';
+    'Stopped · Core21 native state witness';
 
   renderStopwatch(
     stopwatch.stoppedTotal
@@ -2471,8 +2605,8 @@ function resetStopwatch(){
 
   $('a8-sw-status').textContent =
     stopwatch.connected
-      ? 'Ready · independent Core20 state witness'
-      : 'WAITING · Core20 state witness';
+      ? 'Ready · Core21 native state witness'
+      : 'WAITING · Core21 state witness';
 
   renderStopwatch(0n);
 }

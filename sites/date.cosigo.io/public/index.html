@@ -1907,7 +1907,7 @@
 
 <div class="a8-calendar-tools" aria-label="Calendar escape, print and Core21 identity">
   <a class="a8-calendar-home" href="https://cosigo.io/">COSIGO HOME</a>
-  <a href="https://calendar.cosigo.io/">CORE20 CALENDAR</a>
+  <a href="https://calendar.cosigo.io/">CORE22 CALENDAR</a>
   <button type="button" onclick="a8PrintCurrentCalendar()">PRINT</button>
 
   <div class="date-core21-ribbon">
@@ -2509,7 +2509,7 @@
   <div class="a8-calendar-footer-escape">
     <a href="https://cosigo.io/">HTTPS://COSIGO.IO</a>
     <span>·</span>
-    <a href="https://calendar.cosigo.io/">CORE20 CALENDAR</a>
+    <a href="https://calendar.cosigo.io/">CORE22 CALENDAR</a>
     <span>·</span>
     <button type="button" onclick="a8PrintCurrentCalendar()">PRINT CALENDAR</button>
   </div>
@@ -2572,7 +2572,7 @@
    * -------------------------
    * Inputs:
    *   /api/core21/calendar   → REQUIRED server-owned native integer YEAR DAY
-   *   /api/annual-frame      → OPTIONAL live A8 Annual Frame orbital position
+   *   Orbital precision     → awaits independent Core21 qualification
    *
    * YEAR DAY is anchored separately from orbital angle. After the native anchor
    * is locked, only Core21 integer dayCount advances the date.
@@ -3819,7 +3819,7 @@
        */
       const [angleResult,runtimeResult]=
         await Promise.allSettled([
-          api('/api/annual-frame'),
+          Promise.resolve(null),
           api('/api/core21/runtime')
         ]);
 

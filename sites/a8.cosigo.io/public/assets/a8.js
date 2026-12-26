@@ -48,122 +48,144 @@
   const oct2 = n => n.toString (8).padStart (2, '0');
   const gcd = (a, b) => (b ? gcd (b, a % b) : a);
 
-  function applyCore20Snapshot (payload) {
-    const clock = payload?.clock;
 
-    if (
-      !clock ||
-      clock.schema !== 'A8-CORE20-SERVER-CLOCK-V1'
-    ) {
-      throw new Error ('INVALID CORE20 CLOCK SNAPSHOT');
-    }
+  let nativePoint = null;
+  let nativeTimeout = null;
+  let nativeRevision = 0;
 
-    const running =
-      clock.status === 'CORE20_CLOCK_RUNNING';
-
-    const phase17 =
-      Number (clock.dayPhase17 || 0);
-
-    const numerator =
-      Number (clock.exactSubstate?.numerator || 0);
-
-    const denominator =
-      Number (clock.exactSubstate?.denominator || 1);
-
-    /*
-     * Normalize only the clock-coordinate portion needed by the
-     * existing smooth presentation observer.
-     *
-     * Core20 remains authoritative.
-     */
-    const normalized = {
-      running,
-      sourceEpoch: String (clock.sourceEpoch ?? ''),
-      clock: {
-        phase17,
-        paceFractionNumerator: numerator,
-        paceFractionDenominator: denominator,
-      },
-    };
-
-    state.core = normalized;
-    state.coreConnected = true;
-    state.running = running;
-
-    reanchorObserver (normalized, true);
-
-    $('clockStatus').textContent =
-      running
-        ? 'LIVE CORE20 · RUNNING'
-        : 'CORE20 · NOT RUNNING';
-
-    $('systemDot').className =
-      running
-        ? 'status-dot running'
-        : 'status-dot stopped';
-
-    const pulseOwner =
-      clock.runtime?.pulseGeneratorOwner || 'CORE20';
-
-    $('coreSource').textContent =
-      pulseOwner === 'NODE_SERVER'
-        ? 'CORE20 · NODE SERVER'
-        : String (pulseOwner);
-
-    $('jovianRecovery').textContent =
-      running
-        ? 'RECOVERED · CORE20'
-        : 'CORE20 · NOT RUNNING';
-
-    const authority =
-      String (clock.clockAuthority || '');
-
-    $('coreAuthority').textContent =
-      authority === 'RECOVERED_JOVIAN_MINTAKA_SOL_SUN_RETURN'
-        ? 'JOVIAN → MINTAKA → SOL → SUN RETURN'
-        : (authority || '—');
+  function stopCore22(reason) {
+    const held = currentCorePhase();
+    nativeRevision++;
+    clearTimeout(nativeTimeout);
+    nativePoint = null;
+    state.coreConnected = false;
+    state.running = false;
+    state.observerAnchorPhase = held;
+    state.observerRunning = false;
+    resetTickSchedule();
+    $('clockStatus').textContent = reason;
+    $('systemDot').className = 'status-dot stopped';
   }
 
-  function applyCore20Edge (edge) {
+  function normalizeCore22(c, substate) {
+    const carrier = c.carrier;
+    const day = BigInt(c.dayCount);
+    const phase = BigInt(c.dayPhase17);
+
     if (
-      !edge ||
-      edge.schema !== 'A8-CORE20-CLOCK-EDGE-V1'
-    ) {
-      return;
+      day < 0n || phase < 0n || phase >= 131072n ||
+      carrier.bank !== 'A/B' ||
+      carrier.coordinate !== 'AB_DISCIPLINED_RAW' ||
+      !/^\d+$/.test(String(carrier.sourceEpoch)) ||
+      !/^\d+$/.test(String(carrier.segment))
+    ) throw Error('INVALID CORE22 COORDINATE');
+
+    const n = BigInt(substate.numerator);
+    const d = BigInt(substate.denominator);
+    if (d <= 0n || n < 0n || n >= d)
+      throw Error('INVALID CORE22 SUBSTATE');
+
+    return {
+      total: day * 131072n + phase,
+      running: false,
+      sourceEpoch: `${carrier.sourceEpoch}:${carrier.segment}`,
+      clock: {
+        phase17: Number(phase),
+        paceFractionNumerator: Number(n),
+        paceFractionDenominator: Number(d)
+      }
+    };
+  }
+
+  function acceptCore22(point, edge) {
+    const same = nativePoint &&
+      nativePoint.sourceEpoch === point.sourceEpoch;
+
+    if (same && point.total < nativePoint.total) return;
+
+    if (same && point.total === nativePoint.total) return;
+
+    const advancing = Boolean(
+      same && edge && point.total > nativePoint.total
+    );
+
+    point.running = advancing ||
+      Boolean(same && state.running);
+
+    const force = !same || !state.running;
+
+    nativePoint = point;
+    nativeRevision++;
+    state.core = point;
+    state.coreConnected = true;
+    state.running = point.running;
+
+    reanchorObserver(point, force);
+
+    $('clockStatus').textContent = point.running
+      ? 'LIVE CORE22 · PROJECTING'
+      : 'CORE22 · WAITING FOR NATIVE ADVANCE';
+
+    $('systemDot').className = point.running
+      ? 'status-dot running'
+      : 'status-dot stopped';
+
+    $('coreSource').textContent = 'CORE22 · A/B';
+    $('jovianRecovery').textContent = 'EUROPA · 9344598';
+    $('coreAuthority').textContent =
+      'EUROPA NATURAL RULER · COMMISSIONING';
+
+    clearTimeout(nativeTimeout);
+    nativeTimeout = setTimeout(() => {
+      stopCore22('CORE22 · NATIVE TRANSPORT HELD');
+    }, 6000);
+  }
+
+  function applyCore22Snapshot(payload) {
+    const c = payload.clock;
+    const b = payload.authorityBoundary;
+
+    if (
+      payload.ok !== true ||
+      c.schema !== 'A8-CORE22-CONSUMER-CLOCK-V1' ||
+      c.status !== 'CORE22_EUROPA_COMMISSIONING' ||
+      c.naturalAuthority.body !== 'EUROPA' ||
+      c.naturalAuthority.recurrenceRaw !== '9344598' ||
+      c.clockAuthority !== 'NONE' ||
+      c.consumerAuthority !== 'NONE' ||
+      b.productionAuthority !== 'NONE' ||
+      b.usesUTCForPace !== false ||
+      b.usesHostTimeForPace !== false
+    ) throw Error('CORE22 SNAPSHOT BOUNDARY');
+
+    acceptCore22(
+      normalizeCore22(c, c.exactSubstate),
+      false
+    );
+  }
+
+  function applyCore22Edge(edge, ready = false) {
+    if (
+      edge.schema !== 'A8-CORE22-CLOCK-EDGE-V1' ||
+      edge.authority !== 'NONE' ||
+      edge.consumerAuthority !== 'NONE' ||
+      edge.qualification !== 'COMMISSIONING_ONLY'
+    ) throw Error('CORE22 EDGE BOUNDARY');
+
+    const point = normalizeCore22(
+      edge, {numerator:'0', denominator:'1'}
+    );
+
+    if (point.total !== BigInt(edge.totalState))
+      throw Error('CORE22 TOTAL STATE MISMATCH');
+
+    if (!ready && nativePoint &&
+        nativePoint.sourceEpoch === point.sourceEpoch &&
+        point.total > nativePoint.total + 1n) {
+      stopCore22('CORE22 · EDGE GAP · REACQUIRING');
     }
 
-    const normalized = {
-      running: true,
-      sourceEpoch: String (
-        edge.sourceEpoch ??
-        state.observerEpoch ??
-        ''
-      ),
-      clock: {
-        phase17: Number (edge.dayPhase17 || 0),
-        paceFractionNumerator: 0,
-        paceFractionDenominator: 1,
-      },
-    };
-
-    state.core = normalized;
-    state.coreConnected = true;
-    state.running = true;
-
-    /*
-     * Core20 edge evidence is authoritative server state.
-     *
-     * UNIVERSAL DISPLAY-OBSERVER RULE:
-     * ordinary edge arrival is never a phase-comparison instant
-     * and therefore never hard-snaps visible presentation.
-     */
-    reanchorObserver (normalized);
-
-    $('clockStatus').textContent =
-      'LIVE CORE20 · RUNNING';
-
-    $('systemDot').className =
-      'status-dot running';
+    acceptCore22(point, !ready);
   }
 
   function wrapPhase (phase) {
@@ -228,7 +250,7 @@
     /*
      * UNIVERSAL DISPLAY-OBSERVER RULE:
      *
-     * Ordinary Core20 packet / SSE arrival refreshes evidence only.
+     * Ordinary Core22 packet / SSE arrival refreshes evidence only.
      * Arrival time is never a phase-comparison instant and therefore
      * never moves the visible clock anchor.
      *
@@ -240,78 +262,66 @@
     state.observerRunning = nextRunning;
   }
 
-  function refreshCoreSnapshot () {
-    return fetch (
-      '/api/core20/clock',
-      {
+
+  async function refreshCoreSnapshot() {
+    const revision = nativeRevision;
+
+    try {
+      const r = await fetch('/api/core22/clock', {
         cache: 'no-store'
-      }
-    )
-      .then (r => {
-        if (!r.ok) {
-          throw new Error (`HTTP ${r.status}`);
-        }
-
-        return r.json ();
-      })
-      .then (payload => {
-        applyCore20Snapshot (payload);
-        return payload;
-      })
-      .catch (err => {
-        state.coreConnected = false;
-
-        $('clockStatus').textContent =
-          'CORE20 UNAVAILABLE';
-
-        $('systemDot').className =
-          'status-dot stopped';
-
-        throw err;
       });
+
+      if (!r.ok) throw Error(`HTTP ${r.status}`);
+      const payload = await r.json();
+
+      // Delayed snapshots cannot overwrite newer edge evidence.
+      if (revision === nativeRevision)
+        applyCore22Snapshot(payload);
+
+      return payload;
+
+    } catch (err) {
+      if (revision === nativeRevision)
+        stopCore22('CORE22 · UNAVAILABLE');
+      throw err;
+    }
   }
 
-  function connectCore () {
-    refreshCoreSnapshot ().catch (() => {});
+  function connectCore() {
+    refreshCoreSnapshot().catch(() => {});
 
-    /*
-     * Native Core20 authoritative DAY_PHASE17 edge stream.
-     *
-     * Named SSE event:
-     *     event: a8-edge
-     *
-     * There is intentionally no Core18 /events compatibility layer.
-     */
-    const ev =
-      new EventSource (
-        '/api/core20/edges'
-      );
+    const ev = new EventSource('/api/core22/edges');
 
-    ev.addEventListener (
-      'a8-edge',
-      e => {
-        try {
-          applyCore20Edge (
-            JSON.parse (e.data)
-          );
-        } catch (_) {
-          $('clockStatus').textContent =
-            'CORE20 DATA ERROR';
-        }
+    ev.addEventListener('ready', e => {
+      try {
+        const p = JSON.parse(e.data);
+        if (
+          p.schema !== 'A8-CORE22-CLOCK-EDGE-STREAM-V1' ||
+          p.authority !== 'NONE' ||
+          p.qualification !== 'COMMISSIONING_ONLY'
+        ) throw Error('INVALID EDGE STREAM');
+
+        applyCore22Edge(p.snapshot, true);
+
+      } catch (_) {
+        stopCore22('CORE22 · INVALID STREAM');
       }
-    );
+    });
+
+    ev.addEventListener('a8-edge', e => {
+      try {
+        applyCore22Edge(JSON.parse(e.data));
+      } catch (_) {
+        stopCore22('CORE22 · DATA ERROR');
+      }
+    });
+
+    ev.addEventListener('hold', () => {
+      stopCore22('CORE22 · HELD');
+    });
 
     ev.onerror = () => {
-      state.coreConnected = false;
-      state.running = false;
-      state.observerRunning = false;
-      resetTickSchedule ();
-
-      $('clockStatus').textContent =
-        'CORE20 STREAM · RECONNECTING';
-
-      $('systemDot').className =
-        'status-dot stopped';
+      stopCore22('CORE22 · STREAM RECONNECTING');
     };
   }
 
@@ -847,7 +857,7 @@
 
     /*
      * Fresh presentation anchor after visibility return.
-     * Core20 supplies the exact coordinate; browser interpolation
+     * Core22 supplies the exact coordinate; browser interpolation
      * resumes only after that authoritative snapshot.
      */
     state.observerReady = false;

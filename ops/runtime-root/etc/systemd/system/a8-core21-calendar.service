@@ -1,0 +1,20 @@
+[Unit]
+Description=A8 Core21 Ganymede Calendar Read-Only Sidecar
+After=network.target a8-core21.service
+
+[Service]
+Type=simple
+User=greg
+Group=greg
+WorkingDirectory=/opt/a8-core21-calendar
+Environment=PYTHONUNBUFFERED=1
+Environment=A8_CORE21_CALENDAR_PORT=18033
+Environment=A8_CORE21_CALENDAR_CONTRACT=/etc/a8-core21-calendar/calendar-v1.json
+ExecStart=/usr/bin/python3 /opt/a8-core21-calendar/server.py
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

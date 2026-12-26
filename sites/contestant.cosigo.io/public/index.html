@@ -575,7 +575,7 @@ details {
   <div class="label"><span id="dateDot" class="dot"></span>TODAY IN A8</div>
   <div id="todayName" class="today-name">Reading the live A8 date…</div>
   <div id="todaySymbols" class="symbols">— · — · —</div>
-  <div id="todayMeta" class="meta">Core20 calendar · read only</div>
+  <div id="todayMeta" class="meta">Core21 calendar · read only</div>
 </section>
 
 
@@ -709,7 +709,7 @@ details {
       <p>
         The Composer writes note durations in native A8 time.
         During playback, those musical durations use the same A8 time ruler
-        represented by the Core20 clock. The browser remains the final speaker
+        represented by the Core21 clock. The browser remains the final speaker
         adapter; it does not define the musical timing.
         <a href="https://clock.cosigo.io/">See the A8 clock →</a>
       </p>
@@ -757,7 +757,7 @@ details {
   <p>© 2026 COSIGO.</p>
 </footer>
 
-<script src="/a8-music-player-v1.js"></script>
+<script src="/a8-music-player-v1.js?v=795b4f080a589f75"></script>
 
 <script>
 (()=>{
@@ -799,13 +799,13 @@ function identity(yearDay){
 
 async function paintDate(){
   try{
-    const r=await fetch('/api/core20/calendar',{cache:'no-store'});
+    const r=await fetch('/api/core21/calendar',{cache:'no-store'});
     const p=await r.json();
     const c=p.calendar||{};
 
     if(
       !r.ok||
-      c.status!=='CALENDAR_RUNNING_FROM_CORE20_COUNT'||
+      c.status!=='CALENDAR_RUNNING_FROM_CORE21_COUNT'||
       c.anchored!==true||
       c.yearDay==null
     ) throw new Error(c.status||'calendar unavailable');
@@ -891,7 +891,7 @@ const player=
   typeof window.A8MusicPlayerV1==='function'
   ?new window.A8MusicPlayerV1({
     onState:s=>{
-      if(s.type==='CORE_READY')$('status').textContent='READY · CORE20 CONNECTED';
+      if(s.type==='CORE_READY')$('status').textContent='READY · CORE21 CONNECTED';
 
       if(s.type==='PLAYING'){
         $('status').textContent=`PLAYING · ${s.eventCount} A8 EVENTS`;
@@ -982,7 +982,7 @@ $('play').addEventListener('click',async()=>{
   $('play').disabled=true;
   $('progress').style.width='0%';
   $('rail').scrollLeft=0;
-  $('status').textContent='CONNECTING TO CORE20…';
+  $('status').textContent='CONNECTING TO CORE21…';
 
   try{
     await player.connectCore();

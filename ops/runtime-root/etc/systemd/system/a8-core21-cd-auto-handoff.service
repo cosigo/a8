@@ -1,0 +1,24 @@
+[Unit]
+Description=A8 Core21 Safe C/D Run Auto-Handoff Manager
+After=network.target a8-core21.service a8-shadow-ghost.service
+Wants=a8-core21.service a8-shadow-ghost.service
+
+[Service]
+Type=simple
+
+ExecStart=/usr/bin/python3 /usr/local/sbin/a8-core21-cd-auto-handoff.py
+
+Restart=always
+RestartSec=2
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+ReadWritePaths=/var/lib/a8-core21
+
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

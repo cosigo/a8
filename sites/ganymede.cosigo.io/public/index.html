@@ -1379,9 +1379,9 @@ body::after{
 
       <div class="bigxy">
 
-        <div class="xy"><div class="stat-label">Native X · east positive</div><div class="v" id="gX">—</div></div>
+        <div class="xy"><div class="stat-label">A8XY · X · east positive</div><div class="v" id="gX">—</div></div>
 
-        <div class="xy"><div class="stat-label">Native Y</div><div class="v" id="gY">—</div></div>
+        <div class="xy"><div class="stat-label">A8XY · Y</div><div class="v" id="gY">—</div></div>
 
       </div>
 
@@ -1748,17 +1748,38 @@ function setMoonMarker(body,lane){
 
   node.style.top=top+'%';
 
-  node.title=`${body} · X ${x.toFixed(4)} · Y ${y.toFixed(4)}`;
+  node.title=`${body} · X ${a8XYOctal(x)} · Y ${a8XYOctal(y)}`;
 
 }
 
 
 
+
+// A8XY_OCTAL_DISPLAY_V1
+// Presentation only. No coordinate/geometry modification.
+function a8XYOctal(value) {
+  if (value === null || value === undefined || value === '')
+    return '—';
+  const n = Number(value);
+  if (!Number.isFinite(n)) return '—';
+
+  // Four fractional octal digits: 8^4 = 4096.
+  const scale = 4096;
+  const q = Math.round(Math.abs(n) * scale);
+  if (!Number.isSafeInteger(q)) return '—';
+
+  const whole = Math.floor(q / scale).toString(8);
+  const frac = (q % scale).toString(8).padStart(4, '0');
+  const sign = q === 0 ? '' : n < 0 ? '−' : '+';
+
+  return `${sign}${whole}.${frac}₈`;
+}
+
 function renderWitness(idPrefix,lane){
 
-  $(idPrefix+'X').textContent=text(lane?.xA8);
+  $(idPrefix+'X').textContent=a8XYOctal(lane?.xA8);
 
-  $(idPrefix+'Y').textContent=text(lane?.yA8);
+  $(idPrefix+'Y').textContent=a8XYOctal(lane?.yA8);
 
 }
 
@@ -1900,7 +1921,7 @@ async function update(forceObserver=false){
 
       Number.isFinite(Number(g?.xA8))
 
-        ? Number(g.xA8).toFixed(3)
+        ? a8XYOctal(g.xA8)
 
         : '—';
 
@@ -1910,7 +1931,7 @@ async function update(forceObserver=false){
 
       Number.isFinite(Number(g?.yA8))
 
-        ? Number(g.yA8).toFixed(3)
+        ? a8XYOctal(g.yA8)
 
         : '—';
 

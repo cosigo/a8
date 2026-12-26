@@ -240,7 +240,7 @@ footer{
 </div>
 
 <div class="architecture">
-  <b>CORE20:</b> EUROPA · 9,344,598 natural RAW / revolution
+  <b>CORE22:</b> EUROPA · 9,344,598 natural RAW / revolution
   &nbsp;→&nbsp; A/B carrier
   <br>
   <b>CORE21:</b> GANYMEDE · 18,866,420 natural RAW / revolution
@@ -253,8 +253,8 @@ footer{
 <section class="grid">
 
   <article class="card">
-    <h2>CORE20 · EUROPA</h2>
-    <div class="big" id="core20Clock">—:—:—</div>
+    <h2>CORE22 · EUROPA · COMMISSIONING</h2>
+    <div class="big" id="core22Clock">—:—:—</div>
     <div class="rows">
       <div class="row">
         <span>AUTHORITY</span>
@@ -262,15 +262,15 @@ footer{
       </div>
       <div class="row">
         <span>DAY</span>
-        <b id="core20Day">—</b>
+        <b id="core22Day">—</b>
       </div>
       <div class="row">
         <span>DAY_PHASE17</span>
-        <b id="core20Phase">—</b>
+        <b id="core22Phase">—</b>
       </div>
       <div class="row">
         <span>STATE</span>
-        <b id="core20State">—</b>
+        <b id="core22State">—</b>
       </div>
     </div>
   </article>
@@ -292,7 +292,7 @@ footer{
         <b id="core21Phase">—</b>
       </div>
       <div class="row">
-        <span>CORE21 − CORE20</span>
+        <span>CORE22 − CORE21</span>
         <b id="clockDelta">—</b>
       </div>
       <div class="row">
@@ -431,7 +431,7 @@ footer{
         <b id="pairCdGear">—</b>
       </div>
       <div class="row">
-        <span>CORE PHASE SEP · START → NOW · CHANGE</span>
+        <span>CORE22 − CORE21 · START → NOW · CHANGE</span>
         <b id="pairPhase">—</b>
       </div>
       <div class="row">
@@ -452,9 +452,10 @@ footer{
     <div class="glass-note">
       UTC exists on this inspection surface only.
       It is an external comparison witness and never defines
-      Europa, Ganymede, DAY_PHASE17, Core20, Core21,
+      Europa, Ganymede, DAY_PHASE17, Core22, Core21,
       carrier pace, or oscillator compensation.
       No measurement begins until START is pressed.
+      This carrier-only comparison uses the C/D civil scale for both carrier coordinates; it does not measure Core22 civil ppm.
     </div>
 
     <div class="controls">
@@ -532,20 +533,14 @@ function el(id){
 
 
 async function getJson(url){
-  const r = await fetch(
-    url,
-    {cache:'no-store'}
-  );
-
-  if(!r.ok){
-    throw new Error(
-      url + ' · HTTP ' + r.status
-    );
-  }
-
-  return r.json();
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),1800);
+  try{
+    const r=await fetch(url,{cache:'no-store',signal:controller.signal});
+    if(!r.ok) return null;
+    return await r.json();
+  }catch(_){return null;}finally{clearTimeout(timer);}
 }
-
 
 /* ============================================================
  * EXACT RATIONAL HELPERS
@@ -607,6 +602,7 @@ function rnum(a){
 
 
 function rtext(a){
+  if(!a)return '—';
   if(a.d === 1n){
     return String(a.n);
   }
@@ -628,12 +624,15 @@ function signed(x,places=6){
 
 
 function fromFractionObject(x){
-  return rat(
-    String(x?.numerator ?? '0'),
-    String(x?.denominator ?? '1')
-  );
+  try{
+    if(!/^-?\d+$/.test(String(x?.numerator)) || !/^\d+$/.test(String(x?.denominator)) || BigInt(x.denominator)<=0n)return null;
+    return rat(x.numerator,x.denominator);
+  }catch(_){return null;}
 }
 
+function counter(value){
+  return /^\d+$/.test(String(value))?rat(String(value)):null;
+}
 
 function phaseClock(phase){
   const p=Number(phase);
@@ -660,173 +659,465 @@ function phaseClock(phase){
  * ============================================================
  */
 
+
+/* DUAL-CORE INSPECTION · READ ONLY */
+
+let ciSerial=0, ciRendered=0, ciLatest=null;
+const ciWindows=new Map();
+
+const ciPairs=[['22−21','c22','c21']];
+
+async function readCore22Inspection(){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),1800);
+
+  try{
+    const r=await fetch('/api/shadow/core22',{
+      cache:'no-store',signal:controller.signal
+    });
+
+    if(!r.ok) return null;
+
+    const d=await r.json();
+    const c=d.commissioningClock;
+
+    if(d.schema!=='A8-CORE22-STATUS-V1' ||
+       d.intakeServiceActive!==true ||
+       d.continuity!=='OBSERVING' ||
+       d.consumerAuthority!=='NONE' ||
+       c?.status!=='PROJECTING' ||
+       c.clockAuthority!=='NONE' ||
+       c.consumerAuthority!=='NONE' ||
+       c.rateDomain!=='AB_DISCIPLINED_RAW'){
+      return null;
+    }
+
+    return d;
+
+  }catch(_){
+    return null;
+  }finally{
+    clearTimeout(timer);
+  }
+}
+
+function ciPoint(c,identity,ready,substate){
+  if(!ready || !c) return null;
+
+  if(!/^\d+$/.test(String(c.dayCount)) || !/^\d+$/.test(String(c.dayPhase17)))return null;
+  const day=Number(c.dayCount);
+  const phase=Number(c.dayPhase17);
+
+  if(!Number.isSafeInteger(day) || day<0 ||
+     !Number.isInteger(phase) || phase<0 ||
+     phase>=131072) return null;
+
+  const whole=BigInt(day)*131072n+BigInt(phase);
+  let total=null;
+
+  try{
+    const sub=fromFractionObject(substate);
+    if(!sub)return null;
+    if(sub.n>=0n && sub.n<sub.d){
+      total=radd(rat(whole),sub);
+    }
+  }catch(_){}
+
+  return {day,phase,whole,total,identity};
+}
+
+function ciSamples(x21,x22){
+  const c21=x21?.civilClock;
+  const c22=x22?.commissioningClock;
+  const cdRun=x21?.runId, cdSeg=x21?.carrierDiscipline?.segmentNumber;
+  const abEpoch=x22?.physicalSourceEpoch, abSeg=c22?.carrierSegment;
+  return {
+    c21:ciPoint(c21,JSON.stringify([cdRun,cdSeg,c21?.civilAnchor,c21?.rate]),
+      x21?.status==='CORE21_GANYMEDE_CLOCK_RUNNING' && cdRun!=null && cdSeg!=null,c21?.exactSubstate),
+    c22:ciPoint(c22,JSON.stringify([abEpoch,abSeg]),
+      Boolean(x22) && abEpoch!=null && abSeg!=null,{
+      numerator:c22?.substateNumerator,denominator:c22?.substateDenominator})
+  };
+}
+
+function ciSigned(v,digits=3){
+  return Number.isFinite(v)?(v>=0?'+':'')+v.toFixed(digits):'—';
+}
+
+function mountClockInspection(){
+  const h=[...document.querySelectorAll('h2')].find(
+    h=>h.textContent.trim()===
+      'A/B ↔ C/D · DISCIPLINED CARRIER COMPARISON'
+  );
+
+  if(!h) return;
+
+  const target=h.closest('article,section,.card') ||
+    h.parentElement;
+
+  const card=document.createElement('section');
+  card.className='card';
+  card.id='a8SuccessorClockInspection';
+  card.style.gridColumn='1 / -1';
+
+  card.innerHTML=`
+    <h2>CORE22 · SAMPLED COMPARISON STATE</h2>
+    <div class="big" id="ci22Clock">—:—:—</div>
+    <p id="ci22State">PAUSED / UNAVAILABLE</p>
+    <p>DAY <b id="ci22Day">—</b> ·
+       DAY_PHASE17 <b id="ci22Phase">—</b></p>
+    <p>A/B disciplined carrier · Additional compensation 1/1 ·
+       No production authority</p>
+
+    <h2>CORE22 / CORE21 CLOCK COMPARISON</h2>
+    <p>Absolute phase separation and relative clock advance.
+       No UTC or carrier adjustment.</p>
+
+    <button id="ciZero">ZERO CLOCK COMPARISON NOW</button>
+    <button id="ciClear">CLEAR CLOCK COMPARISON</button>
+
+    <div style="overflow-x:auto;margin-top:12px">
+    <table style="width:100%;text-align:left">
+      <thead><tr>
+        <th>COMPARISON</th>
+        <th>PHASE · A8 s</th>
+        <th>CHANGE · A8 s</th>
+        <th>RELATIVE ppm</th>
+      </tr></thead>
+      <tbody>
+        ${ciPairs.map(([label,a,b])=>`
+          <tr>
+            <td>CORE${label.replace('−',' − CORE')}</td>
+            <td id="ciPhase${a}${b}">—</td>
+            <td id="ciChange${a}${b}">—</td>
+            <td id="ciRate${a}${b}">—</td>
+          </tr>`).join('')}
+      </tbody>
+    </table>
+    </div>
+
+    <p id="ciState">NO CLOCK WINDOW STARTED</p>
+    <small>Sampled phase and relative rate are diagnostic only.
+    Rate requires at least 4096 A8 seconds of advance.
+    Source or segment interruptions require a new window.</small>
+  `;
+
+  target.before(card);
+
+  el('ciZero').addEventListener('click',()=>{
+    ciWindows.clear();
+
+    if(ciLatest){
+      for(const [label,a,b] of ciPairs){
+        const A=ciLatest[a],B=ciLatest[b];
+
+        if(A?.total && B?.total)
+          ciWindows.set(label,{A,B,lastA:A,lastB:B,valid:true});
+      }
+    }
+
+    paintClockInspection(ciLatest);
+  });
+
+  el('ciClear').addEventListener('click',()=>{
+    ciWindows.clear();
+    paintClockInspection(ciLatest);
+  });
+}
+
+function paintClockInspection(points){
+  if(!el('ci22Clock')) return;
+
+  const c=points?.c22;
+
+  el('ci22Clock').textContent=c?phaseClock(c.phase):'—:—:—';
+  el('ci22Day').textContent=c?String(c.day):'—';
+  el('ci22Phase').textContent=c?String(c.phase):'—';
+  el('ci22State').textContent=c?
+    'PROJECTING · NO CONSUMER AUTHORITY':'PAUSED / UNAVAILABLE';
+
+  for(const [label,a,b] of ciPairs){
+    const A=points?.[a],B=points?.[b];
+    const phase=el('ciPhase'+a+b);
+    const change=el('ciChange'+a+b);
+    const ppm=el('ciRate'+a+b);
+    const w=ciWindows.get(label);
+
+    phase.textContent='—';
+    change.textContent='—';
+    ppm.textContent='—';
+
+    if(!A || !B){
+      if(w) w.valid=false;
+      continue;
+    }
+
+    phase.textContent=ciSigned(
+      A.total && B.total ? rnum(rsub(A.total,B.total)) : NaN
+    );
+
+    if(!w) continue;
+
+    if(!A.total || !B.total ||
+       A.identity!==w.A.identity ||
+       B.identity!==w.B.identity ||
+       rsub(A.total,w.lastA.total).n<0n ||
+       rsub(B.total,w.lastB.total).n<0n){
+      w.valid=false;
+    }
+
+    if(!w.valid){
+      ppm.textContent='REZERO';
+      continue;
+    }
+
+    w.lastA=A;
+    w.lastB=B;
+
+    const da=rsub(A.total,w.A.total);
+    const db=rsub(B.total,w.B.total);
+    const residual=rsub(da,db);
+
+    change.textContent=ciSigned(rnum(residual));
+
+    ppm.textContent=
+      rnum(da)<4096 || rnum(db)<4096 ?
+      'ACCUMULATING' :
+      ciSigned(rnum(rmul(rdiv(residual,db),rat(1000000))),3);
+  }
+
+  el('ciState').textContent=ciWindows.size?
+    'CLOCK WINDOW STARTED · DIAGNOSTIC ONLY':
+    'NO CLOCK WINDOW STARTED';
+}
+
+function renderClockInspection(x){
+  if(x.ciSerial<ciRendered) return;
+  ciRendered=x.ciSerial;
+  ciLatest=x.clockInspection;
+  paintClockInspection(ciLatest);
+}
+
+function clockInspectionFailure(){
+  ciLatest=null;
+  for(const w of ciWindows.values()) w.valid=false;
+  paintClockInspection(null);
+}
+
+
+/* CORE21 / CORE22 UTC WITNESS · EXTERNAL DIAGNOSTIC ONLY */
+const suKeys=['c21','c22'];
+const suWindows=new Map();
+let suLatest=null, suSerial=0, suNotice='NO WITNESS STARTED';
+
+async function suTimed(read){
+  const wall0=Date.now(), mono0=performance.now();
+  const value=await read();
+  const mono1=performance.now(), wall1=Date.now();
+  return {value, stamp:{wall0,wall1,mono0,mono1}};
+}
+function suSequence(value){
+  if(typeof value==='number' && !Number.isSafeInteger(value)) throw Error('UNSAFE_SEQUENCE');
+  if(!/^\d+$/.test(String(value))) throw Error('MISSING_SEQUENCE');
+  return BigInt(value);
+}
+function suPoint(point,stamp,sequence,extra){
+  try{
+    if(!point?.total || !point.identity || !extra) return null;
+    const span=stamp.mono1-stamp.mono0;
+    const wallSpan=stamp.wall1-stamp.wall0;
+    if(!Number.isFinite(span) || span<0 || span>2000 ||
+       wallSpan<0 || Math.abs(wallSpan-span)>50) return null;
+    return {
+      total:point.total, identity:point.identity,
+      sequence:suSequence(sequence),
+      utcMs:rat(BigInt(stamp.wall0)+BigInt(stamp.wall1),2n),
+      monoMid:(stamp.mono0+stamp.mono1)/2,
+      bracketMs:span, stamp, extra
+    };
+  }catch(_){return null;}
+}
+function suSamples(points,a,b,c21,c22,cd,ab){
+  const cc=c22?.commissioningClock;
+  const review=c22?.ceRecoveryReview;
+  const cdRun=c21?.runId;
+  const cdSeg=c21?.carrierDiscipline?.segmentNumber;
+  const abEpoch=c22?.physicalSourceEpoch;
+  const abSeg=cc?.carrierSegment;
+  const sameCD=cdRun!=null && cdSeg!=null &&
+    String(cdRun)===String(cd?.runId) &&
+    String(cdSeg)===String(cd?.carrierDiscipline?.segmentNumber);
+  const sameAB=abEpoch!=null && abSeg!=null &&
+    String(abEpoch)===String(ab?.SOURCE_EPOCH) &&
+    String(abSeg)===String(ab?.carrierDiscipline?.segmentNumber);
+  return {
+    c21:suPoint(points.c21,a,c21?.sequence,sameCD?{carrier:'C/D',runId:String(cdRun),segment:String(cdSeg)}:null),
+    c22:suPoint(points.c22,b,cc?.reportSequence,
+      sameAB && review?.status==='CURRENT_BINDING_VERIFIED' &&
+      cc?.additionalOscillatorCompensation==='1/1'
+      ?{carrier:'A/B',epoch:String(abEpoch),segment:String(abSeg),additionalCompensation:'1/1'}:null)
+  };
+}
+function suCheck(base,last,p){
+  if(!p) return 'SOURCE / BRACKET UNAVAILABLE';
+  if(p.identity!==base.identity ||
+     JSON.stringify(p.extra)!==JSON.stringify(base.extra)) return 'IDENTITY CHANGED';
+  if(p.sequence<last.sequence || rsub(p.total,last.total).n<0n) return 'NATIVE REGRESSION';
+  const dt=p.monoMid-last.monoMid;
+  const wall=rnum(rsub(p.utcMs,last.utcMs));
+  if(dt<=0 || dt>3500) return 'OBSERVATION GAP';
+  if(p.sequence===last.sequence) return 'REPORT NOT ADVANCING';
+  if(wall<=0 || Math.abs(wall-dt)>100) return 'BROWSER WALL CLOCK STEP';
+  return '';
+}
+function suMeasure(base,p){
+  const actual=rsub(p.total,base.total);
+  const elapsed=rsub(p.utcMs,base.utcMs);
+  const expected=rmul(elapsed,rat(1024n,675000n));
+  if(expected.n<=0n || actual.n<0n) return null;
+  const residual=rsub(actual,expected);
+  const ready=actual.n>=4096n*actual.d && expected.n>=4096n*expected.d;
+  return {actual,elapsed,expected,residual,
+    ppm:ready?rmul(rdiv(residual,expected),rat(1000000n)):null,
+    // This is request bracket scale only; not a bound on cached source age or UTC accuracy.
+    bracketMs:(base.bracketMs+p.bracketMs)/2};
+}
+function suFixed(x,digits=6,sign=false){
+  if(!x || x.d<=0n) return '—';
+  const scale=10n**BigInt(digits), neg=x.n<0n;
+  const n=neg?-x.n:x.n;
+  const q=(n*scale*2n+x.d)/(2n*x.d);
+  return (neg?'-':sign?'+':'')+String(q/scale)+
+    (digits?'.'+String(q%scale).padStart(digits,'0'):'');
+}
+function suInvalidate(reason){
+  suLatest=null;
+  for(const w of suWindows.values()) if(w.valid){w.valid=false;w.reason=reason;}
+  suPaint();
+}
+function suRender(x){
+  if(x.ciSerial<=suSerial) return;
+  suSerial=x.ciSerial;
+  if(document.hidden){suInvalidate('PAGE NOT VISIBLE');return;}
+  suLatest=x.successorUtcEvidence;
+  for(const k of suKeys){
+    const w=suWindows.get(k), p=suLatest?.[k];
+    if(!w?.valid) continue;
+    const reason=suCheck(w.base,w.last,p);
+    if(reason){w.valid=false;w.reason=reason;continue;}
+    w.last=p;
+    w.result=suMeasure(w.base,p);
+    if(!w.result){w.valid=false;w.reason='INVALID ELAPSED INTERVAL';}
+  }
+  suPaint();
+}
+function suPaint(){
+  if(!el('suState'))return;
+  for(const k of suKeys){
+    const w=suWindows.get(k), p=suLatest?.[k];
+    const m=w?.result;
+    el('suStatus'+k).textContent=!w?(p?'READY':'UNAVAILABLE'):
+      w.valid?(m?.ppm?'OBSERVING':'ACCUMULATING'):'INVALID · '+w.reason;
+    el('suNative'+k).textContent=w?.valid?suFixed(m?.actual):'—';
+    el('suExpected'+k).textContent=w?.valid?suFixed(m?.expected):'—';
+    el('suResidual'+k).textContent=w?.valid?suFixed(m?.residual,6,true):'—';
+    el('suPpm'+k).textContent=w?.valid?(m?.ppm?suFixed(m.ppm,3,true):'ACCUMULATING'):'—';
+    el('suBracket'+k).textContent=m && w.valid?m.bracketMs.toFixed(1)+' ms':'—';
+  }
+  el('suState').textContent=suNotice;
+}
+function suMount(){
+  const anchor=el('utcGlass');
+  if(!anchor)throw Error('UTC_GLASS_MISSING');
+  const d=document.createElement('details');
+  d.id='successorUtcGlass';
+  d.style.gridColumn='1 / -1';
+  d.innerHTML=`
+    <summary>CORE21 / CORE22 · NATIVE CLOCK UTC WITNESS · EXTERNAL ONLY</summary>
+    <div class="glass">
+      <p>Independent native civil advance versus browser-reported UTC. No reality is inferred between reports. UTC and request timing never drive either core.</p>
+      <button id="suStart" type="button">START NEW SUCCESSOR UTC WITNESS</button>
+      <button id="suClear" type="button">CLEAR THIS WITNESS</button>
+      <button id="suSave" type="button">SAVE EVIDENCE JSON</button>
+      <p id="suState" aria-live="polite">NO WITNESS STARTED</p>
+      <div style="overflow-x:auto"><table style="width:100%;text-align:left">
+        <thead><tr><th>CORE</th><th>STATE</th><th>NATIVE ADVANCE · A8 s</th><th>UTC EXPECTED · A8 s</th><th>RESIDUAL · A8 s</th><th>ppm</th><th>REQUEST BRACKET SCALE</th></tr></thead>
+        <tbody>${suKeys.map(k=>`<tr><td>CORE${k.slice(1)} · ${k==='c21'?'GANYMEDE':'EUROPA'}</td>
+        <td id="suStatus${k}">—</td><td id="suNative${k}">—</td><td id="suExpected${k}">—</td>
+        <td id="suResidual${k}">—</td><td id="suPpm${k}">—</td><td id="suBracket${k}">—</td></tr>`).join('')}</tbody>
+      </table></div>
+      <small>Rate requires at least 4096 A8 seconds of native and expected advance. The bracket estimates request delivery timing only; upstream report age, asymmetry and browser UTC accuracy are not bounded by it. Samples are not simultaneous. This window is session-only; interruption or reloading requires a new explicit start. Save evidence before leaving.</small>
+    </div>`;
+  anchor.after(d);
+  el('suStart').addEventListener('click',()=>{
+    const now=performance.now();
+    if(!suKeys.every(k=>suLatest?.[k] && now-suLatest[k].stamp.mono1<=2500 && !document.hidden)){
+      suNotice='BOTH CORES REQUIRE FRESH QUALIFIED SAMPLES';suPaint();return;
+    }
+    suWindows.clear();
+    for(const k of suKeys)suWindows.set(k,{base:suLatest[k],last:suLatest[k],valid:true,result:null,reason:''});
+    suNotice='SUCCESSOR WITNESS STARTED · DIAGNOSTIC ONLY';suPaint();
+  });
+  el('suClear').addEventListener('click',()=>{
+    suWindows.clear();suNotice='NO WITNESS STARTED';suPaint();
+  });
+  el('suSave').addEventListener('click',()=>{
+    if(!suWindows.size){suNotice='START A WITNESS BEFORE SAVING';suPaint();return;}
+    const report={schema:'A8-SUCCESSOR-UTC-WITNESS-V1',
+      authority:'NONE',clockWrites:false,usesUtcForPace:false,
+      sampleRole:'INDEPENDENT_ENDPOINT_REQUEST_BRACKETS_NOT_SYNCHRONIZED',
+      utcRole:'BROWSER_WALL_CLOCK_COMPARISON_NOT_CERTIFIED',
+      expectedA8StatesPerUtcMs:{n:'1024',d:'675000'},
+      windows:Object.fromEntries(suWindows)};
+    const blob=new Blob([JSON.stringify(report,(_,v)=>typeof v==='bigint'?String(v):v,2)+'\n'],{type:'application/json'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='a8-core21-core22-utc-witness.json';document.body.appendChild(a);
+    a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    suNotice='EVIDENCE DOWNLOAD REQUESTED · READ ONLY';suPaint();
+  });
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)suInvalidate('PAGE NOT VISIBLE');
+  });
+  suPaint();
+}
+
 async function liveSnapshot(){
-
+  const serial=++ciSerial;
   const t0=Date.now();
-
-  const [
-    abRaw,
-    cdRaw,
-    c20Raw,
-    c21Raw
-  ] = await Promise.all([
+  const [abRaw,cdRaw,c21Sample,c22Sample]=await Promise.all([
     getJson('/api/shadow/ab-pi'),
     getJson('/api/shadow/ghost'),
-    getJson('/api/shadow/main-clock'),
-    getJson('/api/shadow/core21')
+    suTimed(()=>getJson('/api/shadow/core21')),
+    suTimed(()=>readCore22Inspection())
   ]);
-
   const t1=Date.now();
-
-  const abs=abRaw.source || {};
-  const cds=cdRaw.ghost || {};
-  const c20=c20Raw.clock || {};
-  const c21=c21Raw.civilClock || {};
-
-  const abd=
-    abs.disciplinedRaw || {};
-
-  const abc=
-    abs.carrierDiscipline || {};
-
-  const cdd=
-    cds.disciplinedRaw || {};
-
-  const cdc=
-    cds.carrierDiscipline || {};
-
-  const c21d=
-    c21Raw.disciplinedRaw || {};
-
+  const c21Raw=c21Sample.value||{},c22Raw=c22Sample.value;
+  const abs=abRaw?.source||{},cds=cdRaw?.ghost||{};
+  const c21=c21Raw.civilClock||{};
+  const abc=abs.carrierDiscipline||{},cdc=cds.carrierDiscipline||{};
+  const points=ciSamples(c21Raw,c22Raw);
+  const ab={
+    physical:counter(abs.RAW_COUNT),disciplined:fromFractionObject(abs.disciplinedRaw),
+    epoch:String(abs.SOURCE_EPOCH??'—'),segment:String(abc.segmentNumber??'—'),
+    ratio:String(abc.ratio?.numerator??'—')+'/'+String(abc.ratio?.denominator??'—'),
+    status:String(abs.STATUS??abRaw?.status??'UNAVAILABLE')
+  };
+  const cd={
+    physical:counter(cds.rawCount),disciplined:fromFractionObject(cds.disciplinedRaw),
+    sequence:String(cds.sequence??'—'),runId:String(cds.runId??'—'),segment:String(cdc.segmentNumber??'—'),
+    ratio:String(cdc.ratio?.numerator??'—')+'/'+String(cdc.ratio?.denominator??'—'),
+    status:String(cds.linkStatus??'UNAVAILABLE')
+  };
+  const carrierReady=Boolean(ab.physical&&ab.disciplined&&cd.physical&&cd.disciplined&&
+    ab.status==='ACTIVE'&&cd.status==='RECEIVING'&&ab.epoch!=='—'&&ab.segment!=='—'&&cd.runId!=='—'&&cd.segment!=='—');
   return {
-    utcMs:
-      rat(
-        BigInt(t0+t1),
-        2n
-      ),
-
-    ab:{
-      physical:
-        rat(
-          String(abs.RAW_COUNT ?? 0)
-        ),
-
-      disciplined:
-        fromFractionObject(abd),
-
-      epoch:
-        String(
-          abs.SOURCE_EPOCH ?? '—'
-        ),
-
-      segment:
-        String(
-          abc.segmentNumber ?? '—'
-        ),
-
-      ratio:
-        String(
-          abc.ratio?.numerator ?? '—'
-        ) +
-        '/' +
-        String(
-          abc.ratio?.denominator ?? '—'
-        ),
-
-      status:
-        String(
-          abs.STATUS ??
-          abRaw.status ??
-          '—'
-        )
-    },
-
-    cd:{
-      physical:
-        rat(
-          String(cds.rawCount ?? 0)
-        ),
-
-      disciplined:
-        fromFractionObject(cdd),
-
-      sequence:
-        String(cds.sequence ?? '—'),
-
-      runId:
-        String(cds.runId ?? '—'),
-
-      segment:
-        String(
-          cdc.segmentNumber ?? '—'
-        ),
-
-      ratio:
-        String(
-          cdc.ratio?.numerator ?? '—'
-        ) +
-        '/' +
-        String(
-          cdc.ratio?.denominator ?? '—'
-        ),
-
-      status:
-        String(
-          cds.linkStatus ?? '—'
-        )
-    },
-
-    c20:{
-      day:
-        Number(c20.dayCount),
-
-      phase:
-        Number(c20.dayPhase17),
-
-      status:
-        String(
-          c20.status ?? 'ONLINE'
-        )
-    },
-
-    c21:{
-      sequence:
-        String(c21Raw.sequence ?? '—'),
-
-      disciplined:
-        fromFractionObject(c21d),
-
-      day:
-        Number(c21.dayCount),
-
-      phase:
-        Number(c21.dayPhase17),
-
-      status:
-        String(
-          c21Raw.status ?? '—'
-        ),
-
-      clock:
-        String(
-          c21.clock?.decimal ??
-          phaseClock(c21.dayPhase17)
-        )
-    },
-
-    core21Rate:
-      rat(
-        String(
-          c21.rate
-            ?.rawPerSunReturn
-            ?.numerator
-        ),
-        String(
-          c21.rate
-            ?.rawPerSunReturn
-            ?.denominator
-        )
-      )
+    ciSerial:serial,clockInspection:points,
+    successorUtcEvidence:suSamples(points,c21Sample.stamp,c22Sample.stamp,c21Raw,c22Raw,cds,abs),
+    utcMs:rat(BigInt(t0+t1),2n),ab,cd,carrierReady,
+    c22:{day:points.c22?.day??NaN,phase:points.c22?.phase??NaN,status:points.c22?'PROJECTING · COMMISSIONING':'UNAVAILABLE'},
+    c21:{day:points.c21?.day??NaN,phase:points.c21?.phase??NaN,status:points.c21?c21Raw.status:'UNAVAILABLE',
+      sequence:String(c21Raw.sequence??'—'),disciplined:fromFractionObject(c21Raw.disciplinedRaw)},
+    core21Rate:fromFractionObject(c21.rate?.rawPerSunReturn)
   };
 }
 
@@ -836,75 +1127,187 @@ async function liveSnapshot(){
  * ============================================================
  */
 
+/*
+ * ============================================================
+ * NATIVE CLOCK EDGE PRESENTATION
+ *
+ * Snapshot remains the coordinated laboratory comparison.
+ *
+ * These six visible clock coordinates switch ownership only
+ * after the first authoritative native edge arrives:
+ *
+ *   Core22: DAY / DAY_PHASE17 / CLOCK
+ *   Core21: DAY / DAY_PHASE17 / CLOCK
+ *
+ * No interpolation.
+ * No browser-created states.
+ * deltaStates > 1 is displayed as the authoritative final state.
+ * ============================================================
+ */
+
+const clockEdgeOwner = {
+  core22:false,
+  core21:false
+};
+const edgeHold={core22:false,core21:false};
+
+
+function renderClockFields(
+  prefix,
+  day,
+  phase
+){
+  const d=Number(day);
+  const p=Number(phase);
+
+  el(prefix+'Day').textContent =
+    Number.isFinite(d)
+      ? d
+      : '—';
+
+  el(prefix+'Phase').textContent =
+    Number.isFinite(p)
+      ? p
+      : '—';
+
+  el(prefix+'Clock').textContent =
+    Number.isFinite(p)
+      ? phaseClock(p)
+      : '—:—:—';
+}
+
+
+function startClockEdgeStream(
+  key,
+  prefix,
+  url,
+  schema
+){
+  const stream=
+    new EventSource(url);
+
+  let lastEdgeAt=null;
+  const receive=event=>{
+      try{
+        const payload=JSON.parse(event.data);
+        const x=event.type==='ready'?payload.snapshot:payload;
+        if(!x)return;
+
+        if(x.schema !== schema || (key==='core22' && (x.authority!=='NONE'||x.consumerAuthority!=='NONE'||x.qualification!=='COMMISSIONING_ONLY')) || (key==='core21' && (x.clockAuthority!=='GANYMEDE'||x.naturalRecurrenceRaw!=='18866420'||x.normalization!=='NONE'))){
+          return;
+        }
+
+        const day=
+          Number(x.dayCount);
+
+        const phase=
+          Number(x.dayPhase17);
+
+        if(
+          !Number.isInteger(day) ||
+          !Number.isInteger(phase) ||
+          phase < 0 ||
+          phase >= 131072 || day<0 || !/^\d+$/.test(String(x.totalState)) || BigInt(x.totalState)!==BigInt(day)*131072n+BigInt(phase)
+        ){
+          return;
+        }
+
+        clockEdgeOwner[key]=true;
+        lastEdgeAt=performance.now();
+        edgeHold[key]=false;
+        el(prefix+'State').textContent=key==='core22'?'NATIVE EDGE · COMMISSIONING':'NATIVE EDGE · GANYMEDE';
+
+        renderClockFields(
+          prefix,
+          day,
+          phase
+        );
+
+      }catch(err){
+        console.error(
+          key +
+          ' CLOCK EDGE DECODE ·',
+          err
+        );
+      }
+    };
+  stream.addEventListener('a8-edge',receive);
+  stream.addEventListener('ready',receive);
+
+  function markHold(){
+    if(clockEdgeOwner[key]){
+      edgeHold[key]=true;
+      renderClockFields(prefix,NaN,NaN);
+      el(prefix+'State').textContent='NATIVE EDGE HOLD';
+    }
+  }
+  stream.onerror=()=>{lastEdgeAt=null;markHold();};
+  stream.addEventListener('hold',()=>{lastEdgeAt=null;markHold();});
+  setInterval(()=>{if(clockEdgeOwner[key] && (lastEdgeAt===null||performance.now()-lastEdgeAt>4000))markHold();},1000);
+
+  return stream;
+}
+
+
+function startClockEdgeStreams(){
+
+  return [
+    startClockEdgeStream(
+      'core22',
+      'core22',
+      '/api/shadow/core22-edges',
+      'A8-CORE22-CLOCK-EDGE-V1'
+    ),
+
+    startClockEdgeStream(
+      'core21',
+      'core21',
+      '/api/shadow/core21-edges',
+      'A8-CORE21-CLOCK-EDGE-V1'
+    )
+  ];
+}
+
+
 function renderLive(x){
 
-  el('core20Day').textContent =
-    Number.isFinite(x.c20.day)
-      ? x.c20.day
-      : '—';
+  if(!clockEdgeOwner.core22){
+    renderClockFields(
+      'core22',
+      x.c22.day,
+      x.c22.phase
+    );
+  }
 
-  el('core20Phase').textContent =
-    Number.isFinite(x.c20.phase)
-      ? x.c20.phase
-      : '—';
+  el('core22State').textContent =
+    edgeHold.core22?'NATIVE EDGE HOLD':x.c22.status;
 
-  el('core20Clock').textContent =
-    phaseClock(x.c20.phase);
-
-  el('core20State').textContent =
-    x.c20.status;
-
-  el('core21Day').textContent =
-    Number.isFinite(x.c21.day)
-      ? x.c21.day
-      : '—';
-
-  el('core21Phase').textContent =
-    Number.isFinite(x.c21.phase)
-      ? x.c21.phase
-      : '—';
-
-  el('core21Clock').textContent =
-    x.c21.clock;
+  if(!clockEdgeOwner.core21){
+    renderClockFields(
+      'core21',
+      x.c21.day,
+      x.c21.phase
+    );
+  }
 
   el('core21State').textContent =
-    x.c21.status;
+    edgeHold.core21?'NATIVE EDGE HOLD':x.c21.status;
 
-  if(
-    Number.isFinite(x.c20.day) &&
-    Number.isFinite(x.c20.phase) &&
-    Number.isFinite(x.c21.day) &&
-    Number.isFinite(x.c21.phase)
-  ){
-    const a=
-      x.c20.day*131072 +
-      x.c20.phase;
-
-    const b=
-      x.c21.day*131072 +
-      x.c21.phase;
-
-    const d=b-a;
-
-    el('clockDelta').textContent =
-      (d>=0?'+':'') +
-      d +
-      ' A8 s';
-
-  }else{
-    el('clockDelta').textContent='—';
-  }
+  const delta=coreDeltaA8(x);
+  el('clockDelta').textContent=delta===null?'—':signed(delta,3)+' A8 s · SAMPLED';
 
   const gs=String(x.cd.sequence);
   const cs=String(x.c21.sequence);
   el('handoffSeq').textContent=gs+' → '+cs;
   if(/^\d+$/.test(gs) && /^\d+$/.test(cs)){
     const lag=BigInt(gs)-BigInt(cs);
-    if(lag===0n){
+    if(lag===0n&&x.cd.disciplined&&x.c21.disciplined){
       const hr=rsub(x.cd.disciplined,x.c21.disciplined);
       el('handoffState').textContent=
         hr.n===0n ? 'EXACT MATCH @ SAME SEQUENCE' :
         'MISMATCH @ SAME SEQUENCE · '+rtext(hr)+' RAW';
+    }else if(lag===0n){
+      el('handoffState').textContent='EXACT RAW UNAVAILABLE';
     }else{
       el('handoffState').textContent=
         'SEQUENCE SKEW · SENDER−CORE '+(lag>0n?'+':'')+String(lag);
@@ -944,14 +1347,8 @@ function renderLive(x){
 
 
 function coreDeltaA8(x){
-  if(
-    !Number.isFinite(x.c20.day) ||
-    !Number.isFinite(x.c20.phase) ||
-    !Number.isFinite(x.c21.day) ||
-    !Number.isFinite(x.c21.phase)
-  ) return null;
-  return (x.c21.day*131072+x.c21.phase) -
-         (x.c20.day*131072+x.c20.phase);
+  const a=x.clockInspection?.c22?.total,b=x.clockInspection?.c21?.total;
+  return a&&b?rnum(rsub(a,b)):null;
 }
 
 function windowCheck(meta,x){
@@ -1017,6 +1414,7 @@ function savePair(x){
         cdSegment:String(x.cd.segment),
         cdRun:String(x.cd.runId)
       },
+      clockPair:'CORE22_MINUS_CORE21',
       coreDelta:String(coreDeltaA8(x) ?? '')
     })
   );
@@ -1027,8 +1425,8 @@ function renderPair(x){
 
   const b=loadPair();
 
-  if(!b){
-    el('pairState').textContent='NOT ZEROED';
+  if(!b || !x.carrierReady){
+    el('pairState').textContent=b?'CARRIER SAMPLE UNAVAILABLE':'NOT ZEROED';
     el('pairAbAdvance').textContent='—';
     el('pairCdAdvance').textContent='—';
     el('pairResidual').textContent='—';
@@ -1078,11 +1476,11 @@ function renderPair(x){
           (cg.obs?' · ΔD/ΔP '+rnum(cg.obs).toFixed(12):'')) : 'NOT EVALUATED';
 
   const nowDelta=coreDeltaA8(x);
-  const startDelta=b.coreDelta===undefined?null:Number(b.coreDelta);
+  const startDelta=b.clockPair==='CORE22_MINUS_CORE21' && b.coreDelta!==''?Number(b.coreDelta):null;
   el('pairPhase').textContent=
     Number.isFinite(startDelta)&&Number.isFinite(nowDelta)
-      ? signed(startDelta,0)+' → '+signed(nowDelta,0)+' · '+
-        signed(nowDelta-startDelta,0)+' A8 s · DIAGNOSTIC ONLY'
+      ? signed(startDelta,3)+' → '+signed(nowDelta,3)+' · '+
+        signed(nowDelta-startDelta,3)+' A8 s · DIAGNOSTIC ONLY'
       : '—';
 
   el('pairAbAdvance').textContent =
@@ -1244,8 +1642,8 @@ function renderUtc(x){
 
   const b=loadUtc();
 
-  if(!b){
-    el('utcState').textContent='OFF';
+  if(!b||!x.carrierReady||!x.core21Rate||x.core21Rate.n<=0n){
+    el('utcState').textContent=b?'CARRIER / C/D SCALE UNAVAILABLE':'OFF';
     el('utcWindow').textContent='—';
     el('utcIdeal').textContent='—';
     el('utcAbPhysical').textContent='—';
@@ -1385,9 +1783,8 @@ el('pairZero').addEventListener(
   'click',
   async()=>{
     const x=
-      latest ||
       await liveSnapshot();
-
+    if(!x.carrierReady){el('pairState').textContent='BOTH CARRIERS REQUIRED';return;}
     savePair(x);
     renderPair(x);
   }
@@ -1412,6 +1809,7 @@ el('utcStart').addEventListener(
     const x=
       await liveSnapshot();
 
+    if(!x.carrierReady||!x.core21Rate||x.core21Rate.n<=0n){el('utcState').textContent='BOTH CARRIERS AND C/D SCALE REQUIRED';return;}
     saveUtc(x);
     latest=x;
 
@@ -1438,7 +1836,11 @@ el('utcClear').addEventListener(
  * ============================================================
  */
 
+let inspectionUpdateInFlight=false;
+
 async function update(){
+  if(inspectionUpdateInFlight) return;
+  inspectionUpdateInFlight=true;
 
   try{
     const x=
@@ -1449,14 +1851,95 @@ async function update(){
     renderLive(x);
     renderPair(x);
     renderUtc(x);
+    renderClockInspection(x);
+    suRender(x);
 
   }catch(err){
+    clockInspectionFailure();
+    suInvalidate('EXISTING SNAPSHOT FAILED');
     console.error(err);
+  }finally{
+    inspectionUpdateInFlight=false;
   }
 }
 
 
+
+/* PERSISTENT ENGINE ROOM WITNESS · READ ONLY */
+function mountPersistentWitness(){
+  const target=document.getElementById('utcGlass');
+  if(!target) throw Error('UTC_GLASS_MISSING');
+  const panel=document.createElement('details');
+  panel.id='persistentSuccessorWitness';
+  panel.style.gridColumn='1 / -1';
+  panel.innerHTML=`
+    <summary>CORE21 / CORE22 · PERSISTENT UTC WITNESS · BEHIND GLASS</summary>
+    <div class="glass">
+      <p id="pwState" aria-live="polite">READING RECORDED EVIDENCE</p>
+      <p id="pwWindow">—</p>
+      <div style="overflow-x:auto">
+      <table style="width:100%;text-align:left">
+        <thead><tr><th>CORE</th><th>STATE</th><th>NATIVE ADVANCE · A8 s</th>
+          <th>UTC EXPECTED · A8 s</th><th>RESIDUAL · A8 s</th>
+          <th>RESIDUAL · CONVENTIONAL s</th><th>ppm</th></tr></thead>
+        <tbody>
+          ${['CORE21','CORE22'].map(k=>`<tr><td>${k} · ${k==='CORE21'?'GANYMEDE':'EUROPA'}</td>
+          ${['status','actual','expected','residual','legacy','ppm'].map(f=>`<td id="pw-${k}-${f}">—</td>`).join('')}</tr>`).join('')}
+        </tbody>
+      </table></div>
+      <p id="pwPair">—</p>
+      <p id="pwHead" style="overflow-wrap:anywhere">—</p>
+      <p><small>Recorded on trade every minute. Host UTC is an external comparison, not certified absolute UTC. Native samples are independent, not simultaneous. Transport request brackets do not bound the age of upstream reports. ppm requires 4096 A8 states of advance. This page has no start, stop or rezero control.</small></p>
+      <details><summary>RECORDED STATUS · JSON</summary>
+        <pre id="pwJson" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:400px;overflow:auto">—</pre>
+      </details>
+    </div>`;
+  target.after(panel);
+  let busy=false;
+  const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  const fields=['status','actual','expected','residual','legacy','ppm'];
+  function blank(message){
+    put('pwState',message);
+    for(const k of ['CORE21','CORE22'])for(const f of fields)put('pw-'+k+'-'+f,'—');
+    for(const id of ['pwWindow','pwPair','pwHead','pwJson'])put(id,'—');
+  }
+  async function refresh(){
+    if(busy)return;
+    busy=true;
+    try{
+      const r=await fetch('/api/shadow/successor-witness',{cache:'no-store'});
+      if(!r.ok)throw Error('HTTP '+r.status);
+      const d=await r.json();
+      if(d.schema!=='A8-SUCCESSOR-WITNESS-PRESENTATION-V1' || d.readOnly!==true)throw Error('CONTRACT');
+      blank(d.state);
+      put('pwJson',JSON.stringify(d,null,2));
+      if(!d.window)return;
+      put('pwWindow','START · '+d.window.startUtc+' | LAST RECORD · '+d.window.lastUtc+' | AGE AT SERVER READ · '+d.window.ageSeconds+' s');
+      put('pwHead','JOURNAL HEAD · '+d.window.headSha256+' · FIRST/LAST RECORD HASHES VERIFIED');
+      for(const k of ['CORE21','CORE22']){
+        const v=d.cores?.[k];
+        if(!v)continue;
+        put('pw-'+k+'-status',v.status);
+        if(d.state==='STALE / CLOCK LABEL INVALID' || !v.valid)continue;
+        for(const f of fields.slice(1))put('pw-'+k+'-'+f,v.display?.[f]??'—');
+      }
+      if(d.state!=='STALE / CLOCK LABEL INVALID' && d.pair){
+        put('pwPair','CORE22 − CORE21 · SAMPLED PHASE '+d.pair.phaseA8+' A8 s | RELATIVE RATE '+d.pair.ppm+' ppm · INDEPENDENT OBSERVATION INTERVALS');
+      }
+    }catch(e){blank('RECORDER INSPECTION UNAVAILABLE · '+e.message);}
+    finally{busy=false;}
+  }
+  refresh();setInterval(refresh,30000);
+}
+
+mountClockInspection();
+suMount();
+mountPersistentWitness();
 update();
+
+const nativeClockEdgeStreams =
+  startClockEdgeStreams();
+
 setInterval(update,1000);
 
 </script>

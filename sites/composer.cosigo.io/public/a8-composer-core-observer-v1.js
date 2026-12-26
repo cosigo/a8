@@ -160,7 +160,7 @@
       This bench is disconnected by default.
       Exact A8 composition may be authored while disconnected.
       Press the existing
-      <strong>CONNECT CORE20</strong>
+      <strong>CONNECT CORE21</strong>
       control to begin observing recovered Core evidence.
       Browser refresh timing below is display machinery only.
     </p>
@@ -188,7 +188,7 @@
         </div>
 
         <div class="a8CoreObserverDetail">
-          recovered Core20 civil authority
+          recovered Core21 civil evidence
         </div>
 
       </div>
@@ -217,7 +217,7 @@
       <div class="a8CoreObserverCell">
 
         <div class="a8CoreObserverLabel">
-          SELECTED RAW
+          C/D DISCIPLINED RAW · EXACT
         </div>
 
         <div
@@ -394,7 +394,7 @@
     try {
       const response =
         await fetch(
-          '/api/core20/clock',
+          '/api/core21/clock',
           {
             cache:
               'no-store'
@@ -414,28 +414,52 @@
 
 
       /*
-       * Exact Core20 public clock contract.
+       * Exact Core21 public clock contract.
        *
        * No field-name guessing:
        *
        *   clock.dayPhase17
-       *   clock.currentSelectedRawPulse
-       *   clock.clockAuthority
+       *   clock.carrier.disciplinedRawExact
+       *   clock.naturalAuthority.body
        */
-      const clock =
-        core.clock || {};
+      if (!(
+        core?.ok === true &&
+        core?.clock?.schema === 'A8-CORE21-CONSUMER-CLOCK-V1' &&
+        core.clock.consumerAuthority === 'NONE' &&
+        core.clock.naturalAuthority?.body === 'GANYMEDE' &&
+        String(core.clock.naturalAuthority?.recurrenceRaw) === '18866420' &&
+        core.clock.carrier?.bank === 'C/D' &&
+        core.clock.carrier?.coordinate === 'CD_DISCIPLINED_RAW' &&
+        /^\d+$/.test(String(core.clock.dayPhase17)) &&
+        BigInt(core.clock.dayPhase17) < 131072n
+    )) {
+        throw new Error('CORE21 CONTRACT MISMATCH');
+      }
+
+      const clock = core.clock;
 
 
       const phase =
         clock.dayPhase17;
 
 
+      const coordinate = clock.carrier.disciplinedRawExact;
+
+      if (
+        !coordinate ||
+        !/^-?\d+$/.test(String(coordinate.numerator)) ||
+        !/^\d+$/.test(String(coordinate.denominator)) ||
+        BigInt(coordinate.denominator) <= 0n
+      ) {
+        throw new Error('EXACT C/D RAW UNAVAILABLE');
+      }
+
       const raw =
-        clock.currentSelectedRawPulse;
+        String(coordinate.numerator) + '/' +
+        String(coordinate.denominator);
 
 
-      const authority =
-        clock.clockAuthority;
+      const authority = clock.naturalAuthority.body;
 
 
       if (
@@ -589,7 +613,7 @@
 
 
   /*
-   * The existing Composer owns CONNECT CORE20.
+   * The existing Composer owns CONNECT CORE21.
    *
    * We merely observe the same explicit user
    * action after the Composer's own handler.

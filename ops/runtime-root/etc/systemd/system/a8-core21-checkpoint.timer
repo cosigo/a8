@@ -1,0 +1,10 @@
+[Unit]
+Description=A8 Core21 Hourly Rolling Checkpoint
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+Unit=a8-core21-checkpoint.service
+
+[Install]
+WantedBy=timers.target

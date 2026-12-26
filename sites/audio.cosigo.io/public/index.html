@@ -387,6 +387,392 @@ body{
   <link rel="icon" type="image/png" sizes="16x16" href="https://cosigo.io/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="https://cosigo.io/apple-touch-icon.png">
   <!-- COSIGO-CANONICAL-FAVICON-END -->
+
+<style id="a8-core22-audio-readability">
+
+/* Keep instrument values within their own fields. */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+.panel,
+.trainer-note,
+.trainer-note > *,
+.controls,
+.controls > * {
+    min-width: 0;
+}
+
+.panel .big,
+.panel .value,
+.panel .metric {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Connection cabinet. */
+#a8-audio-core-purity-link {
+    padding: clamp(16px, 3vw, 32px);
+}
+
+#a8-audio-core-purity-link .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+#a8AudioCoreConnect {
+    max-width: 100%;
+    white-space: normal;
+    min-height: 44px;
+}
+
+#a8AudioCoreStatus {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#a8-audio-core-purity-link .trainer-note {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+#a8-audio-core-purity-link .trainer-note > div {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid rgba(170, 180, 195, .25);
+    border-radius: 10px;
+    background: rgba(7, 11, 16, .65);
+}
+
+#a8-audio-core-purity-link .trainer-note > div:nth-child(3),
+#a8-audio-core-purity-link .trainer-note > div:nth-child(4) {
+    grid-column: 1 / -1;
+}
+
+#a8-audio-core-purity-link .k {
+    display: block;
+    margin-bottom: 8px;
+    line-height: 1.4;
+    letter-spacing: .06em;
+}
+
+#a8-audio-core-purity-link .big {
+    font-size: clamp(16px, 2.2vw, 24px);
+    line-height: 1.35;
+    margin: 5px 0 10px;
+    overflow-wrap: anywhere;
+}
+
+#a8AudioCoreRaw {
+    font-family: ui-monospace, monospace;
+    font-size: clamp(12px, 1.5vw, 15px) !important;
+    line-height: 1.7 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-all;
+    user-select: text;
+}
+
+#a8AudioCorePhase {
+    font-family: ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Trainer controls and reference fields. */
+.panel .controls {
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.panel button,
+.panel select,
+.panel input {
+    max-width: 100%;
+}
+
+.panel button {
+    white-space: normal;
+}
+
+.panel canvas,
+.panel svg,
+.panel img {
+    max-width: 100%;
+}
+
+#scopeToggle,
+#playDirect,
+#half,
+#double,
+#stop {
+    min-height: 42px;
+}
+
+#relationRead,
+#a8Read,
+#legacyRead,
+#octaveRead {
+    overflow-wrap: anywhere;
+    word-break: normal;
+    max-width: 100%;
+    line-height: 1.4;
+}
+
+.panel .small,
+.panel .sub,
+.panel p {
+    line-height: 1.55;
+}
+
+@media (max-width: 650px) {
+    #a8-audio-core-purity-link .trainer-note {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #a8-audio-core-purity-link .trainer-note > div {
+        grid-column: 1 / -1;
+    }
+
+    #a8AudioCoreConnect {
+        width: 100%;
+    }
+}
+
+</style>
+
+
+<style id="a8-audio-explanatory-contrast">
+
+section[data-a8-contrast="dark"] {
+    background: #14222e !important;
+    color: #edf3f7 !important;
+    border: 1px solid #3c5263 !important;
+    border-radius: 12px !important;
+    padding: clamp(18px, 3vw, 32px) !important;
+}
+
+/* Remove inherited white surfaces inside these information panels. */
+section[data-a8-contrast="dark"] div {
+    background-color: transparent !important;
+    background-image: none !important;
+    color: #edf3f7 !important;
+    min-width: 0;
+}
+
+/* High-contrast explanatory text. */
+section[data-a8-contrast="dark"] :is(
+    h1, h2, h3, h4, p, span, label,
+    strong, b, small, .small, .sub,
+    .k, .label, .big, .value, .metric
+) {
+    color: #edf3f7 !important;
+    text-shadow: none !important;
+    opacity: 1 !important;
+    overflow-wrap: anywhere;
+}
+
+/* Give numerical readings a distinct but readable accent. */
+section[data-a8-contrast="dark"] :is(
+    .big, .value, strong, b
+) {
+    color: #f2cf83 !important;
+    font-variant-numeric: tabular-nums;
+}
+
+section[data-a8-contrast="dark"] :is(
+    .trainer-note, .grid, .readouts
+) > div {
+    background: #1c3040 !important;
+    border: 1px solid #40576b !important;
+    border-radius: 9px;
+    padding: 14px;
+}
+
+section[data-a8-contrast="dark"] :is(
+    .small, small, .sub
+) {
+    color: #d0dce5 !important;
+    line-height: 1.6;
+}
+
+section[data-a8-contrast="dark"] a {
+    color: #9bd8ff !important;
+}
+
+</style>
+
+
+<style id="a8-audio-instrument-contrast">
+
+/* Consistent contrast throughout both instrument cabinets. */
+#a8-audio-core-purity-link,
+#a8-waveform-scope-panel {
+    background: #14222e !important;
+    color: #edf3f7 !important;
+    border: 1px solid #40576b !important;
+    border-radius: 12px;
+}
+
+:is(#a8-audio-core-purity-link, #a8-waveform-scope-panel) div {
+    background-color: transparent !important;
+    color: #edf3f7 !important;
+    min-width: 0;
+}
+
+:is(#a8-audio-core-purity-link, #a8-waveform-scope-panel)
+:is(h2, h3, p, span, label, small, strong, b,
+    .small, .sub, .k, .label, .note, .big, .value) {
+    color: #edf3f7 !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+    overflow-wrap: anywhere;
+}
+
+/* Contained live readout fields. */
+#a8-audio-core-purity-link .trainer-note > div,
+#a8-waveform-scope-panel div:has(> #a8Read),
+#a8-waveform-scope-panel div:has(> #legacyRead),
+#a8-waveform-scope-panel div:has(> #relationRead),
+#a8-waveform-scope-panel div:has(> #octaveRead) {
+    background: #1c3040 !important;
+    border: 1px solid #40576b !important;
+    border-radius: 9px;
+    padding: 14px;
+    min-width: 0;
+}
+
+/* Gold instrument values. */
+#a8Read,
+#legacyRead,
+#octaveRead,
+#a8AudioCoreAuthority,
+#a8AudioCorePhase,
+#a8AudioCoreRaw,
+#a8AudioCoreScale {
+    color: #f2cf83 !important;
+    font-variant-numeric: tabular-nums;
+}
+
+#relationRead {
+    color: #e0eaf1 !important;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Explanatory paragraphs must remain legible. */
+:is(#a8-audio-core-purity-link, #a8-waveform-scope-panel)
+:is(p, .small, .sub, .note, small) {
+    color: #d5e0e9 !important;
+    line-height: 1.65;
+}
+
+/* Controls keep their own readable surfaces. */
+:is(#a8-audio-core-purity-link, #a8-waveform-scope-panel)
+:is(button, select, option, input[type="number"]) {
+    background: #263b4d !important;
+    color: #f3f7fa !important;
+    border-color: #688196 !important;
+}
+
+:is(#a8-audio-core-purity-link, #a8-waveform-scope-panel)
+button:disabled {
+    background: #263039 !important;
+    color: #b5c2ce !important;
+    opacity: 1 !important;
+}
+
+/* Never change the scope drawing geometry. */
+#a8-waveform-scope-panel canvas {
+    max-width: 100%;
+}
+
+</style>
+
+
+<style id="a8-frequency-ladder-contrast">
+
+section[data-a8-ladder-contrast="dark"] {
+    background: #14222e !important;
+    color: #edf3f7 !important;
+    border: 1px solid #40576b !important;
+    border-radius: 12px;
+}
+
+section[data-a8-ladder-contrast="dark"] h2 {
+    color: #f2cf83 !important;
+    background: transparent !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+}
+
+section[data-a8-ladder-contrast="dark"] p,
+section[data-a8-ladder-contrast="dark"] p strong {
+    color: #edf3f7 !important;
+    background: transparent !important;
+    opacity: 1 !important;
+    line-height: 1.65;
+}
+
+</style>
+
+
+<style id="a8-core22-gold-connection">
+
+#a8-audio-core-purity-link #a8AudioCoreConnect {
+    background: linear-gradient(
+        110deg,
+        #b68a34,
+        #e3bb64,
+        #ffe4a3,
+        #c69b43,
+        #f2cf83,
+        #b68a34
+    ) !important;
+
+    background-size: 300% 100% !important;
+    color: #30210e !important;
+    border: 1px solid #ffe4a3 !important;
+    border-radius: 9px;
+    font-weight: 850;
+    text-shadow: none !important;
+    box-shadow: 0 3px 16px rgba(218, 173, 77, .24);
+    animation:
+        a8GoldSweep 5s ease-in-out infinite,
+        a8GoldHalo 3s ease-in-out infinite !important;
+}
+
+@keyframes a8GoldHalo {
+    0%, 100% {
+        box-shadow:
+            0 0 8px rgba(242, 207, 131, .45),
+            0 0 18px rgba(218, 173, 77, .25);
+    }
+    50% {
+        box-shadow:
+            0 0 16px rgba(255, 224, 148, .85),
+            0 0 32px rgba(218, 173, 77, .55);
+    }
+}
+
+@keyframes a8GoldSweep {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #a8-audio-core-purity-link #a8AudioCoreConnect {
+        animation: none !important;
+        background-position: 50% 50% !important;
+    }
+}
+
+</style>
+
 </head>
 <body>
 <style id="a8-topside-coherence-02-style">
@@ -571,7 +957,7 @@ body{
   </div>
 </nav>
 
-<section class="panel">
+<section class="panel" data-a8-contrast="dark">
     <h1>Auspicious 8 — Frequency Trainer</h1>
     <p class="sub">
       Learn frequency using the A8 second. The physical sound does not change; the time ruler used to count its cycles does.
@@ -587,7 +973,7 @@ body{
       score position or run state.
     </p>
     <div class="controls">
-      <button id="a8AudioCoreConnect" type="button">CONNECT TO A8 CORE · AUDIO PURITY</button>
+      <button id="a8AudioCoreConnect" type="button">CONNECT TO CORE22 · AUDIO PURITY</button>
       <span id="a8AudioCoreStatus" class="small"><b>DISCONNECTED · AUDIO LOCKED</b></span>
     </div>
     <div class="trainer-note">
@@ -602,329 +988,51 @@ body{
         <div class="small">server-derived native civil phase</div>
       </div>
       <div>
-        <span class="k">SELECTED RAW</span>
+        <span class="k">A/B DISCIPLINED RAW · EXACT</span>
         <div class="big" id="a8AudioCoreRaw">—</div>
-        <div class="small">must advance; static raw fails closed</div>
+        <div class="small">confirmed native carrier coordinate</div>
       </div>
       <div>
-        <span class="k">CORE → DAC SCALE</span>
+        <span class="k">DAC TRANSLATION · OUTPUT ONLY</span>
         <div class="big" id="a8AudioCoreScale">WAITING FOR CORE</div>
-        <div class="small">measured from live Core progression</div>
+        <div class="small">fixed final-output translation only</div>
       </div>
     </div>
   </section>
 
 
 <script id="a8-audio-public-phase-display-script">
-window.A8AudioPublicPhaseDisplay = (() => {
-  'use strict';
+window.A8AudioPublicPhaseDisplay = Object.freeze({
+  ingest(value) {
+    const el = document.getElementById('a8AudioCorePhase');
 
-  /*
-   * PUBLIC DISPLAY ONLY.
-   *
-   * Native Core20 observations establish DAY_PHASE17.
-   * performance.now() only paints visible integer progression
-   * between those observations.
-   *
-   * Nothing here feeds Core20, raw, audio timing,
-   * score position, frequency, WebAudio or DAC.
-   */
+    if (!el) return;
 
-  const DAY = 131072;
-
-  const A8_STATE_MS =
-    (86400 * 1000) / DAY;
-
-  let anchorPhase = null;
-  let anchorPerf = null;
-  let lastNativePhase = null;
-
-  function modDay(v) {
-    return ((v % DAY) + DAY) % DAY;
-  }
-
-  function signedDistance(from, to) {
-    let d = modDay(to - from);
-
-    if (d > DAY / 2) {
-      d -= DAY;
-    }
-
-    return d;
-  }
-
-  function phaseAt(now) {
-    if (
-      anchorPhase === null ||
-      anchorPerf === null
-    ) {
-      return null;
-    }
-
-    const advance =
-      Math.floor(
-        Math.max(
-          0,
-          now - anchorPerf
-        ) /
-        A8_STATE_MS
-      );
-
-    return modDay(
-      anchorPhase +
-      advance
-    );
-  }
-
-  function paint(value) {
-    const el =
-      document.getElementById(
-        'a8AudioCorePhase'
-      );
-
-    if (!el) {
-      return;
-    }
+    const p = Number(value);
 
     el.textContent =
-      value === null
-        ? '—'
-        : String(value);
+      value !== null &&
+      Number.isInteger(p) &&
+      p >= 0 &&
+      p < 131072
+        ? String(p)
+        : '—';
+  },
+
+  render() {
+    // No browser extrapolation.
+  },
+
+  clear() {
+    const el = document.getElementById('a8AudioCorePhase');
+    if (el) el.textContent = '—';
   }
-
-  function clear() {
-    anchorPhase = null;
-    anchorPerf = null;
-    lastNativePhase = null;
-
-    paint(null);
-  }
-
-  function ingest(value) {
-    const native =
-      Number(value);
-
-    if (!Number.isFinite(native)) {
-      clear();
-      return;
-    }
-
-    const p =
-      modDay(
-        Math.floor(native)
-      );
-
-    const now =
-      performance.now();
-
-    if (
-      anchorPhase === null ||
-      anchorPerf === null
-    ) {
-      anchorPhase = p;
-      anchorPerf = now;
-      lastNativePhase = p;
-      paint(p);
-      return;
-    }
-
-    if (p === lastNativePhase) {
-      return;
-    }
-
-    const predicted =
-      phaseAt(now);
-
-    if (
-      predicted === null ||
-      Math.abs(
-        signedDistance(
-          predicted,
-          p
-        )
-      ) > 8
-    ) {
-      anchorPhase = p;
-      anchorPerf = now;
-      paint(p);
-    }
-
-    lastNativePhase = p;
-  }
-
-  function render(now) {
-    const p =
-      phaseAt(now);
-
-    if (p !== null) {
-      paint(p);
-    }
-  }
-
-  return Object.freeze({
-    ingest,
-    render,
-    clear
-  });
-})();
+});
 </script>
 
-<div id="a8-chime" class="a8root">
-  <style>
-    #a8-chime{box-sizing:border-box;width:100%;padding:0;background:transparent;color:light-dark(#17191b,#f1f3f5);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border-radius:8px}
-    #a8-chime *{box-sizing:border-box}
-    #a8-chime .wrap{width:100%;max-width:none;margin:0}
-    #a8-chime .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}
-    #a8-chime .kicker{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.58}
-    #a8-chime h2{font-size:clamp(28px,6vw,48px);line-height:1;margin:6px 0 8px;font-weight:850;letter-spacing:-.04em}
-    #a8-chime .sub{max-width:520px;font-size:14px;line-height:1.5;opacity:.68}
-    #a8-chime .readout{text-align:right;min-width:150px}
-    #a8-chime .time{font-variant-numeric:tabular-nums;font-size:30px;font-weight:800;letter-spacing:-.03em}
-    #a8-chime .time small{font-size:12px;font-weight:700;opacity:.55;letter-spacing:.08em}
-    #a8-chime .panel{background:light-dark(rgba(255,255,255,.30),rgba(25,28,32,.30));border:1px solid light-dark(#d9d6ce,#30343a);border-radius:8px;padding:22px;backdrop-filter:blur(3px)}
-    #a8-chime .controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-    #a8-chime button{min-height:52px;padding:0 24px;border:0;border-radius:8px;font:inherit;font-weight:850;cursor:pointer;transition:transform .12s ease,opacity .12s ease}
-    #a8-chime button:active{transform:scale(.98)}
-    #a8-chime button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-    #a8-chime .start{background:light-dark(#17191b,#f1f3f5);color:light-dark(#fff,#111315)}
-    #a8-chime .status{font-size:13px;font-weight:750;opacity:.62}
-    #a8-chime .seconds{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:5px;margin:22px 0 14px}
-    #a8-chime .sec{height:18px;border-radius:5px;background:light-dark(#e6e3dc,#2a2e33);transition:background .08s ease,transform .08s ease}
-    #a8-chime .sec.on{background:light-dark(#34383d,#e5e8eb);transform:translateY(-2px)}
-    #a8-chime .tonebox{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-    #a8-chime .metric{padding:15px 16px;border-radius:8px;background:light-dark(rgba(241,239,233,.30),rgba(34,38,43,.30))}
-    #a8-chime .label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;opacity:.5;margin-bottom:5px}
-    #a8-chime .value{font-size:20px;font-weight:850;font-variant-numeric:tabular-nums}
-    #a8-chime .tones{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin-top:18px}
-    #a8-chime .tone{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;background:light-dark(rgba(235,232,225,.30),rgba(40,44,49,.30));font-size:14px;font-weight:850;transition:transform .08s ease,background .08s ease}
-    #a8-chime .tone.live{transform:translateY(-4px) scale(1.04);background:light-dark(#25292d,#f0f2f4);color:light-dark(#fff,#111315)}
-    #a8-chime .foot{font-size:11px;line-height:1.45;opacity:.48;margin-top:15px}
-    @media(max-width:520px){#a8-chime{padding:0}#a8-chime .readout{text-align:left}.a8root .tonebox{grid-template-columns:1fr}.a8root .seconds{gap:3px}.a8root .sec{height:14px}}
 
-    @media(prefers-reduced-motion:reduce){#a8-chime *{transition:none!important}}
-  </style>
 
-  <style id="a8-audio-glass-cards-final">
-    /*
-     * A8 AUDIO · GLASS PRESENTATION
-     * Presentation only.
-     * No Core20 / ditty / WebAudio authority changes.
-     */
-
-    /* Primary Audio laboratory cards */
-    .panel{
-      background:rgba(7,11,16,.28) !important;
-      backdrop-filter:blur(1px);
-      -webkit-backdrop-filter:blur(1px);
-    }
-
-    /* Core-connected music information card */
-    .a8-core-music{
-      background:rgba(8,12,18,.24) !important;
-    }
-
-    /* Numerical/readout wells */
-    .readout > div{
-      background:rgba(7,11,16,.14);
-    }
-
-    /* Native ditty card */
-    #a8-chime .panel{
-      background:rgba(7,11,16,.24) !important;
-      backdrop-filter:blur(1px);
-      -webkit-backdrop-filter:blur(1px);
-    }
-
-    /* Ditty metric wells */
-    #a8-chime .metric{
-      background:rgba(10,15,21,.16) !important;
-    }
-
-    /* Tone pads remain visible but reveal the antique artwork */
-    #a8-chime .tone{
-      background:rgba(18,23,29,.18) !important;
-    }
-
-    /* Active tone remains an obvious instrument state */
-    #a8-chime .tone.live{
-      background:#f0f2f4 !important;
-      color:#111315 !important;
-    }
-
-    /* Keep implementation/readout text blocks glassy */
-    .a8-core-music pre{
-      background:rgba(0,0,0,.16) !important;
-    }
-
-    /*
-     * Controls deliberately remain stronger than cards.
-     * CONNECT beacon, buttons, selects and nav retain
-     * their existing presentation.
-     */
-
-    @media(max-width:760px){
-      .panel{
-        background:rgba(7,11,16,.44) !important;
-        backdrop-filter:none;
-        -webkit-backdrop-filter:none;
-      }
-
-      .a8-core-music{
-        background:rgba(8,12,18,.38) !important;
-      }
-
-      .readout > div,
-      #a8-chime .metric{
-        background:rgba(8,14,21,.28) !important;
-      }
-
-      #a8-chime .panel{
-        background:rgba(7,11,16,.40) !important;
-        backdrop-filter:none;
-        -webkit-backdrop-filter:none;
-      }
-    }
-  </style>
-
-  <div class="wrap">
-    <div class="panel ditty-combined">
-      <div class="hero">
-        <div>
-          <div class="kicker">Auspicious 8 · Core20 native ditty</div>
-          <h2>8-bar Core20 native ditty</h2>
-          <div class="sub">Eight bars driven directly by the live Core20 native divider. Core20 determines every note boundary from selected raw evidence and the recovered Sun-return ruler. The browser is only the final speaker transducer: it receives native note events and sounds them.</div>
-        </div>
-        <div class="readout">
-          <div class="time">BAR <span id="elapsed">—</span> <small>/ 8</small></div>
-        </div>
-      </div>
-
-      <div class="controls">
-        <button type="button" class="start" id="toggle">START DITTY</button>
-        <span class="status" id="status" aria-live="polite">Connect Core20 · then start ditty</span>
-      </div>
-
-      <div class="seconds" id="seconds" aria-label="8 bar Core20 ditty progress"></div>
-
-      <div class="tonebox">
-        <div class="metric">
-          <div class="label">Current native note</div>
-          <div class="value" id="currentTone">—</div>
-        </div>
-        <div class="metric">
-          <div class="label">Current note length</div>
-          <div class="value" id="currentDur">—</div>
-        </div>
-      </div>
-
-      <div class="tones" id="tones" aria-label="A8 tone indicators"></div>
-
-      <div class="foot">Native pitch is expressed as cycles per A8 second. The 8-bar score, note order and 1 · 1/2 · 1/4 · 1/8 · 1/16 A8-second boundaries come from Core20. WebAudio is used only after each native note event reaches the final speaker-output boundary.</div>
-    </div>
-  </div>
-</div>
-
-  <section class="panel native">
+  <section class="panel native" id="a8-waveform-scope-panel">
     <h2>Simple Waveform Scope</h2>
 
     <div class="controls" style="margin-top:10px">
@@ -1046,7 +1154,7 @@ window.A8AudioPublicPhaseDisplay = (() => {
     </p>
   </section>
 
-  <section class="panel">
+  <section class="panel" data-a8-ladder-contrast="dark">
     <h2>Binary A8 frequency ladder</h2>
     <p class="small">
       Every adjacent button is an exact ×2 or ÷2 in <b>cycles per A8 second</b>.
@@ -1074,8 +1182,45 @@ window.A8AudioPublicPhaseDisplay = (() => {
 
 
 
-  <section class="panel reference-read" id="conversionBox">
+  <section class="panel reference-read" id="conversionBox" data-a8-contrast="dark">
     <h2>Reference translation — audio-output boundary</h2>
+
+<div id="a8-dac-translation-explanation"
+     style="margin:18px 0;padding:18px;
+            border:1px solid #6996ad;border-radius:10px">
+
+  <h3>Understanding the DAC translation</h3>
+
+  <p>One nominal A8 day contains 131,072 A8 seconds.
+     Expressed using the conventional 86,400-second day
+     for output comparison:</p>
+
+  <p style="font-size:clamp(16px,2vw,22px);
+            font-family:monospace;overflow-wrap:anywhere">
+    <strong>86,400 ÷ 131,072 = 675 / 1024</strong>
+  </p>
+
+  <p><strong>0.6591796875</strong>
+     conventional seconds per nominal A8 second.</p>
+
+  <p>The browser output frequency therefore becomes:</p>
+
+  <p style="font-size:clamp(16px,2vw,22px)">
+    <strong>
+      f<sub>DAC</sub> = f<sub>A8</sub> × 1024 / 675
+    </strong>
+  </p>
+
+  <p>Example: 512 cycles per A8 second corresponds to
+     approximately 776.7230 Hz at the DAC output boundary.</p>
+
+  <p class="small">
+    This nominal conversion is used exclusively for speaker
+    output. It does not define, advance, calibrate or correct
+    the natural A8 clock.
+  </p>
+</div>
+
     <p>
       A8 frequency is counted in <b>cycles per A8 SECOND</b>. The A8 timebase is referenced to the
       Jovian 1:2:4 recovery architecture — <b>Io ×4 · Europa ×2 · Ganymede ×1</b>.
@@ -1130,11 +1275,11 @@ let a8AudioCoreStaticSamples = 0;
 let a8AudioCoreAnchor = null;
 let a8AudioCoreCalibrationSamples = 0;
 
-const A8_AUDIO_CORE_URL = "/api/hardware/day-phase17";
+
 const A8_AUDIO_DAY_STATES = 131072;
 const A8_AUDIO_STATIC_SAMPLE_LIMIT = 6;
 
-const ladder = [16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768];
+const ladder = [16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192];
 
 const $ = id => document.getElementById(id);
 
@@ -1323,432 +1468,6 @@ function a8AudioWrapPhaseDelta(nowPhase, oldPhase) {
   let d = nowPhase - oldPhase;
   if (d < 0) d += A8_AUDIO_DAY_STATES;
   return d;
-}
-
-function a8AudioCalibrateFromCore(phase, raw, audioNow) {
-  if (
-    !Number.isFinite(phase) ||
-    !Number.isFinite(audioNow) ||
-    raw === null
-  ) {
-    return;
-  }
-
-  if (!a8AudioCoreAnchor) {
-    a8AudioCoreAnchor = { phase, raw, audioNow };
-    return;
-  }
-
-  if (phase === a8AudioCoreAnchor.phase) {
-    return;
-  }
-
-  const dPhase =
-    a8AudioWrapPhaseDelta(
-      phase,
-      a8AudioCoreAnchor.phase
-    );
-
-  const dAudio =
-    audioNow -
-    a8AudioCoreAnchor.audioNow;
-
-  const dRawBig =
-    raw -
-    a8AudioCoreAnchor.raw;
-
-  const dRaw =
-    Number(dRawBig);
-
-  if (
-    dPhase > 0 &&
-    dPhase < 64 &&
-    dAudio > 0 &&
-    Number.isFinite(dAudio) &&
-    dRaw > 0 &&
-    Number.isFinite(dRaw)
-  ) {
-    const audioSample =
-      dAudio / dPhase;
-
-    const rawSample =
-      dRaw / dPhase;
-
-    if (
-      Number.isFinite(audioSample) &&
-      audioSample > 0 &&
-      Number.isFinite(rawSample) &&
-      rawSample > 0
-    ) {
-      audioSecondsPerA8Second =
-        audioSecondsPerA8Second === null
-          ? audioSample
-          : (
-              audioSecondsPerA8Second * 0.8 +
-              audioSample * 0.2
-            );
-
-      a8AudioRawPulsesPerA8Second =
-        a8AudioRawPulsesPerA8Second === null
-          ? rawSample
-          : (
-              a8AudioRawPulsesPerA8Second * 0.8 +
-              rawSample * 0.2
-            );
-
-      a8AudioCoreCalibrationSamples++;
-    }
-  }
-
-  a8AudioCoreAnchor = { phase, raw, audioNow };
-}
-
-async function a8AudioPollCore() {
-  if (
-    !a8AudioCoreRequested ||
-    a8AudioCorePollBusy
-  ) {
-    return;
-  }
-
-  a8AudioCorePollBusy = true;
-
-  try {
-    const response =
-      await fetch(
-        A8_AUDIO_CORE_URL,
-        { cache: 'no-store' }
-      );
-
-    if (!response.ok) {
-      throw new Error(
-        'HTTP ' + response.status
-      );
-    }
-
-    const payload =
-      await response.json();
-
-    const civil =
-      payload && payload.phase
-        ? payload.phase
-        : payload;
-
-    const status =
-      String(
-        civil && civil.status
-          ? civil.status
-          : ''
-      );
-
-    const phase =
-      Number(
-        civil &&
-        civil.dayPhase17
-      );
-
-    const raw =
-      a8AudioParseRaw(
-        civil &&
-        civil.currentSelectedRawPulse
-      );
-
-    a8AudioCorePhase =
-      Number.isFinite(phase)
-        ? phase
-        : null;
-
-    a8AudioCoreRaw =
-      raw;
-
-    window.A8AudioPublicPhaseDisplay.ingest(
-      status === 'DAY_PHASE17_CIVIL_CLOCK_ACTIVE'
-        ? a8AudioCorePhase
-        : null
-    );
-
-    a8AudioSetText(
-      'a8AudioCoreRaw',
-      raw === null
-        ? '—'
-        : raw.toString()
-    );
-
-    if (
-      status !==
-      'DAY_PHASE17_CIVIL_CLOCK_ACTIVE'
-    ) {
-      a8AudioCoreLastRaw = raw;
-      a8AudioCoreStaticSamples = 0;
-      a8AudioHardStop(
-        'CIVIL CLOCK NOT ACTIVE · AUDIO LOCKED'
-      );
-      a8AudioStatus(
-        'CONNECTED · WAITING FOR ACTIVE DAY_PHASE17',
-        'CORE CONNECTED · OUTPUT LOCKED',
-        'NO LIVE CIVIL PHASE'
-      );
-      return;
-    }
-
-    if (
-      a8AudioCorePhase === null ||
-      raw === null
-    ) {
-      a8AudioHardStop(
-        'NATIVE CORE FIELDS NOT AVAILABLE · AUDIO LOCKED'
-      );
-      a8AudioStatus(
-        'CONNECTED · WAITING FOR NATIVE CORE FIELDS',
-        'CORE CONNECTED · OUTPUT LOCKED',
-        'NO DAC SCALE'
-      );
-      return;
-    }
-
-    if (
-      a8AudioCoreLastRaw !== null &&
-      raw < a8AudioCoreLastRaw
-    ) {
-      a8AudioCoreLastRaw = raw;
-      a8AudioCoreStaticSamples = 0;
-      a8AudioHardStop(
-        'CORE RAW RESET · AUDIO STOPPED'
-      );
-      a8AudioStatus(
-        'CORE RESET · RECALIBRATING',
-        'CORE CONNECTED · OUTPUT LOCKED',
-        'WAITING FOR FRESH PROGRESSION'
-      );
-      return;
-    }
-
-    const rawAdvanced =
-      a8AudioCoreLastRaw === null ||
-      raw > a8AudioCoreLastRaw;
-
-    if (
-      a8AudioCoreLastRaw !== null &&
-      raw === a8AudioCoreLastRaw
-    ) {
-      a8AudioCoreStaticSamples++;
-    } else {
-      a8AudioCoreStaticSamples = 0;
-    }
-
-    a8AudioCoreLastRaw = raw;
-
-    if (
-      a8AudioCoreStaticSamples >=
-      A8_AUDIO_STATIC_SAMPLE_LIMIT
-    ) {
-      a8AudioHardStop(
-        'CORE NOT ADVANCING · AUDIO STOPPED'
-      );
-      a8AudioStatus(
-        'CORE NOT ADVANCING · AUDIO STOPPED',
-        'CORE CONNECTED · OUTPUT LOCKED',
-        'STATIC RAW · NO BROWSER HOLDOVER'
-      );
-      return;
-    }
-
-    const ac =
-      ensureAudio();
-
-    if (rawAdvanced) {
-      a8AudioCalibrateFromCore(
-        a8AudioCorePhase,
-        raw,
-        ac.currentTime
-      );
-    }
-
-    if (
-      a8AudioCoreCalibrationSamples >= 2 &&
-      Number.isFinite(audioSecondsPerA8Second) &&
-      audioSecondsPerA8Second > 0 &&
-      Number.isFinite(a8AudioRawPulsesPerA8Second) &&
-      a8AudioRawPulsesPerA8Second > 0
-    ) {
-      const becameReady =
-        !a8AudioCoreReady;
-
-      a8AudioCoreReady = true;
-
-      a8AudioStatus(
-        'CONNECTED · PURITY LOCKED',
-        'A8 CORE · DAY_PHASE17',
-        audioSecondsPerA8Second.toFixed(4) +
-          ' device s / A8 second · measured live'
-      );
-
-      a8AudioSetPlaybackGate();
-
-      if (becameReady) {
-        const relation = $('relationRead');
-        if (relation && !osc) {
-          relation.textContent =
-            'Core purity locked · choose an A8 frequency.';
-        }
-      }
-    } else {
-      a8AudioCoreReady = false;
-      a8AudioSetPlaybackGate();
-
-      a8AudioStatus(
-        'CONNECTED · CALIBRATING FROM LIVE DAY_PHASE17',
-        'A8 CORE · CONNECTED',
-        'MEASURING CORE → DAC SCALE'
-      );
-    }
-
-    /*
-     * Every live tick publishes only Core-derived coordinates.
-     * Listener timing is transport. Score position must be computed from raw.
-     */
-    a8AudioEvent(
-      'a8-audio-core-tick',
-      {
-        ready: a8AudioCoreReady,
-        raw: raw.toString(),
-        phase: a8AudioCorePhase,
-        rawPulsesPerA8Second:
-          a8AudioRawPulsesPerA8Second,
-        audioSecondsPerA8Second
-      }
-    );
-
-  } catch (err) {
-    a8AudioCoreRaw = null;
-    a8AudioCorePhase = null;
-
-    a8AudioHardStop(
-      'CORE LINK LOST · AUDIO STOPPED'
-    );
-
-    a8AudioStatus(
-      'CORE LINK LOST · AUDIO STOPPED',
-      'NO LIVE CORE · NO AUDIO',
-      'NO DAC SCALE'
-    );
-
-  } finally {
-    a8AudioCorePollBusy = false;
-  }
-}
-
-function a8AudioObserverLoop() {
-  if (!a8AudioCoreRequested) {
-    return;
-  }
-
-  window.A8AudioPublicPhaseDisplay.render(
-    performance.now()
-  );
-
-  a8AudioCoreFrame++;
-
-  /*
-   * Browser frame cadence is sampling/safety transport only.
-   * It never advances A8 phase, score position, frequency or run state.
-   */
-  if ((a8AudioCoreFrame & 3) === 0) {
-    a8AudioPollCore();
-  }
-
-  requestAnimationFrame(
-    a8AudioObserverLoop
-  );
-}
-
-function a8AudioDisconnect() {
-  a8AudioCoreRequested = false;
-  a8AudioCorePollBusy = false;
-  a8AudioCoreLastRaw = null;
-  a8AudioCoreRaw = null;
-  a8AudioCorePhase = null;
-  a8AudioCoreStaticSamples = 0;
-
-  a8AudioHardStop(
-    'DISCONNECTED · AUDIO LOCKED'
-  );
-
-  const button =
-    $('a8AudioCoreConnect');
-
-  if (button) {
-    button.textContent =
-      'CONNECT TO A8 CORE · AUDIO PURITY';
-  }
-
-  window.A8AudioPublicPhaseDisplay.clear();
-
-  a8AudioSetText(
-    'a8AudioCoreRaw',
-    '—'
-  );
-
-  a8AudioStatus(
-    'DISCONNECTED · AUDIO LOCKED',
-    'NO CORE · NO AUDIO',
-    'WAITING FOR EXPLICIT CONNECTION'
-  );
-
-  if (
-    ctx &&
-    ctx.state === 'running'
-  ) {
-    ctx.suspend().catch(() => {});
-  }
-}
-
-function a8AudioConnectRequested() {
-  if (a8AudioCoreRequested) {
-    a8AudioDisconnect();
-    return;
-  }
-
-  /*
-   * Explicit user gesture only.
-   * Creating/resuming Web Audio here exposes the downstream DAC coordinate;
-   * it does not establish A8 time.
-   */
-  ensureAudio();
-
-  a8AudioCoreRequested = true;
-  a8AudioCoreReady = false;
-  a8AudioCorePollBusy = false;
-  a8AudioCoreFrame = 0;
-  a8AudioCoreLastRaw = null;
-  a8AudioCoreRaw = null;
-  a8AudioCorePhase = null;
-  a8AudioCoreStaticSamples = 0;
-  a8AudioResetCalibration();
-
-  const button =
-    $('a8AudioCoreConnect');
-
-  if (button) {
-    button.textContent =
-      'DISCONNECT CORE · AUDIO SILENT';
-  }
-
-  a8AudioStatus(
-    'CONNECTING · WAITING FOR LIVE CORE',
-    'CORE REQUESTED · OUTPUT LOCKED',
-    'CALIBRATION NOT YET ESTABLISHED'
-  );
-
-  a8AudioSetPlaybackGate();
-
-  /*
-   * No observer loop exists until this explicit button path is invoked.
-   */
-  a8AudioPollCore();
-  requestAnimationFrame(
-    a8AudioObserverLoop
-  );
 }
 
 function ensureAudio() {
@@ -2206,7 +1925,7 @@ function playA8(a8Frequency) {
     !(a8AudioRawPulsesPerA8Second > 0)
   ) {
     a8AudioHardStop(
-      'CONNECT TO A8 CORE · AUDIO PURITY REQUIRED'
+      'CONNECT TO CORE22 · AUDIO PURITY REQUIRED'
     );
     a8AudioStatus(
       a8AudioCoreRequested
@@ -2413,15 +2132,7 @@ $('hideLegacy').addEventListener("change", () => {
 });
 
 
-const a8AudioCoreConnect =
-  $('a8AudioCoreConnect');
 
-if (a8AudioCoreConnect) {
-  a8AudioCoreConnect.addEventListener(
-    'click',
-    a8AudioConnectRequested
-  );
-}
 
 /*
  * PAGE LOAD IS INTENTIONALLY DISCONNECTED.
@@ -2444,472 +2155,9 @@ drawScope();
 
 <!-- A8-16-SECOND-CHIME-V1 -->
 
-  <script>
-  (()=>{
-    'use strict';
+  
 
-    const root=document.getElementById('a8-chime');
-    if(root.dataset.ready)return;
-    root.dataset.ready='1';
-
-    const toggle=root.querySelector('#toggle');
-    const status=root.querySelector('#status');
-    const elapsed=root.querySelector('#elapsed');
-    const currentTone=root.querySelector('#currentTone');
-    const currentDur=root.querySelector('#currentDur');
-    const seconds=root.querySelector('#seconds');
-    const tones=root.querySelector('#tones');
-
-    const TOTAL_A8=16;
-    const dur=[.25,.25,.125,.125,.25,.5,.5,1,1];
-    const bars=[
-      [1,3,5,6,5,3,4,2,1],
-      [3,4,5,7,6,5,3,2,3],
-      [5,6,8,7,6,5,4,3,5],
-      [6,5,4,3,2,3,2,1,1]
-    ];
-
-    const score=[];
-    let cursor=0;
-
-    bars.forEach(bar=>
-      bar.forEach((tone,i)=>{
-        score.push({
-          tone,
-          start:cursor,
-          dur:dur[i]
-        });
-        cursor+=dur[i];
-      })
-    );
-
-    for(let i=0;i<16;i++){
-      const d=document.createElement('div');
-      d.className='sec';
-      seconds.appendChild(d);
-    }
-
-    for(let i=1;i<=8;i++){
-      const d=document.createElement('div');
-      d.className='tone';
-      d.textContent=i;
-      d.dataset.tone=String(i);
-      tones.appendChild(d);
-    }
-
-    const toneRatios=[
-      1,
-      1.0905,
-      1.1892,
-      1.2968,
-      1.4142,
-      1.5422,
-      1.6818,
-      1.8340
-    ];
-
-    const baseCyclesPerA8Second=256;
-
-    let running=false;
-    let startRaw=null;
-    let noteIndex=-1;
-    let master=null;
-    let voices=[];
-
-    function coreReady(){
-      return (
-        a8AudioCoreRequested &&
-        a8AudioCoreReady &&
-        a8AudioCoreRaw !== null &&
-        Number.isFinite(a8AudioRawPulsesPerA8Second) &&
-        a8AudioRawPulsesPerA8Second > 0 &&
-        Number.isFinite(audioSecondsPerA8Second) &&
-        audioSecondsPerA8Second > 0
-      );
-    }
-
-    function clearVisual(){
-      elapsed.textContent='0.000';
-      currentTone.textContent='—';
-      currentDur.textContent='—';
-
-      seconds
-        .querySelectorAll('.sec')
-        .forEach(x=>x.classList.remove('on'));
-
-      tones
-        .querySelectorAll('.tone')
-        .forEach(x=>x.classList.remove('live'));
-    }
-
-    function killVoices(){
-      const ac =
-        typeof ensureAudio === 'function'
-          ? ensureAudio()
-          : null;
-
-      voices.forEach(o=>{
-        try{
-          if(ac){
-            o.stop(ac.currentTime + 0.01);
-          }else{
-            o.stop();
-          }
-        }catch{}
-        try{o.disconnect()}catch{}
-      });
-
-      voices=[];
-
-      if(master && ac){
-        try{
-          master.gain.cancelScheduledValues(ac.currentTime);
-          master.gain.setValueAtTime(0,ac.currentTime);
-        }catch{}
-      }
-    }
-
-    function stop(
-      reset=true,
-      message='Ready · connect Core, then start'
-    ){
-      running=false;
-      startRaw=null;
-      noteIndex=-1;
-      killVoices();
-
-      toggle.textContent='START CHIME';
-      status.textContent=message;
-
-      if(reset)clearVisual();
-    }
-
-    function startVoice(ev){
-      killVoices();
-
-      if(!ev || !coreReady()){
-        return;
-      }
-
-      const ac=ensureAudio();
-
-      if(master){
-        try{master.disconnect()}catch{}
-      }
-
-      master=ac.createGain();
-      master.gain.setValueAtTime(.9,ac.currentTime);
-      master.connect(ac.destination);
-
-      const nativeFrequency=
-        baseCyclesPerA8Second *
-        toneRatios[ev.tone-1];
-
-      const freq=
-        a8ToLegacyHz(nativeFrequency);
-
-      if(
-        !Number.isFinite(freq) ||
-        !(freq>0)
-      ){
-        stop(
-          true,
-          'CORE → DAC SCALE LOST · CHIME STOPPED'
-        );
-        return;
-      }
-
-      const osc=ac.createOscillator();
-      const bell=ac.createOscillator();
-      const gainNode=ac.createGain();
-      const bellGain=ac.createGain();
-
-      osc.type='sine';
-      bell.type='sine';
-
-      osc.frequency.setValueAtTime(
-        freq,
-        ac.currentTime
-      );
-
-      bell.frequency.setValueAtTime(
-        freq*2,
-        ac.currentTime
-      );
-
-      gainNode.gain.setValueAtTime(
-        .0001,
-        ac.currentTime
-      );
-
-      gainNode.gain.linearRampToValueAtTime(
-        .10,
-        ac.currentTime+.008
-      );
-
-      bellGain.gain.setValueAtTime(
-        .0001,
-        ac.currentTime
-      );
-
-      bellGain.gain.linearRampToValueAtTime(
-        .022,
-        ac.currentTime+.006
-      );
-
-      osc.connect(gainNode);
-      gainNode.connect(master);
-
-      bell.connect(bellGain);
-      bellGain.connect(master);
-
-      /*
-       * Starts are immediate transducer actions.
-       * No future note boundary is scheduled on AudioContext time.
-       * Core raw progression decides when this voice is replaced/stopped.
-       */
-      osc.start();
-      bell.start();
-
-      voices.push(
-        osc,
-        bell,
-        gainNode,
-        bellGain
-      );
-    }
-
-    function renderFromCore(rawText){
-      if(!running)return;
-
-      if(!coreReady()){
-        stop(
-          true,
-          'CORE STOPPED / LOCK LOST · CHIME STOPPED'
-        );
-        return;
-      }
-
-      let raw;
-
-      try{
-        raw=BigInt(String(rawText));
-      }catch{
-        stop(
-          true,
-          'CORE RAW INVALID · CHIME STOPPED'
-        );
-        return;
-      }
-
-      if(
-        startRaw === null ||
-        raw < startRaw
-      ){
-        stop(
-          true,
-          'CORE RESET · CHIME STOPPED'
-        );
-        return;
-      }
-
-      const rawDelta=
-        Number(raw-startRaw);
-
-      const a8=
-        rawDelta /
-        a8AudioRawPulsesPerA8Second;
-
-      if(
-        !Number.isFinite(a8) ||
-        a8 < 0
-      ){
-        stop(
-          true,
-          'CORE SCALE INVALID · CHIME STOPPED'
-        );
-        return;
-      }
-
-      if(a8>=TOTAL_A8){
-        elapsed.textContent='16.000';
-
-        seconds
-          .querySelectorAll('.sec')
-          .forEach(x=>x.classList.add('on'));
-
-        currentTone.textContent='—';
-        currentDur.textContent='—';
-
-        tones
-          .querySelectorAll('.tone')
-          .forEach(x=>x.classList.remove('live'));
-
-        running=false;
-        startRaw=null;
-        noteIndex=-1;
-        killVoices();
-
-        toggle.textContent='START CHIME';
-        status.textContent=
-          'Finished · Core-derived 16 A8 seconds';
-        return;
-      }
-
-      elapsed.textContent=
-        a8.toFixed(3);
-
-      seconds
-        .querySelectorAll('.sec')
-        .forEach((x,i)=>
-          x.classList.toggle(
-            'on',
-            i<=Math.floor(a8)
-          )
-        );
-
-      const index=
-        score.findIndex(
-          e=>
-            a8>=e.start &&
-            a8<e.start+e.dur
-        );
-
-      const ev=
-        index>=0
-          ? score[index]
-          : null;
-
-      tones
-        .querySelectorAll('.tone')
-        .forEach(x=>
-          x.classList.toggle(
-            'live',
-            !!ev &&
-            Number(x.dataset.tone)===ev.tone
-          )
-        );
-
-      if(ev){
-        currentTone.textContent=
-          String(ev.tone);
-
-        currentDur.textContent=
-          ev.dur===.125
-            ? '1/8 A8 s'
-            : ev.dur===.25
-              ? '1/4 A8 s'
-              : ev.dur===.5
-                ? '1/2 A8 s'
-                : '1 A8 s';
-      }else{
-        currentTone.textContent='—';
-        currentDur.textContent='—';
-      }
-
-      if(index!==noteIndex){
-        noteIndex=index;
-
-        if(ev){
-          startVoice(ev);
-        }else{
-          killVoices();
-        }
-      }
-    }
-
-    function start(){
-      if(running){
-        stop();
-        return;
-      }
-
-      if(!coreReady()){
-        status.textContent=
-          'CONNECT TO A8 CORE · AUDIO PURITY FIRST';
-        toggle.disabled=true;
-        return;
-      }
-
-      startRaw=a8AudioCoreRaw;
-      noteIndex=-1;
-      running=true;
-      clearVisual();
-
-      toggle.textContent='STOP';
-      status.textContent=
-        'Playing · score position from Core raw count';
-
-      renderFromCore(
-        a8AudioCoreRaw.toString()
-      );
-    }
-
-    toggle.addEventListener(
-      'click',
-      start
-    );
-
-    window.addEventListener(
-      'a8-audio-core-tick',
-      event=>{
-        if(!running)return;
-        renderFromCore(
-          event.detail &&
-          event.detail.raw
-        );
-      }
-    );
-
-    window.addEventListener(
-      'a8-audio-core-hard-stop',
-      event=>{
-        stop(
-          true,
-          (
-            event.detail &&
-            event.detail.reason
-          ) ||
-          'CORE STOPPED · CHIME STOPPED'
-        );
-        toggle.disabled=true;
-      }
-    );
-
-    window.addEventListener(
-      'a8-audio-core-ready',
-      ()=>{
-        toggle.disabled=false;
-        if(!running){
-          status.textContent=
-            'Core purity locked · ready';
-        }
-      }
-    );
-
-    window.addEventListener(
-      'a8-audio-core-locked',
-      ()=>{
-        toggle.disabled=true;
-        if(running){
-          stop(
-            true,
-            'CORE LOCK LOST · CHIME STOPPED'
-          );
-        }
-      }
-    );
-
-    toggle.disabled=!coreReady();
-
-    status.textContent=
-      coreReady()
-        ? 'Core purity locked · ready'
-        : 'Connect to A8 Core · audio locked';
-  })();
-  </script>
-
-  <section class="panel native">
+  <section class="panel native" data-a8-contrast="dark">
     <h2>What this trainer is teaching</h2>
     <p>
       <b>Primary:</b> frequency is displayed as <b>cycles per A8 second</b>.
@@ -2933,10 +2181,11 @@ drawScope();
       </div>
     </div>
     <p class="small formula">
-      Browser / DAC implementation: the physical output target is measured only
-      after explicit connection to live recovered DAY_PHASE17. No fixed
-      conventional-second constant drives playback.
-    </p>
+<strong>Browser / DAC implementation:</strong>
+The nominal 675 / 1024 conversion is enabled only
+after explicit connection to live Core22 native states.
+It is final-output translation only, never A8 timing authority.
+</p>
     <div class="reading-subsection" style="margin-top:20px;padding-top:18px;border-top:1px solid var(--line)">
       <h3 style="margin:0 0 8px">Why the A8 ladder is naturally octave-friendly</h3>
       <p>
@@ -2989,7 +2238,7 @@ drawScope();
 <script>
 /*
  * A8 v5.4.20 POST-SEAL
- * CORE20 NATIVE AUDIO LINK R3
+ * CORE22 NATIVE AUDIO LINK
  *
  * AUTHORITY:
  *   Core20 finished A8 civil clock
@@ -3008,8 +2257,8 @@ drawScope();
 (() => {
   'use strict';
 
-  const CORE20_CLOCK_URL = '/api/core20/clock';
-  const CORE20_EDGE_URL  = '/api/core20/edges';
+  const CORE22_CLOCK_URL = '/api/core22/clock';
+  const CORE22_EDGE_URL  = '/api/core22/edges';
 
   /*
    * FINAL DAC TRANSLATION ONLY.
@@ -3023,54 +2272,10 @@ drawScope();
   const DAC_SECONDS_PER_A8_SECOND = 675 / 1024;
 
   let nativeEdgeSource = null;
-  let nativeAnchorRaw = null;
-  let nativeAnchorPhase = null;
-
-  function findKey(obj, key, depth = 0) {
-    if (!obj || typeof obj !== 'object' || depth > 6) return undefined;
-
-    if (Object.prototype.hasOwnProperty.call(obj, key)) {
-      return obj[key];
-    }
-
-    for (const value of Object.values(obj)) {
-      if (value && typeof value === 'object') {
-        const found = findKey(value, key, depth + 1);
-        if (found !== undefined) return found;
-      }
-    }
-
-    return undefined;
-  }
-
-  function containsClockRunning(obj, depth = 0) {
-    if (depth > 6 || obj === null || obj === undefined) return false;
-
-    if (typeof obj === 'string') {
-      return (
-        obj.includes('CORE20_CLOCK_RUNNING') ||
-        obj.includes('DAY_PHASE17_CIVIL_CLOCK_ACTIVE')
-      );
-    }
-
-    if (typeof obj !== 'object') return false;
-
-    for (const value of Object.values(obj)) {
-      if (containsClockRunning(value, depth + 1)) return true;
-    }
-
-    return false;
-  }
-
-  function parseRaw(value) {
-    if (value === null || value === undefined || value === '') return null;
-
-    try {
-      return BigInt(String(value));
-    } catch (_) {
-      return null;
-    }
-  }
+  let nativePrevious = null;
+  let nativeBinding = null;
+  let connectionGeneration = 0;
+  let transportWatchdog = null;
 
   function setText(id, value) {
     const n = document.getElementById(id);
@@ -3422,375 +2627,315 @@ drawScope();
     drawScope();
   };
 
-  function resetNativeEdgeEvidence() {
-    nativeAnchorRaw = null;
-    nativeAnchorPhase = null;
-    a8AudioRawPulsesPerA8Second = null;
+
+  function requireNative(condition, message) {
+    if (!condition) throw new Error(message);
+  }
+
+  function parseExact(raw) {
+    requireNative(
+      raw &&
+      /^\d+$/.test(String(raw.numerator)) &&
+      /^\d+$/.test(String(raw.denominator)),
+      'INVALID EXACT RAW'
+    );
+
+    const n = BigInt(raw.numerator);
+    const d = BigInt(raw.denominator);
+
+    requireNative(d > 0n, 'INVALID RAW DENOMINATOR');
+
+    return {n, d};
+  }
+
+  function bindingOf(carrier) {
+    requireNative(
+      carrier?.bank === 'A/B' &&
+      carrier.coordinate === 'AB_DISCIPLINED_RAW' &&
+      /^\d+$/.test(String(carrier.sourceEpoch)) &&
+      /^\d+$/.test(String(carrier.segment)),
+      'INVALID CARRIER BINDING'
+    );
+
+    return String(carrier.sourceEpoch) +
+      ':' + String(carrier.segment);
   }
 
   function closeNativeEdgeSource() {
-    if (nativeEdgeSource) {
-      try {
-        nativeEdgeSource.close();
-      } catch (_) {}
+    if (transportWatchdog !== null) {
+      clearTimeout(transportWatchdog);
+      transportWatchdog = null;
+    }
 
+    if (nativeEdgeSource) {
+      nativeEdgeSource.close();
       nativeEdgeSource = null;
     }
   }
 
   function disconnectCore(reason) {
+    connectionGeneration++;
     closeNativeEdgeSource();
+
+    a8AudioCoreRequested = false;
+    a8AudioCoreReady = false;
+
+    audioSecondsPerA8Second = null;
+    a8AudioRawPulsesPerA8Second = null;
+    a8AudioCoreRaw = null;
+    a8AudioCorePhase = null;
+
+    nativePrevious = null;
+    nativeBinding = null;
 
     try {
       stopTone(false);
     } catch (_) {}
 
-    a8AudioCoreRequested = false;
-    a8AudioCoreReady = false;
-    audioSecondsPerA8Second = null;
-
-    a8AudioCoreRaw = null;
-    a8AudioCorePhase = null;
-
-    resetNativeEdgeEvidence();
-
     window.A8AudioPublicPhaseDisplay.clear();
+
     setText('a8AudioCoreRaw', '—');
 
-    if (typeof a8AudioStatus === 'function') {
-      a8AudioStatus(
-        reason || 'DISCONNECTED · AUDIO LOCKED',
-        'NO CORE · NO AUDIO',
-        'WAITING FOR CORE'
-      );
-    }
+    a8AudioStatus(
+      reason || 'DISCONNECTED · AUDIO LOCKED',
+      'NO CORE · NO AUDIO',
+      'WAITING FOR CORE'
+    );
 
     a8AudioSetPlaybackGate();
 
-    const button =
-      document.getElementById('a8AudioCoreConnect');
-
-    if (button) {
-      button.textContent =
-        'CONNECT TO A8 CORE · AUDIO PURITY';
-    }
-  }
-
-  /*
-   * Native raw evidence from Core20.
-   *
-   * IMPORTANT:
-   * rawPulse differences are compared ONLY with DAY_PHASE17
-   * differences.
-   *
-   * No browser clock.
-   * No packet-arrival duration.
-   * No AudioContext.currentTime calibration.
-   */
-  function acceptNativeEdge(payload) {
-    const raw =
-      parseRaw(
-        findKey(payload, 'rawPulse') ??
-        findKey(payload, 'currentSelectedRawPulse')
-      );
-
-    const phase =
-      Number(findKey(payload, 'dayPhase17'));
-
-    if (
-      raw === null ||
-      !Number.isFinite(phase)
-    ) {
-      return;
-    }
-
-    a8AudioCoreRaw = raw;
-    a8AudioCorePhase = phase;
+    setText(
+      'relationRead',
+      'Core22 disconnected · connect before selecting a frequency.'
+    );
 
     setText(
-      'a8AudioCoreRaw',
-      raw.toString()
+      'a8AudioCoreConnect',
+      'CONNECT TO CORE22 · AUDIO PURITY'
+    );
+  }
+
+  function armTransportWatchdog() {
+    if (transportWatchdog !== null) {
+      clearTimeout(transportWatchdog);
+    }
+
+    // Transport safety only; never generates a native state.
+    transportWatchdog = setTimeout(() => {
+      disconnectCore('CORE22 STREAM STALE · AUDIO LOCKED');
+    }, 5000);
+  }
+
+  function acceptNativeEdge(e, bootstrap = false) {
+    requireNative(
+      e?.schema === 'A8-CORE22-CLOCK-EDGE-V1' &&
+      e.authority === 'NONE' &&
+      e.consumerAuthority === 'NONE' &&
+      e.qualification === 'COMMISSIONING_ONLY',
+      'CORE22 EDGE CONTRACT MISMATCH'
     );
 
-    window.A8AudioPublicPhaseDisplay.ingest(
-      phase
+    requireNative(
+      bindingOf(e.carrier) === nativeBinding,
+      'CARRIER BINDING CHANGED'
     );
 
-    if (
-      nativeAnchorRaw === null ||
-      nativeAnchorPhase === null
-    ) {
-      nativeAnchorRaw = raw;
-      nativeAnchorPhase = phase;
-      return;
-    }
+    requireNative(
+      /^\d+$/.test(String(e.totalState)) &&
+      /^\d+$/.test(String(e.sequence)) &&
+      /^\d+$/.test(String(e.dayCount)) &&
+      /^\d+$/.test(String(e.dayPhase17)),
+      'INVALID NATIVE STATE'
+    );
 
-    if (raw < nativeAnchorRaw) {
-      disconnectCore(
-        'CORE RAW RESET · AUDIO STOPPED'
+    const total = BigInt(e.totalState);
+    const phase = BigInt(e.dayPhase17);
+    const day = BigInt(e.dayCount);
+    const raw = parseExact(e.carrier.disciplinedRawExact);
+
+    requireNative(
+      phase < 131072n &&
+      total === day * 131072n + phase &&
+      total === BigInt(e.sequence),
+      'NATIVE STATE IDENTITY FAILED'
+    );
+
+    if (bootstrap) {
+      requireNative(!nativePrevious, 'DUPLICATE BOOTSTRAP');
+      nativePrevious = {total, raw};
+    } else {
+      requireNative(nativePrevious, 'NO EDGE BOOTSTRAP');
+
+      const delta = total - nativePrevious.total;
+
+      requireNative(
+        delta === 1n &&
+        String(e.deltaStates) === '1' &&
+        e.observedGap === false,
+        'NATIVE EDGE GAP'
       );
-      return;
+
+      const rawAdvance =
+        raw.n * nativePrevious.raw.d -
+        nativePrevious.raw.n * raw.d;
+
+      requireNative(rawAdvance > 0n, 'RAW NOT ADVANCING');
+
+      nativePrevious = {total, raw};
     }
 
-    let dPhase =
-      phase - nativeAnchorPhase;
+    a8AudioCoreRaw = `${raw.n}/${raw.d}`;
+    a8AudioCorePhase = Number(phase);
 
-    if (dPhase < 0) {
-      dPhase += 131072;
-    }
+    setText('a8AudioCoreRaw', a8AudioCoreRaw);
+    window.A8AudioPublicPhaseDisplay.ingest(a8AudioCorePhase);
 
-    if (dPhase <= 0) return;
+    if (!bootstrap && !a8AudioCoreReady) {
+      // Existing final-output translation only.
+      audioSecondsPerA8Second = DAC_SECONDS_PER_A8_SECOND;
+      a8AudioCoreReady = true;
 
-    const dRawBig =
-      raw - nativeAnchorRaw;
-
-    const dRaw =
-      Number(dRawBig);
-
-    if (
-      !Number.isFinite(dRaw) ||
-      !(dRaw > 0)
-    ) {
-      return;
-    }
-
-    /*
-     * Native ratio only:
-     *
-     * raw pulses / DAY_PHASE17 state
-     * =
-     * raw pulses / native A8 second.
-     *
-     * This may support downstream A8 score/chime logic.
-     * It does NOT determine audible pitch.
-     */
-    a8AudioRawPulsesPerA8Second =
-      dRaw / dPhase;
-
-    if (typeof a8AudioEvent === 'function') {
-      a8AudioEvent(
-        'a8-audio-core-tick',
-        {
-          ready: a8AudioCoreReady,
-          raw: raw.toString(),
-          phase,
-          rawPulsesPerA8Second:
-            a8AudioRawPulsesPerA8Second,
-          audioSecondsPerA8Second
-        }
+      a8AudioStatus(
+        'CONNECTED · CORE22 NATIVE EDGES LIVE',
+        'EUROPA · CORE22 · COMMISSIONING',
+        '675 / 1024 · DAC OUTPUT ONLY'
       );
+
+      a8AudioSetPlaybackGate();
+
+      setText(
+        'relationRead',
+        'Core22 connected · choose a native A8 frequency.'
+      );
+
+      emitReady();
     }
 
-    /*
-     * Re-announce readiness after native raw scale becomes available
-     * so downstream Core-driven score/chime code can arm itself.
-     */
-    emitReady();
+    armTransportWatchdog();
   }
 
   function openNativeEdgeStream() {
     closeNativeEdgeSource();
-    resetNativeEdgeEvidence();
 
-    nativeEdgeSource =
-      new EventSource(CORE20_EDGE_URL);
+    const stream = new EventSource(CORE22_EDGE_URL);
+    nativeEdgeSource = stream;
 
-    const handler = event => {
+    function handle(event, bootstrap) {
       if (
-        !a8AudioCoreRequested ||
-        !a8AudioCoreReady
-      ) {
-        return;
-      }
+        stream !== nativeEdgeSource ||
+        !a8AudioCoreRequested
+      ) return;
 
       try {
-        const payload =
-          JSON.parse(event.data);
+        const data = JSON.parse(event.data);
 
-        acceptNativeEdge(payload);
-      } catch (_) {}
-    };
+        if (bootstrap) {
+          requireNative(
+            data.schema === 'A8-CORE22-CLOCK-EDGE-STREAM-V1' &&
+            data.authority === 'NONE' &&
+            data.qualification === 'COMMISSIONING_ONLY',
+            'STREAM BOOTSTRAP INVALID'
+          );
 
-    nativeEdgeSource.addEventListener(
-      'a8-edge',
-      handler
-    );
+          acceptNativeEdge(data.snapshot, true);
+        } else {
+          acceptNativeEdge(data);
+        }
+      } catch (error) {
+        disconnectCore(error.message + ' · AUDIO LOCKED');
+      }
+    }
 
-    /*
-     * Harmless fallback for a server implementation using
-     * unnamed SSE messages.
-     */
-    nativeEdgeSource.onmessage = handler;
+    stream.addEventListener('ready', e => handle(e, true));
+    stream.addEventListener('a8-edge', e => handle(e, false));
 
-    nativeEdgeSource.onerror = () => {
-      if (
-        a8AudioCoreRequested &&
-        a8AudioCoreReady
-      ) {
-        disconnectCore(
-          'CORE EDGE LINK LOST · AUDIO STOPPED'
-        );
+    stream.addEventListener('hold', () => {
+      if (stream === nativeEdgeSource) {
+        disconnectCore('CORE22 HOLD · AUDIO LOCKED');
+      }
+    });
+
+    stream.onerror = () => {
+      if (stream === nativeEdgeSource) {
+        disconnectCore('CORE22 LINK LOST · AUDIO LOCKED');
       }
     };
+
+    armTransportWatchdog();
   }
 
   async function connectCore() {
     if (a8AudioCoreRequested) {
-      disconnectCore(
-        'DISCONNECTED · AUDIO LOCKED'
-      );
+      disconnectCore();
       return;
     }
 
-    /*
-     * Explicit user action occurred.
-     *
-     * WebAudio may now be created/resumed, but no oscillator sounds
-     * until Core20 is verified and the user selects a native A8 tone.
-     */
+    const generation = ++connectionGeneration;
+
     a8AudioCoreRequested = true;
     a8AudioCoreReady = false;
 
+    nativePrevious = null;
+    nativeBinding = null;
     audioSecondsPerA8Second = null;
-    resetNativeEdgeEvidence();
 
+    // Preserve the existing explicit-user-action DAC initialization.
     try {
       ensureAudio();
-
-      if (ctx && ctx.state === 'suspended') {
-        try {
-          await ctx.resume();
-        } catch (_) {}
-      }
     } catch (_) {}
 
-    setText(
-      'a8AudioCoreStatus',
-      'CONNECTING TO LIVE CORE20'
-    );
-
-    setText(
-      'a8AudioCoreAuthority',
-      'CORE20 CHECK IN PROGRESS'
-    );
-
-    setText(
-      'a8AudioCoreScale',
-      'NO AUDIO UNTIL CORE CONFIRMED'
-    );
+    setText('a8AudioCoreConnect', 'DISCONNECT CORE22');
+    setText('a8AudioCoreStatus', 'CONNECTING TO CORE22');
+    setText('a8AudioCoreAuthority', 'CHECKING EUROPA / A/B');
 
     a8AudioSetPlaybackGate();
 
-    const button =
-      document.getElementById('a8AudioCoreConnect');
-
-    if (button) {
-      button.textContent =
-        'CONNECTING TO CORE20…';
-    }
+    armTransportWatchdog();
 
     try {
-      const response =
-        await fetch(
-          CORE20_CLOCK_URL,
-          { cache: 'no-store' }
-        );
-
-      if (!response.ok) {
-        throw new Error(
-          'HTTP ' + response.status
-        );
-      }
-
-      const payload =
-        await response.json();
-
-      if (!containsClockRunning(payload)) {
-        throw new Error(
-          'CORE20 CLOCK NOT RUNNING'
-        );
-      }
-
-      const phase =
-        Number(findKey(payload, 'dayPhase17'));
-
-      const raw =
-        parseRaw(
-          findKey(payload, 'rawPulse') ??
-          findKey(payload, 'currentSelectedRawPulse')
-        );
-
-      a8AudioCorePhase =
-        Number.isFinite(phase)
-          ? phase
-          : null;
-
-      a8AudioCoreRaw =
-        raw;
-
-      window.A8AudioPublicPhaseDisplay.ingest(
-        a8AudioCorePhase
+      const response = await fetch(
+        CORE22_CLOCK_URL,
+        {cache: 'no-store'}
       );
 
-      setText(
-        'a8AudioCoreRaw',
-        raw === null
-          ? 'EDGE STREAM'
-          : raw.toString()
+      const payload = await response.json();
+
+      if (
+        generation !== connectionGeneration ||
+        !a8AudioCoreRequested
+      ) return;
+
+      const c = payload.clock;
+
+      requireNative(
+        response.ok &&
+        payload.ok === true &&
+        c?.schema === 'A8-CORE22-CONSUMER-CLOCK-V1' &&
+        c.status === 'CORE22_EUROPA_COMMISSIONING' &&
+        c.naturalAuthority?.body === 'EUROPA' &&
+        String(c.naturalAuthority?.recurrenceRaw) === '9344598' &&
+        c.consumerAuthority === 'NONE',
+        'CORE22 CLOCK CONTRACT FAILED'
       );
 
-      /*
-       * CORE20 has established the A8 second.
-       *
-       * This numeric conventional comparison is armed only now,
-       * inside the final DAC adapter.
-       */
-      audioSecondsPerA8Second =
-        DAC_SECONDS_PER_A8_SECOND;
+      nativeBinding = bindingOf(c.carrier);
 
-      a8AudioCoreReady = true;
-
-      if (typeof a8AudioStatus === 'function') {
-        a8AudioStatus(
-          'CONNECTED · CORE20 A8 SECOND LIVE',
-          'A8 CORE · AUTHORITATIVE',
-          'NATIVE A8 → DAC ADAPTER ARMED'
-        );
-      }
-
-      a8AudioSetPlaybackGate();
-
-      if (button) {
-        button.textContent =
-          'DISCONNECT FROM A8 CORE';
-      }
+      parseExact(c.carrier.disciplinedRawExact);
 
       setText(
-        'relationRead',
-        'Core20 connected · choose a native A8 frequency.'
+        'a8AudioCoreStatus',
+        'WAITING FOR CONFIRMED NATIVE ADVANCE'
       );
 
       openNativeEdgeStream();
-      emitReady();
 
-    } catch (err) {
-      disconnectCore(
-        'CORE20 CONNECTION FAILED · AUDIO LOCKED'
-      );
-
-      setText(
-        'relationRead',
-        err && err.message
-          ? String(err.message)
-          : 'CORE20 unavailable'
-      );
+    } catch (error) {
+      if (generation === connectionGeneration) {
+        disconnectCore(error.message + ' · AUDIO LOCKED');
+      }
     }
   }
 
-  /*
-   * Remove the old R2 connect handler completely by replacing
-   * the button node with an identical clean clone.
-   */
   const oldButton =
     document.getElementById('a8AudioCoreConnect');
 
@@ -3854,715 +2999,7 @@ drawScope();
 
 
 <!-- A8-CHIME-CORE20-NATIVE-DITTY-R6-BEGIN -->
-<script>
-(() => {
-  'use strict';
 
-  /*
-   * A8 CORE20 NATIVE DITTY · PLAYER ADAPTER R6
-   *
-   * Core20 owns:
-   *   score
-   *   note order
-   *   note boundaries
-   *   native durations
-   *   native pitch values
-   *
-   * This adapter owns none of those.
-   *
-   * Each native Core20 note event is handed directly
-   * to the already-installed playA8() output player.
-   */
-
-  const root =
-    document.getElementById('a8-chime');
-
-  if (
-    !root ||
-    root.dataset.core20DittyR6 === '1'
-  ) {
-    return;
-  }
-
-  root.dataset.core20DittyR6 = '1';
-
-  /*
-   * Remove every older START CHIME / START DITTY
-   * click handler by cloning the existing button.
-   */
-  const oldToggle =
-    root.querySelector('#toggle');
-
-  if (!oldToggle) return;
-
-  const toggle =
-    oldToggle.cloneNode(true);
-
-  oldToggle.replaceWith(toggle);
-
-  const status =
-    root.querySelector('#status');
-
-  const barRead =
-    root.querySelector('#elapsed');
-
-  const currentNote =
-    root.querySelector('#currentTone');
-
-  const currentDur =
-    root.querySelector('#currentDur');
-
-  const barsDisplay =
-    root.querySelector('#seconds');
-
-  const notesDisplay =
-    root.querySelector('#tones');
-
-  const NOTE_NAMES = [
-    'A',
-    'A#',
-    'B',
-    'C',
-    'C#',
-    'D',
-    'D#',
-    'E',
-    'F',
-    'F#',
-    'G',
-    'G#'
-  ];
-
-  let playing = false;
-  let stream = null;
-  let streamReadyPromise = null;
-  let lastSequence = 0;
-
-  function coreReady() {
-    return (
-      typeof a8AudioCoreRequested !== 'undefined' &&
-      typeof a8AudioCoreReady !== 'undefined' &&
-      a8AudioCoreRequested === true &&
-      a8AudioCoreReady === true &&
-      typeof playA8 === 'function' &&
-      typeof stopTone === 'function'
-    );
-  }
-
-  function buildVisual() {
-    if (barsDisplay) {
-      barsDisplay.innerHTML = '';
-
-      for (
-        let bar = 1;
-        bar <= 8;
-        bar += 1
-      ) {
-        const el =
-          document.createElement('div');
-
-        el.className = 'sec';
-        el.dataset.bar = String(bar);
-        el.title = `Bar ${bar}`;
-
-        barsDisplay.appendChild(el);
-      }
-    }
-
-    if (notesDisplay) {
-      notesDisplay.innerHTML = '';
-
-      NOTE_NAMES.forEach(note => {
-        const el =
-          document.createElement('div');
-
-        el.className = 'tone';
-        el.dataset.note = note;
-        el.textContent = note;
-
-        notesDisplay.appendChild(el);
-      });
-    }
-  }
-
-  function clearVisual() {
-    if (barRead) {
-      barRead.textContent = '—';
-    }
-
-    if (currentNote) {
-      currentNote.textContent = '—';
-    }
-
-    if (currentDur) {
-      currentDur.textContent = '—';
-    }
-
-    if (barsDisplay) {
-      barsDisplay
-        .querySelectorAll('.sec')
-        .forEach(x => {
-          x.classList.remove('on');
-        });
-    }
-
-    if (notesDisplay) {
-      notesDisplay
-        .querySelectorAll('.tone')
-        .forEach(x => {
-          x.classList.remove('live');
-        });
-    }
-  }
-
-  function showNativeState({
-    bar,
-    note,
-    duration
-  }) {
-    const barNumber =
-      Number(bar);
-
-    if (
-      barRead &&
-      Number.isInteger(barNumber) &&
-      barNumber >= 1 &&
-      barNumber <= 8
-    ) {
-      barRead.textContent =
-        String(barNumber);
-    }
-
-    if (currentNote) {
-      currentNote.textContent =
-        note || '—';
-    }
-
-    if (currentDur) {
-      currentDur.textContent =
-        duration
-          ? `${duration} A8 second`
-          : '—';
-    }
-
-    if (barsDisplay) {
-      barsDisplay
-        .querySelectorAll('.sec')
-        .forEach(x => {
-          x.classList.toggle(
-            'on',
-            Number(x.dataset.bar) <=
-              barNumber
-          );
-        });
-    }
-
-    if (notesDisplay) {
-      notesDisplay
-        .querySelectorAll('.tone')
-        .forEach(x => {
-          x.classList.toggle(
-            'live',
-            x.dataset.note === note
-          );
-        });
-    }
-  }
-
-  /*
-   * EXISTING PLAYER ONLY.
-   *
-   * Core20 has already decided the native note.
-   * playA8() is merely the installed final output path.
-   */
-  function soundNativePitch(
-    cyclesPerA8Second
-  ) {
-    const nativePitch =
-      Number(cyclesPerA8Second);
-
-    if (
-      !Number.isFinite(nativePitch) ||
-      nativePitch <= 0
-    ) {
-      throw new Error(
-        'INVALID CORE20 NATIVE PITCH'
-      );
-    }
-
-    playA8(
-      nativePitch
-    );
-  }
-
-  function silenceOutput() {
-    try {
-      stopTone(false);
-    } catch (_) {}
-  }
-
-  function closeStream() {
-    if (stream) {
-      try {
-        stream.close();
-      } catch (_) {}
-    }
-
-    stream = null;
-    streamReadyPromise = null;
-  }
-
-  function localStop(
-    reset = true,
-    message =
-      'Core20 connected · ready'
-  ) {
-    playing = false;
-
-    closeStream();
-    silenceOutput();
-
-    toggle.textContent =
-      'START DITTY';
-
-    if (status) {
-      status.textContent =
-        message;
-    }
-
-    if (reset) {
-      clearVisual();
-    }
-  }
-
-  async function postEmpty(path) {
-    const response =
-      await fetch(
-        path,
-        {
-          method: 'POST',
-          cache: 'no-store',
-
-          headers: {
-            'Content-Type':
-              'application/json',
-
-            'Accept':
-              'application/json'
-          },
-
-          body: '{}'
-        }
-      );
-
-    const type =
-      response.headers.get(
-        'content-type'
-      ) || '';
-
-    if (
-      !type.includes(
-        'application/json'
-      )
-    ) {
-      throw new Error(
-        `${path} returned ${response.status}`
-      );
-    }
-
-    const payload =
-      await response.json();
-
-    if (
-      !response.ok ||
-      payload.ok === false
-    ) {
-      throw new Error(
-        payload.error ||
-        `${path} failed`
-      );
-    }
-
-    return payload;
-  }
-
-  function acceptDittyEvent(
-    payload
-  ) {
-    if (!payload) return;
-
-    const sequence =
-      Number(
-        payload.sequence || 0
-      );
-
-    if (
-      Number.isFinite(sequence) &&
-      sequence > 0
-    ) {
-      if (
-        sequence <=
-        lastSequence
-      ) {
-        return;
-      }
-
-      lastSequence =
-        sequence;
-    }
-
-    if (
-      payload.type ===
-      'DITTY_START'
-    ) {
-      const state =
-        payload.state || {};
-
-      playing = true;
-
-      toggle.textContent =
-        'STOP DITTY';
-
-      if (status) {
-        status.textContent =
-          'Playing · Core20 native divider';
-      }
-
-      showNativeState({
-        bar:
-          state.bar,
-
-        note:
-          state.note,
-
-        duration:
-          state.noteDurationA8
-      });
-
-      soundNativePitch(
-        state.cyclesPerA8Second
-      );
-
-      return;
-    }
-
-    if (
-      payload.type ===
-      'NOTE_CHANGE'
-    ) {
-      const t =
-        payload.transition || {};
-
-      /*
-       * A NOTE_CHANGE itself proves that
-       * the server-owned ditty is running.
-       */
-      playing = true;
-
-      toggle.textContent =
-        'STOP DITTY';
-
-      if (status) {
-        status.textContent =
-          'Playing · Core20 native divider';
-      }
-
-      showNativeState({
-        bar:
-          t.bar,
-
-        note:
-          t.note,
-
-        duration:
-          t.noteDurationA8
-      });
-
-      soundNativePitch(
-        t.cyclesPerA8Second
-      );
-
-      return;
-    }
-
-    if (
-      payload.type ===
-      'DITTY_COMPLETE'
-    ) {
-      if (barsDisplay) {
-        barsDisplay
-          .querySelectorAll('.sec')
-          .forEach(x => {
-            x.classList.add('on');
-          });
-      }
-
-      if (barRead) {
-        barRead.textContent = '8';
-      }
-
-      if (currentNote) {
-        currentNote.textContent = '—';
-      }
-
-      if (currentDur) {
-        currentDur.textContent = '—';
-      }
-
-      if (notesDisplay) {
-        notesDisplay
-          .querySelectorAll('.tone')
-          .forEach(x => {
-            x.classList.remove('live');
-          });
-      }
-
-      playing = false;
-
-      silenceOutput();
-      closeStream();
-
-      toggle.textContent =
-        'START DITTY';
-
-      if (status) {
-        status.textContent =
-          'Finished · 8 native Core20 bars';
-      }
-    }
-  }
-
-  function openDittyStream() {
-    if (
-      stream &&
-      stream.readyState ===
-        EventSource.OPEN
-    ) {
-      return Promise.resolve();
-    }
-
-    if (streamReadyPromise) {
-      return streamReadyPromise;
-    }
-
-    closeStream();
-
-    streamReadyPromise =
-      new Promise(
-        (resolve, reject) => {
-          let ready = false;
-
-          stream =
-            new EventSource(
-              '/api/core20/ditty/events'
-            );
-
-          stream.addEventListener(
-            'ready',
-            () => {
-              ready = true;
-
-              resolve();
-            }
-          );
-
-          stream.addEventListener(
-            'a8-ditty',
-            event => {
-              try {
-                const payload =
-                  JSON.parse(
-                    event.data
-                  );
-
-                acceptDittyEvent(
-                  payload
-                );
-
-              } catch (err) {
-                /*
-                 * Keep the real failure visible.
-                 * Do not overwrite it with a generic READY message.
-                 */
-                localStop(
-                  false,
-                  'DITTY PLAYER ERROR · ' +
-                  (
-                    err &&
-                    err.message
-                      ? err.message
-                      : String(err)
-                  )
-                );
-              }
-            }
-          );
-
-          stream.onerror =
-            () => {
-              if (!ready) {
-                closeStream();
-
-                reject(
-                  new Error(
-                    'CORE20 DITTY STREAM FAILED'
-                  )
-                );
-
-                return;
-              }
-
-              if (playing) {
-                localStop(
-                  false,
-                  'CORE20 DITTY STREAM LOST'
-                );
-              }
-            };
-        }
-      );
-
-    return streamReadyPromise;
-  }
-
-  async function stopRequested() {
-    try {
-      await postEmpty(
-        '/api/core20/ditty/reset'
-      );
-    } catch (_) {}
-
-    localStop(
-      true,
-      'Core20 connected · ready'
-    );
-  }
-
-  async function startRequested() {
-    if (playing) {
-      await stopRequested();
-      return;
-    }
-
-    if (!coreReady()) {
-      if (status) {
-        status.textContent =
-          'CONNECT TO A8 CORE · AUDIO FIRST';
-      }
-
-      return;
-    }
-
-    try {
-      /*
-       * Reuse the already-installed audio context
-       * under this explicit user gesture.
-       */
-      if (
-        typeof ensureAudio ===
-        'function'
-      ) {
-        ensureAudio();
-      }
-
-      clearVisual();
-      silenceOutput();
-
-      lastSequence = 0;
-
-      if (status) {
-        status.textContent =
-          'Opening Core20 native ditty stream';
-      }
-
-      /*
-       * Confirm SSE first so DITTY_START cannot
-       * occur before the browser is listening.
-       */
-      await openDittyStream();
-
-      const result =
-        await postEmpty(
-          '/api/core20/ditty/start'
-        );
-
-      /*
-       * Safe first-event fallback.
-       * Sequence de-duplication prevents a duplicate
-       * if SSE delivered it first.
-       */
-      if (result.start) {
-        acceptDittyEvent(
-          result.start
-        );
-      }
-
-    } catch (err) {
-      localStop(
-        true,
-        err && err.message
-          ? String(err.message)
-          : 'CORE20 DITTY START FAILED'
-      );
-    }
-  }
-
-  buildVisual();
-  clearVisual();
-
-  toggle.textContent =
-    'START DITTY';
-
-  toggle.disabled =
-    !coreReady();
-
-  if (status) {
-    status.textContent =
-      coreReady()
-        ? 'Core20 connected · ready'
-        : 'Connect to A8 Core · audio locked';
-  }
-
-  toggle.addEventListener(
-    'click',
-    startRequested
-  );
-
-  window.addEventListener(
-    'a8-audio-core-ready',
-    () => {
-      toggle.disabled =
-        false;
-
-      /*
-       * Only replace the original locked message.
-       * Never erase a real ditty failure.
-       */
-      if (
-        !playing &&
-        status &&
-        (
-          status.textContent ===
-            'Connect to A8 Core · audio locked' ||
-          status.textContent ===
-            'CONNECT TO A8 CORE · AUDIO FIRST'
-        )
-      ) {
-        status.textContent =
-          'Core20 connected · ready';
-      }
-    }
-  );
-
-  window.addEventListener(
-    'pagehide',
-    () => {
-      closeStream();
-      silenceOutput();
-    }
-  );
-})();
-</script>
 <!-- A8-CHIME-CORE20-DAC-R4-END -->
 
 </body>

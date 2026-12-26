@@ -1,0 +1,20 @@
+[Unit]
+Description=A8 Successor Witness Read-Only Presentation
+After=network.target
+
+[Service]
+Type=simple
+User=greg
+Group=greg
+Environment=HOME=/home/greg
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 /usr/local/sbin/a8-shadow-successor-presentation.py serve
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

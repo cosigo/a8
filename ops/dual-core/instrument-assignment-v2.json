@@ -1,0 +1,39 @@
+{
+  "schema": "A8-DUAL-CORE-ASSIGNMENT-V2",
+  "cores": {
+    "CORE21": {
+      "naturalReference": "GANYMEDE",
+      "carrier": "C/D",
+      "sites": [
+        "time.cosigo.io",
+        "date.cosigo.io",
+        "ganymede.cosigo.io",
+        "moons.cosigo.io",
+        "events.cosigo.io",
+        "contestant.cosigo.io",
+        "composer.cosigo.io",
+        "delta.cosigo.io"
+      ]
+    },
+    "CORE22": {
+      "naturalReference": "EUROPA",
+      "carrier": "A/B",
+      "sites": [
+        "clock.cosigo.io",
+        "calendar.cosigo.io",
+        "europa.cosigo.io",
+        "sol.cosigo.io",
+        "ship.cosigo.io",
+        "mintaka.cosigo.io",
+        "audio.cosigo.io",
+        "a8.cosigo.io"
+      ]
+    }
+  },
+  "independent": [
+    "about",
+    "hangout"
+  ],
+  "CORE20": "RETIRED_ARCHIVED",
+  "CORE23": "FUTURE_DEVELOPMENT"
+}
