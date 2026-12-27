@@ -1,0 +1,118 @@
+[
+  {
+    "file": "jpl/jupiter.json",
+    "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27599%27&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500%40399%27&START_TIME=%272025-12-27%27&STOP_TIME=%272026-12-27%27&STEP_SIZE=%271+h%27&TIME_TYPE=%27UT%27&QUANTITIES=%271%2C2%27&ANG_FORMAT=%27DEG%27&CSV_FORMAT=%27YES%27",
+    "sha256": "bc3d61e125a672c46c742af16d9e7577741a5d45080c6d08d2c144c032edc9a4",
+    "bytes": 682233,
+    "records": 8761,
+    "retrievedUtcEvidenceOnly": "2026-12-27T13:09:49.841658+00:00",
+    "status": "RETRIEVED",
+    "authority": "EXTERNAL_WITNESS_ONLY"
+  },
+  {
+    "file": "jpl/io.json",
+    "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27501%27&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500%40399%27&START_TIME=%272025-12-27%27&STOP_TIME=%272026-12-27%27&STEP_SIZE=%271+h%27&TIME_TYPE=%27UT%27&QUANTITIES=%271%2C2%27&ANG_FORMAT=%27DEG%27&CSV_FORMAT=%27YES%27",
+    "sha256": "3d6330aab4d91e03f7e8c0f7a9db1e8d3cb636c9f6bc9667cfec38f128001aa1",
+    "bytes": 681424,
+    "records": 8761,
+    "retrievedUtcEvidenceOnly": "2026-12-27T13:09:52.450683+00:00",
+    "status": "RETRIEVED",
+    "authority": "EXTERNAL_WITNESS_ONLY"
+  },
+  {
+    "file": "jpl/europa.json",
+    "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27502%27&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500%40399%27&START_TIME=%272025-12-27%27&STOP_TIME=%272026-12-27%27&STEP_SIZE=%271+h%27&TIME_TYPE=%27UT%27&QUANTITIES=%271%2C2%27&ANG_FORMAT=%27DEG%27&CSV_FORMAT=%27YES%27",
+    "sha256": "7ccd6d1145039f9057b5b96cf1e61036c4d12f5429207bc9b2d887a363bba87f",
+    "bytes": 681426,
+    "records": 8761,
+    "retrievedUtcEvidenceOnly": "2026-12-27T13:09:54.964882+00:00",
+    "status": "RETRIEVED",
+    "authority": "EXTERNAL_WITNESS_ONLY"
+  },
+  {
+    "file": "jpl/ganymede.json",
+    "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27503%27&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500%40399%27&START_TIME=%272025-12-27%27&STOP_TIME=%272026-12-27%27&STEP_SIZE=%271+h%27&TIME_TYPE=%27UT%27&QUANTITIES=%271%2C2%27&ANG_FORMAT=%27DEG%27&CSV_FORMAT=%27YES%27",
+    "sha256": "e1ed75518615efa41bbd932837327d56ca80b9e5755a401c997ccdd4b9b2acb6",
+    "bytes": 681426,
+    "records": 8761,
+    "retrievedUtcEvidenceOnly": "2026-12-27T13:09:57.487306+00:00",
+    "status": "RETRIEVED",
+    "authority": "EXTERNAL_WITNESS_ONLY"
+  },
+  {
+    "file": "jpl/callisto.json",
+    "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27504%27&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500%40399%27&START_TIME=%272025-12-27%27&STOP_TIME=%272026-12-27%27&STEP_SIZE=%271+h%27&TIME_TYPE=%27UT%27&QUANTITIES=%271%2C2%27&ANG_FORMAT=%27DEG%27&CSV_FORMAT=%27YES%27",
+    "sha256": "3c6477e4bc51c8b98a440acda6d4b2f41c248dbc68108f414fb6c3bbcaa306e4",
+    "bytes": 681429,
+    "records": 8761,
+    "retrievedUtcEvidenceOnly": "2026-12-27T13:10:00.037901+00:00",
+    "status": "RETRIEVED",
+    "authority": "EXTERNAL_WITNESS_ONLY"
+  },
+  {
+    "file": "jpl/sol.json",
+    "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2710%27&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500%40399%27&START_TIME=%272025-12-27%27&STOP_TIME=%272026-12-27%27&STEP_SIZE=%271+h%27&TIME_TYPE=%27UT%27&QUANTITIES=%271%2C2%27&ANG_FORMAT=%27DEG%27&CSV_FORMAT=%27YES%27",
+    "sha256": "0d365dc386503c5832daf3a9625c987d8f574db029321ad71d41e766bb26079a",
+    "bytes": 682170,
+    "records": 8761,
+    "retrievedUtcEvidenceOnly": "2026-12-27T13:10:02.794325+00:00",
+    "status": "RETRIEVED",
+    "authority": "EXTERNAL_WITNESS_ONLY"
+  },
+  {
+    "file": "jpl/luna.json",
+    "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27301%27&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27500%40399%27&START_TIME=%272025-12-27%27&STOP_TIME=%272026-12-27%27&STEP_SIZE=%271+h%27&TIME_TYPE=%27UT%27&QUANTITIES=%271%2C2%27&ANG_FORMAT=%27DEG%27&CSV_FORMAT=%27YES%27",
+    "sha256": "8f976c8df70ab02727e807d902584ffd6746e41e73ece9905993600e4f1ba026",
+    "bytes": 682289,
+    "records": 8761,
+    "retrievedUtcEvidenceOnly": "2026-12-27T13:10:05.319970+00:00",
+    "status": "RETRIEVED",
+    "authority": "EXTERNAL_WITNESS_ONLY"
+  },
+  {
+    "file": "usno/seasons-2025.json",
+    "source": "https://aa.usno.navy.mil/api/seasons?year=2025",
+    "sha256": "1305c8ecd2af78c845d483effa5c120bfaed0f6ff5cf8f081e6ec04cb0e175ae",
+    "bytes": 827,
+    "records": 6,
+    "retrievedUtcEvidenceOnly": "2026-12-27T13:10:08.126020+00:00",
+    "status": "RETRIEVED",
+    "authority": "EXTERNAL_WITNESS_ONLY"
+  },
+  {
+    "file": "usno/lunar-phases-2025.json",
+    "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2025",
+    "sha256": "1a1a557547cf93950aa5408d8a8bd70e316316923c1d39a05f6497d98d4e6aae",
+    "bytes": 6188,
+    "records": 49,
+    "retrievedUtcEvidenceOnly": "2026-12-27T13:10:10.715865+00:00",
+    "status": "RETRIEVED",
+    "authority": "EXTERNAL_WITNESS_ONLY"
+  },
+  {
+    "file": "usno/seasons-2026.json",
+    "source": "https://aa.usno.navy.mil/api/seasons?year=2026",
+    "sha256": "6d62dcd6de55cc5b9cf94df813844bda6750a2438098256e6826e56bcf5c22c4",
+    "bytes": 827,
+    "records": 6,
+    "retrievedUtcEvidenceOnly": "2026-12-27T13:10:13.412196+00:00",
+    "status": "RETRIEVED",
+    "authority": "EXTERNAL_WITNESS_ONLY"
+  },
+  {
+    "file": "usno/lunar-phases-2026.json",
+    "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2026",
+    "sha256": "8e063694ffbf6cb49a650875f4bf1df6c361f955c63886c9fccfbe8aec084fa8",
+    "bytes": 6308,
+    "records": 50,
+    "retrievedUtcEvidenceOnly": "2026-12-27T13:10:16.016442+00:00",
+    "status": "RETRIEVED",
+    "authority": "EXTERNAL_WITNESS_ONLY"
+  },
+  {
+    "file": "eso/observation-catalogue.csv",
+    "source": "https://archive.eso.org/tap_obs/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&MAXREC=5000&QUERY=%0ASELECT+TOP+5000%0A++++dp_id%2C+object%2C+target%2C+instrument%2C%0A++++date_obs%2C+mjd_obs%2C+ra%2C+dec%2C%0A++++release_date%2C+access_url%0AFROM+dbo.raw%0AWHERE+date_obs+%3E%3D+%272025-12-27%27%0AAND+date_obs+%3C+%272026-12-27%27%0AAND+release_date+%3C%3D+%272026-12-27%27%0AAND+dp_cat+%3D+%27SCIENCE%27%0AAND+%28%0A++++UPPER%28target%29+IN+%28%0A++++++++%27JUPITER%27%2C%27IO%27%2C%27EUROPA%27%2C%0A++++++++%27GANYMEDE%27%2C%27CALLISTO%27%2C%27MINTAKA%27%0A++++%29%0A++++OR+UPPER%28object%29+LIKE+%27JUPITER%25%27%0A%29%0AORDER+BY+date_obs%0A",
+    "status": "FAILED",
+    "reason": "HTTP Error 400: "
+  }
+]

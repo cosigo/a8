@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A8 Historical Astronomical and Recovery Register</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{
+  margin:0;background:#08121d;color:#e5edf5;
+  font:16px/1.65 system-ui,sans-serif
+}
+main{max-width:1100px;margin:auto;padding:24px}
+h1,h2{color:#eac878;line-height:1.25}
+section{
+  margin:20px 0;padding:24px;
+  background:#101e2b;border:1px solid #35495b;
+  border-radius:10px
+}
+a{color:#8fd6ff;overflow-wrap:anywhere}
+strong{color:#fff}
+small,.muted{color:#bdcbd9}
+table{width:100%;border-collapse:collapse}
+td,th{
+  padding:10px;text-align:left;
+  border-bottom:1px solid #35495b;
+  overflow-wrap:anywhere
+}
+.tablewrap{overflow-x:auto}
+.notice{border-left:4px solid #eac878;padding-left:16px}
+</style>
+</head>
+<body>
+<main>
+<a href="/">← Return to A8 Data</a>
+<h1>Historical Astronomical &amp; Recovery Register</h1>
+<p>Preserved observations, natural references and engineering
+continuity evidence.</p>
+
+<section>
+<h2>September 15 · Meridian-000</h2>
+<p>Original Epoch-5 physical witness RAW: <strong>855,447,646</strong></p>
+<p>Verified USNO-derived orientation coordinate:
+<strong>853,579,979.320866823</strong></p>
+<p>Previous telescope estimate: 853,579,924 RAW.
+Calculated difference: approximately 55.321 RAW,
+2.763 A8 seconds or 1.821 conventional seconds.</p>
+<p class="notice">The preliminary telescope estimate is
+retained from earlier engineering discussions. Its original
+frame-level evidence requires separate verification.
+Transport latency was not independently measured.</p>
+<ul>
+<li><a href="/evidence/meridian-zero/2026-09-15-sol-orientation-v1/README.txt">Original evidence summary</a></li>
+<li><a href="/evidence/meridian-zero/2026-09-15-sol-orientation-v1/derivation.txt">Native-coordinate derivation</a></li>
+<li><a href="/evidence/meridian-zero/2026-09-15-sol-orientation-v1/usno-celnav.json">Verified USNO response</a></li>
+</ul>
+</section>
+
+<section>
+<h2>September 22 · Annual Frame 600₈</h2>
+<p>Permanent annual-frame reference:
+<strong>600₈ · 384 decimal</strong></p>
+<p>Epoch-7 physical RAW bracket:
+13,665,935–13,665,968.</p>
+<p>Representative recorded RAW: <strong>13,665,968</strong>.</p>
+<p>Recorded native clock witness: 00:11:10.</p>
+<p>The original geometry-continuity qualification and known
+clock-discipline residual remain preserved without correction.</p>
+<ul>
+<li><a href="/evidence/sol/2026-09-22-equinox-native-v2/README.md">Original observation reduction</a></li>
+<li><a href="/evidence/sol/2026-09-22-equinox-native-v2/measurements.csv">Physical measurements</a></li>
+<li><a href="/evidence/sol/2026-09-22-equinox-native-v2/analysis.json">Detailed analysis</a></li>
+</ul>
+</section>
+
+<section>
+<h2>Independent astronomical references</h2>
+<p>61,327 hourly JPL observer-ephemeris records,
+27 December 2025–27 December 2026.
+111 USNO seasonal and lunar-phase records for 2025–2026.</p>
+<p>External coordinates are preserved in their original
+source format. They are not native A8 model coordinates.
+External time references have no clock authority.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Dataset</th><th>Records</th><th>Role</th></tr></thead>
+<tbody><tr><td><a href="/evidence/historical-recovery/2026-12-27/jpl/jupiter.json">jpl/jupiter.json</a></td><td>8,761</td><td>External witness</td></tr>
+<tr><td><a href="/evidence/historical-recovery/2026-12-27/jpl/io.json">jpl/io.json</a></td><td>8,761</td><td>External witness</td></tr>
+<tr><td><a href="/evidence/historical-recovery/2026-12-27/jpl/europa.json">jpl/europa.json</a></td><td>8,761</td><td>External witness</td></tr>
+<tr><td><a href="/evidence/historical-recovery/2026-12-27/jpl/ganymede.json">jpl/ganymede.json</a></td><td>8,761</td><td>External witness</td></tr>
+<tr><td><a href="/evidence/historical-recovery/2026-12-27/jpl/callisto.json">jpl/callisto.json</a></td><td>8,761</td><td>External witness</td></tr>
+<tr><td><a href="/evidence/historical-recovery/2026-12-27/jpl/sol.json">jpl/sol.json</a></td><td>8,761</td><td>External witness</td></tr>
+<tr><td><a href="/evidence/historical-recovery/2026-12-27/jpl/luna.json">jpl/luna.json</a></td><td>8,761</td><td>External witness</td></tr>
+<tr><td><a href="/evidence/historical-recovery/2026-12-27/usno/seasons-2025.json">usno/seasons-2025.json</a></td><td>6</td><td>External witness</td></tr>
+<tr><td><a href="/evidence/historical-recovery/2026-12-27/usno/lunar-phases-2025.json">usno/lunar-phases-2025.json</a></td><td>49</td><td>External witness</td></tr>
+<tr><td><a href="/evidence/historical-recovery/2026-12-27/usno/seasons-2026.json">usno/seasons-2026.json</a></td><td>6</td><td>External witness</td></tr>
+<tr><td><a href="/evidence/historical-recovery/2026-12-27/usno/lunar-phases-2026.json">usno/lunar-phases-2026.json</a></td><td>50</td><td>External witness</td></tr></tbody>
+</table>
+</div>
+<p><a href="/evidence/historical-recovery/2026-12-27/source-register.json">Source and provenance register</a>
+ · <a href="/evidence/historical-recovery/2026-12-27/SHA256SUMS">Dataset integrity checksums</a></p>
+<p class="muted">ESO observation catalogue collection pending.</p>
+</section>
+
+<section>
+<h2>Recovery principles</h2>
+<ul>
+<li>Preserve every original astronomical observation.</li>
+<li>Identify physical RAW by carrier, epoch, run and segment.</li>
+<li>Maintain independent Core21/Ganymede and
+Core22/Europa recovery checkpoints.</li>
+<li>Do not erase historical coordinates after a counter reset.</li>
+<li>Identify unobserved intervals rather than invent elapsed RAW.</li>
+<li>Use historical observations and independent ephemerides
+to qualify a recovered astronomical coordinate.</li>
+<li>Record recovery corrections separately from the original evidence.</li>
+<li>No automatic clock, carrier or astronomical adjustment
+is authorized by this register.</li>
+</ul>
+</section>
+
+<p class="muted">COSIGO Labs · Auspicious 8 · Experimental research
+and engineering evidence · Dataset release 2026-12-27.</p>
+</main>
+</body>
+</html>
