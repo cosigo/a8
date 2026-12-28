@@ -3006,27 +3006,6 @@ renderClock();
   );
 })();
 
-(() => {
-  const banner = document.createElement('div');
-
-  banner.style.cssText =
-    'background:#513c19;color:#fff4ce;padding:12px;' +
-    'text-align:center;font-weight:700';
-
-  banner.textContent =
-    'CORE22 · EUROPA · PRIVATE COMMISSIONING PREVIEW' +
-    ' · NO PRODUCTION AUTHORITY';
-
-  const install = () => document.body.prepend(banner);
-
-  if (document.readyState === 'loading') {
-    document.addEventListener(
-      'DOMContentLoaded', install, {once:true}
-    );
-  } else {
-    install();
-  }
-})();
 </script>
 
 </body>

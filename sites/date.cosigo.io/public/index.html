@@ -710,7 +710,7 @@
       background-size:cover;
       background-position:center;
       background-repeat:no-repeat;
-      opacity:.23;
+      opacity:.80;
       filter:saturate(.75) contrast(1.06);
       mix-blend-mode:screen;
     }
@@ -754,7 +754,7 @@
     }
 
     .wilson-live-shell.cycle-d .wilson-cycle-art::after{
-      opacity:.18;
+      opacity:.70;
       filter:
         saturate(.65)
         hue-rotate(145deg)
@@ -4586,74 +4586,16 @@
 
   function findWilsonGoldLabel(goldDay){
 
-    const root=
-      document.getElementById(
-        'wilsonLiveSection'
-      );
+    const root=document.getElementById('wilsonLiveSection');
+    const day=Number(goldDay);
 
-    if(!root){
+    if(!root || !Number.isInteger(day) || day<1 || day>6){
       return null;
     }
 
-    const pattern=
-      goldDay===6
-        ? /^(?:LEAP\s+)?GOLD\s+6\b/i
-        : new RegExp(
-            `^GOLD\\s+${goldDay}\\b`,
-            'i'
-          );
-
-    const nodes=[
-      ...root.querySelectorAll('*')
-    ];
-
-    /*
-      First prefer an element whose own text node
-      contains the Gold label. This avoids attaching
-      the Moon to a giant parent panel.
-    */
-
-    const exact=
-      nodes.find(
-        element=>{
-
-          const ownText=[
-            ...element.childNodes
-          ]
-            .filter(
-              node=>node.nodeType===3
-            )
-            .map(
-              node=>node.nodeValue || ''
-            )
-            .join(' ')
-            .replace(/\s+/g,' ')
-            .trim();
-
-          return pattern.test(ownText);
-        }
-      );
-
-    if(exact){
-      return exact;
-    }
-
-    return (
-      nodes.find(
-        element=>{
-
-          const text=
-            (element.textContent || '')
-              .replace(/\s+/g,' ')
-              .trim();
-
-          return (
-            pattern.test(text) &&
-            text.length<70
-          );
-        }
-      )
-      || null
+    // Native day identity, not presentation text or preview controls.
+    return root.querySelector(
+      `#wilsonDayGrid [data-wilson-day="${day}"] .wd-num`
     );
   }
 
