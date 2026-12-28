@@ -1738,8 +1738,6 @@ async function update(){
   c22SkyBusy=true;
 
   try{
-    if(!state.model) await initializeModel();
-
     const p=await fetchJSON('/api/core22/jovian');
     const c=p.clock;
     const j=p.jovian;
@@ -1779,12 +1777,22 @@ async function update(){
         throw new Error(body+' COORDINATE MISMATCH');
       }
 
-      // Existing geometry supplies the presentation direction.
-      // Actual X/Y comes directly from the Core22 server.
-      const geometry=positionAt(body,raw);
+      // All astronomical coordinates and directions
+      // come from the same confirmed Core22 sample.
+      const directions={
+        RIGHT_TO_LEFT:'MODEL X DECREASING · WESTWARD',
+        LEFT_TO_RIGHT:'MODEL X INCREASING · EASTWARD'
+      };
+
+      const direction=directions[lane.directionSegment];
+
+      if(!direction){
+        throw new Error(body+' DIRECTION MISMATCH');
+      }
 
       lanes[body]={
-        ...geometry,
+        ...lane,
+        direction,
         x:Number(lane.xA8),
         y:Number(lane.yA8),
         xA8:Number(lane.xA8),
