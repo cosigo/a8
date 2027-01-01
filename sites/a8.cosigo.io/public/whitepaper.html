@@ -907,6 +907,8 @@ body.a8ref-opened { overflow: hidden; }
   <a href="#claims">14 · Claims and limits</a>
   <a href="#derivations">15 · Derivation sheet</a>
   <a href="#electrical-nature">16 · Electrical Nature</a>
+  <a href="#density">17 · Density</a>
+  <a href="#pressure">18 · Pressure</a>
 </nav>
 
 
@@ -2488,8 +2490,284 @@ body.a8ref-opened { overflow: hidden; }
   </p>
 </section>
 
-</div>
 
+
+
+<!-- A8-WHITEPAPER-DENSITY-PRESSURE-V1 -->
+<section id="density">
+  <div class="eyebrow">17 · DENSITY</div>
+  <h2>One volume. Compare the mass.</h2>
+
+  <p>
+    A8D describes the physical mass contained in a volume relative to
+    the mass of reference water occupying that same volume.
+    The reference material is distilled water at the already specified
+    conditions of <strong>A8T 31 and A8P 31</strong>.
+    Its density coordinate is <strong>A8D 0</strong>.
+    This is the reference density, not an absence of matter.
+  </p>
+
+  <div class="eq">
+    ρref = M31 / V31 = reference-water density
+    <br>
+    rD = log2(ρ / ρref)
+    <br>
+    ρ / ρref = 2^rD
+    <br>
+    rD = rM − rV
+  </div>
+
+  <p>
+    Because the mass and volume references share the same water-volume
+    construction, their common offset cancels. Each upward whole density
+    rung doubles physical density; each downward rung halves it.
+    The expression applies to positive physical density.
+    Temperature, pressure and composition must accompany a measured value
+    whenever their effects are relevant.
+  </p>
+
+  <h3>Reference liquid comparisons</h3>
+
+  <p>
+    The following approximate coordinates are comparison expectations,
+    not calibration results. All sample rows other than the defined
+    reference-water row are at A8T 30.7225 (rounded).
+    Solution concentrations are nominal mass percentages; the seawater
+    row uses the salinity stated in the comparison source.
+    The reference remains fixed at A8T 31 and A8P 31.
+  </p>
+
+  <div style="overflow-x:auto">
+    <table aria-label="Approximate native liquid density comparisons">
+      <thead>
+        <tr><th scope="col">Liquid</th><th scope="col">Condition / composition</th><th scope="col">A8D</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Ethyl alcohol (ethanol)</td><td>At least 99.5%</td><td>−0.338</td></tr>
+        <tr><td>Ammonia solution</td><td>Nominal 25%</td><td>−0.143</td></tr>
+        <tr><td><strong>Distilled reference water</strong></td><td>A8T 31 · A8P 31</td><td><strong>0</strong></td></tr>
+        <tr><td>Pure-water comparison</td><td>A8T 30.7225</td><td>+0.0015</td></tr>
+        <tr><td>Seawater</td><td>Salinity 35 in EOS-80</td><td>+0.0393</td></tr>
+        <tr><td>Sulfuric acid solution</td><td>10%</td><td>+0.096</td></tr>
+        <tr><td>Sodium hydroxide solution</td><td>10%</td><td>+0.155</td></tr>
+        <tr><td>Hydrochloric acid solution</td><td>25%</td><td>+0.168</td></tr>
+        <tr><td>Sodium hydroxide solution</td><td>50%</td><td>+0.608</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details class="note" id="density-comparison-provenance">
+    <summary><strong>External comparison witness · source data and reference conditions</strong></summary>
+    <p>
+      The existing A8T equation places A8T 31 at 3100/127 °C
+      (approximately 24.4094 °C). A8P 31 has the established external
+      comparison of 101325 Pa. Evaluating the published EOS-80
+      pure-water polynomial at that temperature and reference
+      atmospheric pressure gives approximately 997.1976 kg/m³.
+      This model uses standard mean ocean water as its pure-water
+      comparison; it is an approximate proxy for distilled water,
+      not a physical certification or replacement of the native
+      water reference.
+    </p>
+    <p>
+      The comparison sample temperature is 20 °C, equivalent to
+      A8T 30.7225. Product data are nominal laboratory reference
+      values at that temperature; the seawater and pure-water
+      values are model evaluations at reference atmospheric pressure.
+      Coordinates are calculated from the unrounded model reference
+      using rD = log2(ρsample / ρreference), then rounded.
+      Product values have the precision of the source, not a
+      guaranteed measurement uncertainty. Earlier teaching comparisons may use
+      rounded water density of 1000 kg/m³; this produces a small
+      offset from this temperature-specific proxy. Neither
+      approach changes A8D 0 or the native mass anchor.
+    </p>
+
+    <div style="overflow-x:auto">
+      <table aria-label="External liquid density witnesses">
+        <thead><tr><th scope="col">Sample</th><th scope="col">Density (kg/m³)</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><td>Reference-water proxy</td><td>≈997.1976</td><td><a href="https://www.jodc.go.jp/jodcweb/info/ioc_doc/UNESCO_tech/059832eb.pdf#page=21" rel="noopener">UNESCO EOS-80, equation 14</a></td></tr>
+          <tr><td>Pure water at 20 °C</td><td>≈998.2063</td><td><a href="https://www.jodc.go.jp/jodcweb/info/ioc_doc/UNESCO_tech/059832eb.pdf#page=21" rel="noopener">UNESCO EOS-80, equation 14</a></td></tr>
+          <tr><td>Seawater, S = 35</td><td>≈1024.763</td><td><a href="https://www.jodc.go.jp/jodcweb/info/ioc_doc/UNESCO_tech/059832eb.pdf#page=21" rel="noopener">UNESCO EOS-80, equation 13</a></td></tr>
+          <tr><td>Ethanol, ≥99.5%</td><td>789</td><td><a href="https://www.merckmillipore.com/AM/en/product/sial/459836" rel="noopener">Merck / Sigma-Aldrich 459836</a></td></tr>
+          <tr><td>Aqueous ammonia, nominal 25% (product assay 25–30%)</td><td>903</td><td><a href="https://www.merckmillipore.com/INTL/en/product/Ammonia-solution-250-0%2CMDA_CHEM-105432" rel="noopener">Merck 105432</a></td></tr>
+          <tr><td>Sulfuric acid, 10%</td><td>1066</td><td><a href="https://www.merckmillipore.com/INTL/es/product/Sulfuric-acid-100-0%2CMDA_CHEM-480704" rel="noopener">Merck 480704</a></td></tr>
+          <tr><td>Sodium hydroxide, 10%</td><td>1110</td><td><a href="https://www.merckmillipore.com/AF/en/product/mm/100232" rel="noopener">Merck 100232</a></td></tr>
+          <tr><td>Hydrochloric acid, 25%</td><td>1120</td><td><a href="https://www.merckmillipore.com/INTL/en/product/Hydrochloric-acid-250-0%2CMDA_CHEM-100316" rel="noopener">Merck 100316</a></td></tr>
+          <tr><td>Sodium hydroxide, 50% (product assay 49–51%)</td><td>1520</td><td><a href="https://www.merckmillipore.com/INTL/en/product/Sodium-hydroxide-solution-500-0%2CMDA_CHEM-158793" rel="noopener">Merck 158793</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      EOS-80 is the specifically identified comparison model used here;
+      more detailed seawater work can use
+      <a href="https://www.teos-10.org/" rel="noopener">TEOS-10</a>.
+      These external values are reproducible calculations or nominal
+      published data, not a new native density calibration.
+    </p>
+  </details>
+
+  <h3>Displacement and authentication</h3>
+
+  <div class="eq">
+    rV = rM(displaced water) − rD(water)
+    <br>
+    rD(object) = rM(object) − rV
+    <br>
+    With reference water: rD(object) = rM(object) − rM(displaced water)
+  </div>
+
+  <p>
+    For equal volumes, the denser material has the greater mass.
+    Container mass is removed in physical mass before converting
+    to the rung coordinate. A displacement measurement also depends
+    on the displaced liquid's density; water at a different temperature
+    or containing dissolved material must not automatically be assigned
+    A8D 0. Measure or independently establish its density coordinate.
+  </p>
+
+  <p>
+    Density differences help evaluate displacement, buoyancy,
+    material identity and mixture concentration. Density by itself
+    cannot establish chemical identity, purity, alcohol content or
+    acidity. The reference values are not instructions for handling
+    chemical solutions.
+    See the existing <a href="https://authentic.cosigo.io/" rel="noopener">COSIGO material authentication tool</a>
+    and the <a href="#native-mathematics-v1">native mathematics reference</a>.
+  </p>
+</section>
+
+<section id="pressure">
+  <div class="eyebrow">18 · PRESSURE</div>
+  <h2>Pressure follows the same binary relationship.</h2>
+
+  <p>
+    Atmospheric pressure, pressure in a liquid and pressure within a
+    vessel are physical quantities. The established A8P ladder is
+    referenced to the <strong>reference atmosphere, A8P 31</strong>.
+    The physical reference pressure is fixed; a local barometer
+    need not read A8P 31.
+  </p>
+
+  <div class="eq">
+    p31 = reference atmosphere
+    <br>
+    p = p31 × 2^(rP − 31)
+    <br>
+    rP = 31 + log2(p / p31)
+    <br>
+    p2 / p1 = 2^(rP2 − rP1)
+  </div>
+
+  <p>
+    Each whole rung doubles or halves positive absolute pressure.
+    Perfect vacuum is physical zero pressure, not a finite rung.
+    A8P 0 is a small positive absolute pressure, not vacuum.
+    No new pressure reference or calibration is introduced here.
+  </p>
+
+  <div style="overflow-x:auto">
+    <table aria-label="Exact A8 absolute pressure ladder">
+      <thead><tr><th scope="col">A8P</th><th scope="col">Exact pressure relative to p31</th></tr></thead>
+      <tbody>
+        <tr><td>28</td><td>1/8</td></tr>
+        <tr><td>29</td><td>1/4</td></tr>
+        <tr><td>30</td><td>1/2</td></tr>
+        <tr><td><strong>31</strong></td><td><strong>1 · reference atmosphere</strong></td></tr>
+        <tr><td>32</td><td>2</td></tr>
+        <tr><td>33</td><td>4</td></tr>
+        <tr><td>34</td><td>8</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details class="note" id="pressure-comparison-provenance">
+    <summary><strong>External comparison witness · reference pressure</strong></summary>
+    <p>
+      The existing whitepaper gives p31 = 101325 Pa as its external
+      comparison. Applying the established formula gives the equivalent
+      values below. These are arithmetic consequences of the existing
+      anchor, not pressure targets or equipment ratings.
+    </p>
+    <div style="overflow-x:auto">
+      <table aria-label="External pressure comparisons">
+        <thead><tr><th scope="col">A8P</th><th scope="col">Pressure (Pa)</th></tr></thead>
+        <tbody>
+          <tr><td>28</td><td>12665.625</td></tr>
+          <tr><td>29</td><td>25331.25</td></tr>
+          <tr><td>30</td><td>50662.5</td></tr>
+          <tr><td>31</td><td>101325</td></tr>
+          <tr><td>32</td><td>202650</td></tr>
+          <tr><td>33</td><td>405300</td></tr>
+          <tr><td>34</td><td>810600</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <h3>Atmosphere and pressure differences</h3>
+
+  <p>
+    A barometer observes local atmospheric absolute pressure.
+    A pressure gauge may instead report the difference between
+    the measured pressure and the local atmosphere.
+    The established distinction between absolute pressure and
+    ΔA8P (pressure difference) must remain explicit.
+  </p>
+
+  <div class="eq">
+    Δp = p(absolute) − p(ambient)
+    <br>
+    Δp / p31 = 2^(rP(absolute) − 31) − 2^(rP(ambient) − 31)
+  </div>
+
+  <p>
+    A difference of two rung coordinates describes a ratio,
+    not the physical difference of the corresponding pressures.
+    Subtract pressures as physical quantities. A gauge difference
+    can be positive, zero or negative even when both absolute
+    pressures are positive. Zero gauge pressure means equality
+    with the local atmosphere, not perfect vacuum.
+  </p>
+
+  <h3>Liquid columns, heating and buoyancy</h3>
+
+  <div class="eq">
+    Δp = ρ × g × h
+    <br>
+    p(depth) = p(surface) + Δp
+  </div>
+
+  <p>
+    The liquid-column relationship shown assumes approximately
+    constant density and local gravity over the depth h.
+    Use the actual liquid density, not an automatic assumption of
+    A8D 0. Pressure differences are calculated in physical quantities
+    before encoding the resulting positive absolute pressure.
+    Atmospheric pressure, ballast and displacement, liquid columns
+    and vessel pressures therefore connect directly to the A8D
+    density reference without introducing another pressure ruler.
+  </p>
+
+  <p>
+    Temperature, pressure, phase and volume are linked by the
+    relevant physical equation of state. The pressure ladder
+    alone is not a boiling curve or an equipment operating limit.
+    Heating systems and pressure vessels require their applicable
+    engineering specifications and independent safety protection.
+  </p>
+
+  <div class="note">
+    <strong>Namespace:</strong> A8P denotes absolute pressure;
+    A₈P denotes electrical or mechanical power.
+    ΔA8P denotes a pressure difference.
+    The established reference equations are retained in the
+    A8 Measurement Reference panel and the
+    <a href="https://about.cosigo.io/" rel="noopener">A8 public reference tools</a>.
+  </div>
+</section>
+<!-- END A8-WHITEPAPER-DENSITY-PRESSURE-V1 -->
 
 <!-- A8-NATIVE-MATHEMATICS-GEOMETRY-MATTER-MOTION-V1 -->
 <!-- A8-NATIVE-REFERENCE-EQUATIONS-V2 -->
@@ -2646,6 +2924,8 @@ body.a8ref-opened { overflow: hidden; }
     notation, or an explicit display threshold.
   </p>
 </section>
+
+</div>
 
 </main>
 

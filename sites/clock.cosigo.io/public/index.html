@@ -3008,5 +3008,38 @@ renderClock();
 
 </script>
 
+<!-- GATE-OPT-IN-PUBLIC-OBSERVER-V1 -->
+<script id="gate-opt-in-public-observer-v1">
+(() => {
+  'use strict';
+  if (location.hostname !== "clock.cosigo.io") return;
+  if (new URLSearchParams(location.search).get('gate') !== 'observe') return;
+  let started = false;
+  function observe() {
+    if (started) return;
+    const button = document.getElementById("loadClock");
+    if (!button || button.tagName !== 'BUTTON' || button.disabled ||
+        button.hidden || button.getClientRects().length === 0) return;
+    const label = button.textContent.replace(/\s+/g, ' ').trim();
+    if (label !== "OBSERVE LIVE A8 CORE") return;
+    started = true;
+    button.click();
+  }
+  function schedule() {
+    // Let existing page initialization and event registration finish first.
+    setTimeout(observe, 0);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', schedule, {once:true});
+  } else {
+    schedule();
+  }
+  // A later load event may make a formerly unavailable button ready.
+  // The started flag prevents a second click during this visit.
+  if (document.readyState !== 'complete') {
+    window.addEventListener('load', schedule, {once:true});
+  }
+})();
+</script>
 </body>
 </html>

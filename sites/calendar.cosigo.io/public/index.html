@@ -5303,5 +5303,38 @@ background:#17251e;color:#e6ce8d;
 border:1px solid #b59a58;border-radius:6px;
 padding:8px 12px;font:12px monospace;pointer-events:none">
 CORE22 · CALENDAR COMMISSIONING · READ ONLY
-</div></body>
+</div><!-- GATE-OPT-IN-PUBLIC-OBSERVER-V1 -->
+<script id="gate-opt-in-public-observer-v1">
+(() => {
+  'use strict';
+  if (location.hostname !== "calendar.cosigo.io") return;
+  if (new URLSearchParams(location.search).get('gate') !== 'observe') return;
+  let started = false;
+  function observe() {
+    if (started) return;
+    const button = document.getElementById("connectCoreButton");
+    if (!button || button.tagName !== 'BUTTON' || button.disabled ||
+        button.hidden || button.getClientRects().length === 0) return;
+    const label = button.textContent.replace(/\s+/g, ' ').trim();
+    if (label !== "CONNECT TO LIVE CORE22 · READ ONLY") return;
+    started = true;
+    button.click();
+  }
+  function schedule() {
+    // Let existing page initialization and event registration finish first.
+    setTimeout(observe, 0);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', schedule, {once:true});
+  } else {
+    schedule();
+  }
+  // A later load event may make a formerly unavailable button ready.
+  // The started flag prevents a second click during this visit.
+  if (document.readyState !== 'complete') {
+    window.addEventListener('load', schedule, {once:true});
+  }
+})();
+</script>
+</body>
 </html>
